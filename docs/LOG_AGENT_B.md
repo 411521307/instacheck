@@ -204,3 +204,10 @@ Append-only log. Never overwrite or erase earlier entries.
 - **Previous version:** `web/versions/v5/`. Pre-edit snapshot at `web/versions/v6_pre/`; completed snapshot at `web/versions/v6/`.
 - **Files touched:** `web/src/SimpleView.jsx` (added clean **Two-Judge Check** pill showing Judge 1 offline AI probability vs Judge 2 live web verdict and **Both judges agree ✓ / Judges disagree — look closer**).
 - **Exact checks:** `web/`: `npm.cmd run build` → PASS (`29 modules transformed`, `947 ms`).
+
+## v9 — rollback of hosted client changes
+
+- **Files and snapshots:** Restored previously published web and extension files via Git rollback commit `3d9a946`. Before rollback, copied current web/src and web/.env.example to web/versions/v9_pre/, and current extension client files to extension/versions/v8_pre/. Commit `58283cb` remains in Git history.
+- **Why:** The user requested undoing the latest source publication. No API key was added to any file.
+- **Exact operation:** `git revert --no-edit 58283cb` and `git push origin main` succeeded; push reported `58283cb..3d9a946 main -> main`. Tests were not rerun because source was restored to the prior release.
+- **Comparison vs v8:** Active clients are back to the previous release; newer client files remain in the local version snapshot and Git history. Repository visibility remains private.

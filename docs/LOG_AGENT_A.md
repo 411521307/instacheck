@@ -155,3 +155,10 @@
   - `LinearSVC`: acc `99.4%`, prec `100.0%`, rec `95.3%`, F1 `97.6%` (`fp=0`, `fn=7`)
   - Ablation: Rules Only (`88.9%` acc, `18.8%` recall, `31.1%` F1) → Hybrid (`99.3%` acc, `96.0%` recall, **`97.3%` F1**, `0.21%` FPR).
 - **Exact checks:** `python -m pytest -q` (from `backend/`) → **`34 passed, 1 warning in 2.24s`**. Live `POST /api/scam-check` → `HTTP 200`, `High Risk 95/100`, `ml_judge`: `0.999` scam, `agreement: "agree"`, `5910 ms`.
+
+## v16 — rollback of hosted access-control release
+
+- **Files and snapshots:** Restored the previously published app source via Git rollback commit `3d9a946`. Before rollback, copied current backend/app and backend/tests to backend/versions/v16_pre/, and Dockerfile to backend/versions/v16_pre/Dockerfile. The prior release commit `58283cb` remains in Git history. No API key was copied or published.
+- **Why:** The user asked to undo the just-published source update. Repository visibility remains private. The requested key was not included.
+- **Exact operation:** `git revert --no-edit 58283cb` → created commit `3d9a946`; `git push origin main` → `58283cb..3d9a946 main -> main`. No tests were rerun because this restores the prior source state.
+- **Comparison vs v15:** v16 returns active app behavior to the prior release while preserving the newer code in the local v16_pre snapshot and Git history. Tradeoff: hosted login/usage controls are no longer active on main. Pick: rollback requested by user; repository remains private.
