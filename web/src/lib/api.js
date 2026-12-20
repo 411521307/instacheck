@@ -1,14 +1,19 @@
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000').replace(/\/$/, '')
 
 async function request(path, options = {}) {
-  const res = await fetch(`${API_BASE}${path}`, {
-    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
-    ...options,
-  })
+  const { auth = true, headers: extraHeaders = {}, ...fetchOptions } = options
+  const headers = { 'Content-Type': 'application/json', ...extraHeaders }
+  const token = auth ? getAccessToken() : null
+  if (token) headers.Authorization = `Bearer ${token}`
+  const res = await fetch(`${API_BASE}${path}`, { ...fetchOptions, headers })
   const text = await res.text()
   let data = null
   try { data = text ? JSON.parse(text) : null } catch { data = text }
   if (!res.ok) {
+    if (res.status === 401 && auth) {
+      clearAccessToken()
+      window.dispatchEvent(new CustomEvent('ailab-auth-expired'))
+    }
     const detail = data && typeof data === 'object' && data.detail ? data.detail : `Request failed (${res.status})`
     const err = new Error(typeof detail === 'string' ? detail : JSON.stringify(detail))
     err.status = res.status
@@ -16,6 +21,30 @@ async function request(path, options = {}) {
     throw err
   }
   return data
+}
+
+const TOKEN_KEY = 'ailab_access_token'
+
+export function getAccessToken() {
+  return window.sessionStorage.getItem(TOKEN_KEY)
+}
+
+export function clearAccessToken() {
+  window.sessionStorage.removeItem(TOKEN_KEY)
+}
+
+export async function login(password) {
+  const result = await request('/api/auth/login', {
+    method: 'POST',
+    auth: false,
+    body: JSON.stringify({ password }),
+  })
+  window.sessionStorage.setItem(TOKEN_KEY, result.access_token)
+  return result
+}
+
+export function getAccessSession() {
+  return request('/api/auth/session')
 }
 
 export function getApiBase() {

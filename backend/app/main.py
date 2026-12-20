@@ -4,7 +4,7 @@ import time
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import cache
@@ -15,15 +15,18 @@ from app.pipeline.ranker import rank_and_label
 from app.pipeline.scam import analyze_scam, decide_smart_route
 from app.pipeline.search import search_claim
 from app.pipeline.verify import investigate_claim, verify_claim
+from app.security import access_control_enabled, login as authenticate_login, require_access
 from app.schemas import (
     CheckRequest, CheckResult, HistoryItem,
     InvestigateRequest, InvestigateResult,
     ScamCheckRequest, ScamCheckResult,
     SmartCheckRequest, SmartCheckResult,
+    AccessLoginRequest, AccessSessionResponse, AccessTokenResponse,
 )
 
-app = FastAPI(title="AI Lab Fact & Scam Checker", version="0.3.0")
-app.add_middleware(CORSMiddleware, allow_origin_regex=r"(http://localhost(:\d+)?|http://127\.0\.0\.1(:\d+)?|chrome-extension://.*)", allow_credentials=False, allow_methods=["*"], allow_headers=["*"])
+app = FastAPI(title="AI Lab Fact & Scam Checker", version="0.4.0")
+_configured_origins = [origin.strip() for origin in settings.cors_allowed_origins.split(",") if origin.strip()]
+app.add_middleware(CORSMiddleware, allow_origins=_configured_origins, allow_origin_regex=r"(http://localhost(:\d+)?|http://127\.0\.0\.1(:\d+)?|chrome-extension://.*)", allow_credentials=False, allow_methods=["*"], allow_headers=["*"])
 
 
 def dedupe_warnings(warnings: list[str]) -> list[str]:
@@ -41,7 +44,18 @@ def clean_summary(text: str, max_len: int = 240) -> str:
 @app.get("/api/health")
 async def health():
     llm = provider_status()
-    return {"status":"ok", "providers":{"llm":llm, "factcheck_api":{"enabled":bool(settings.google_fact_check_api_key), **({} if settings.google_fact_check_api_key else {"reason":"missing_key"})}, "web_search":{"enabled":True,"provider":"ddgs"}, "wikipedia":{"enabled":True}}}
+    return {"status":"ok", "access_control":{"enabled":access_control_enabled()}, "providers":{"llm":llm, "factcheck_api":{"enabled":bool(settings.google_fact_check_api_key), **({} if settings.google_fact_check_api_key else {"reason":"missing_key"})}, "web_search":{"enabled":True,"provider":"ddgs"}, "wikipedia":{"enabled":True}}}
+
+
+@app.post("/api/auth/login", response_model=AccessTokenResponse)
+async def auth_login(body: AccessLoginRequest, request: Request):
+    token, ttl = authenticate_login(body.password, request)
+    return {"access_token": token, "expires_in": ttl}
+
+
+@app.get("/api/auth/session", response_model=AccessSessionResponse)
+async def auth_session(auth: dict | None = Depends(require_access)):
+    return {"enabled":access_control_enabled(), "authenticated":True, "expires_at":auth.get("exp") if auth else None}
 
 
 _FAST_OPINION_MARKERS = (
@@ -64,7 +78,7 @@ def _fast_single_claim(input_type: str, text: str, max_claims: int) -> list[dict
 
 
 @app.post("/api/check", response_model=CheckResult)
-async def check(request: CheckRequest):
+async def check(request: CheckRequest, _auth: dict | None = Depends(require_access)):
     started = time.perf_counter()
     raw = str(request.source_url) if request.input_type == "url" and request.source_url else request.content
     if request.input_type == "url" and not request.source_url:
@@ -116,7 +130,7 @@ async def check(request: CheckRequest):
 
 
 @app.post("/api/investigate", response_model=InvestigateResult)
-async def investigate(request: InvestigateRequest):
+async def investigate(request: InvestigateRequest, _auth: dict | None = Depends(require_access)):
     started = time.perf_counter()
     warnings: list[str] = []
     claim = " ".join(request.claim.split())
@@ -131,12 +145,12 @@ async def investigate(request: InvestigateRequest):
 
 
 @app.post("/api/scam-check", response_model=ScamCheckResult)
-async def scam_check(request: ScamCheckRequest):
+async def scam_check(request: ScamCheckRequest, _auth: dict | None = Depends(require_access)):
     return await analyze_scam(request.content, request.official_reference, request.mode)
 
 
 @app.post("/api/smart-check", response_model=SmartCheckResult)
-async def smart_check(request: SmartCheckRequest):
+async def smart_check(request: SmartCheckRequest, _auth: dict | None = Depends(require_access)):
     kind, mode = decide_smart_route(request.content, request.official_reference)
     if kind == "scam":
         scam_res = await analyze_scam(request.content, request.official_reference, mode)
@@ -152,12 +166,12 @@ async def smart_check(request: SmartCheckRequest):
 
 
 @app.get("/api/history", response_model=list[HistoryItem])
-async def get_history(limit: int = Query(default=20, ge=1, le=100)):
+async def get_history(limit: int = Query(default=20, ge=1, le=100), _auth: dict | None = Depends(require_access)):
     return cache.history(limit)
 
 
 @app.get("/api/checks/{check_id}", response_model=CheckResult)
-async def get_check(check_id: str):
+async def get_check(check_id: str, _auth: dict | None = Depends(require_access)):
     result = cache.get_check(check_id)
     if not result: raise HTTPException(status_code=404, detail="Check not found")
     return result

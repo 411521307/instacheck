@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 import SimpleView from './SimpleView.jsx'
+import AuthGate from './AuthGate.jsx'
 
 function Root() {
   const [view, setView] = useState(() => {
@@ -17,10 +18,10 @@ function Root() {
     window.history.replaceState({}, '', url)
   }
 
-  if (view === 'simple') {
-    return <SimpleView onSwitchToTech={() => switchView('tech')} />
-  }
-  return <App onSwitchToSimple={() => switchView('simple')} />
+  const content = view === 'simple'
+    ? <SimpleView onSwitchToTech={() => switchView('tech')} />
+    : <App onSwitchToSimple={() => switchView('simple')} />
+  return <AuthGate>{content}</AuthGate>
 }
 
 createRoot(document.getElementById('root')).render(

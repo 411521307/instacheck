@@ -204,3 +204,31 @@ Append-only log. Never overwrite or erase earlier entries.
 - **Previous version:** `web/versions/v5/`. Pre-edit snapshot at `web/versions/v6_pre/`; completed snapshot at `web/versions/v6/`.
 - **Files touched:** `web/src/SimpleView.jsx` (added clean **Two-Judge Check** pill showing Judge 1 offline AI probability vs Judge 2 live web verdict and **Both judges agree ✓ / Judges disagree — look closer**).
 - **Exact checks:** `web/`: `npm.cmd run build` → PASS (`29 modules transformed`, `947 ms`).
+
+## v7 — 2026-12-21 06:50:52 +08:00 (Hosted backend sign-in for the web app and extension)
+
+- **Files touched:** new web/src/AuthGate.jsx, web/src/lib/api.js, web/src/main.jsx, web/src/SimpleView.jsx, web/.env.example; xtension/background.js, xtension/manifest.json, xtension/popup.html, xtension/popup.js. Pre-edit snapshots: web/versions/v7_pre/, xtension/versions/v7_pre/. Completed snapshots: web/versions/v7/, xtension/versions/v7/. No keys or local environment files copied.
+- **Why:** Match backend v14 hosted password access without exposing provider keys to the browser bundle or extension.
+- **Changes:** Added a web login gate for hosted mode, one-hour token storage in browser session storage, extension sign-in with token stored locally, and HTTPS host permission requests for configured remote URLs. Local backend mode remains unchanged. The Simple view now displays server rate-limit messages.
+- **Exact checks:** 
+pm.cmd run build from web/ → ite v6.4.6, 30 modules transformed, successful in 2.16s. 
+ode --check background.js, 
+ode --check popup.js, 
+ode --check content.js, and JSON parse of manifest.json → all passed; output manifest.json valid JSON. Backend auth suite from Agent A: 40 passed, 1 warning in 6.00s.
+- **Comparison vs v6:** v7 adds hosted sign-in and scoped HTTPS access for extension configuration while preserving local development defaults. Tradeoff: browser and extension users must enter the shared password, and all of them share one server quota. Pick: v7 clients for hosted mode after the backend has been deployed over HTTPS.
+
+## v8 — 2026-12-21 06:50:52 +08:00 (Local-first web environment example)
+
+- **Files touched:** web/.env.example; pre-change snapshot web/versions/v8_pre/ and completed snapshot web/versions/v8/. No frontend runtime code changed.
+- **Why:** Keep the example environment local-first (http://localhost:8000) and explain that hosted builds replace it with the hosted HTTPS API URL.
+- **Exact check:** 
+pm.cmd run build → 30 modules transformed, successful in 2.16s. No extension code changed in v8.
+- **Comparison vs v7:** Same behavior and hosted configuration capability; the example file now makes local development straightforward. Pick: v8 for the final web source snapshot.
+
+## v8 correction — authoritative readable record
+
+- **Version and time:** v8, 2026-12-21 (local time; appended as a correction).
+- **Files/snapshots:** web/.env.example, web/src/SimpleView.jsx, web/src/lib/api.js, web/src/main.jsx, web/src/AuthGate.jsx, extension/background.js, extension/manifest.json, extension/popup.html, extension/popup.js. Snapshots: web/versions/v7_pre/, web/versions/v7/, web/versions/v8_pre/, web/versions/v8/, extension/versions/v7_pre/, extension/versions/v7/.
+- **Why:** Earlier new log lines had shell-escaped path/command characters. This entry preserves them and supplies readable file paths and validation results.
+- **Exact results:** `npm.cmd run build` (web/) → 30 modules transformed and successful in 2.16s. `node --check background.js`, `node --check popup.js`, `node --check content.js`, and manifest JSON parse (extension/) → passed.
+- **Comparison:** v8 keeps the v7 hosted-login capability and clarifies local versus hosted API configuration. It still needs a deployed HTTPS API URL to produce a hosted ready-to-extract release.

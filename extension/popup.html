@@ -13,7 +13,7 @@
           <div class="logo" aria-hidden="true">FC</div>
           <div>
             <h1 class="title">Fact-Checker</h1>
-            <p class="subtitle">Local AI Lab backend</p>
+            <p class="subtitle">AI Lab backend</p>
           </div>
         </div>
         <div class="health" id="health-indicator" title="Checking backend…">
@@ -53,6 +53,15 @@
             <input id="api-base-input" class="text-input" type="text" value="http://localhost:8000" spellcheck="false" />
             <label class="label" for="web-app-input" style="margin-top:8px;">Web app URL</label>
             <input id="web-app-input" class="text-input" type="text" value="http://localhost:5173" spellcheck="false" />
+            <div id="hosted-auth-controls" style="display:none; margin-top:12px; padding:10px; border:1px solid #dbe3ec; border-radius:8px; background:#f8fafc;">
+              <label class="label" for="access-password">Hosted access password</label>
+              <input id="access-password" class="text-input" type="password" autocomplete="current-password" />
+              <div style="display:flex; gap:8px; margin-top:8px;">
+                <button id="btn-access-login" class="btn btn-primary btn-small" type="button">Sign in</button>
+                <button id="btn-access-logout" class="btn btn-secondary btn-small" type="button">Sign out</button>
+              </div>
+              <p id="access-status" class="settings-hint" role="status" style="margin:6px 0 0;">Sign-in is only needed for a hosted checker.</p>
+            </div>
             <label class="inline-label" style="margin-top:8px; display:flex; align-items:center; gap:6px;">
               <input id="toggle-pill" type="checkbox" checked />
               Show “Check fact” button when I select text
