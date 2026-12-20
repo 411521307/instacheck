@@ -12,8 +12,6 @@ const API_BASE_KEY = 'apiBaseUrl';
 const WEB_APP_KEY = 'webAppUrl';
 const LATEST_KEY = 'latestResult';
 const STATUS_KEY = 'lastStatus';
-const ACCESS_TOKEN_KEY = 'accessToken';
-const ACCESS_EXPIRES_KEY = 'accessTokenExpiresAt';
 const MAX_SELECTION_CHARS = 15000;
 
 function getApiBase() {
@@ -63,21 +61,14 @@ async function setStatus(status) {
 async function apiFetch(path, options = {}) {
   const base = await getApiBase();
   const url = `${base}${path}`;
-  const { auth = true, headers: customHeaders = {}, ...requestOptions } = options;
-  const headers = { 'Content-Type': 'application/json', ...customHeaders };
-  if (auth) {
-    const stored = await getStorage([ACCESS_TOKEN_KEY]);
-    if (stored[ACCESS_TOKEN_KEY]) headers.Authorization = `Bearer ${stored[ACCESS_TOKEN_KEY]}`;
-  }
   const res = await fetch(url, {
-    ...requestOptions,
-    headers,
+    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+    ...options,
   });
   const text = await res.text();
   let data = null;
   try { data = text ? JSON.parse(text) : null; } catch { data = text; }
   if (!res.ok) {
-    if (res.status === 401 && auth) await chrome.storage.local.remove([ACCESS_TOKEN_KEY, ACCESS_EXPIRES_KEY]);
     const detail = data && typeof data === 'object' && data.detail ? data.detail : `Request failed (${res.status})`;
     throw new Error(typeof detail === 'string' ? detail : JSON.stringify(detail));
   }
@@ -86,37 +77,13 @@ async function apiFetch(path, options = {}) {
 
 async function fetchHealth() {
   try {
-    const health = await apiFetch('/api/health', { auth: false });
+    const health = await apiFetch('/api/health');
     await setStorage({ health, healthError: null, healthCheckedAt: new Date().toISOString() });
     return { ok: true, health };
   } catch (err) {
     const message = err && err.message ? err.message : String(err);
     await setStorage({ health: null, healthError: message, healthCheckedAt: new Date().toISOString() });
     return { ok: false, error: message };
-  }
-}
-
-async function runAccessLogin(password) {
-  const result = await apiFetch('/api/auth/login', {
-    method: 'POST',
-    auth: false,
-    body: JSON.stringify({ password: String(password || '') }),
-  });
-  await setStorage({
-    [ACCESS_TOKEN_KEY]: result.access_token,
-    [ACCESS_EXPIRES_KEY]: Date.now() + (Number(result.expires_in) || 3600) * 1000,
-  });
-  return { ok: true };
-}
-
-async function getAccessStatus() {
-  const stored = await getStorage([ACCESS_TOKEN_KEY]);
-  if (!stored[ACCESS_TOKEN_KEY]) return { ok: true, authenticated: false };
-  try {
-    await apiFetch('/api/auth/session');
-    return { ok: true, authenticated: true };
-  } catch {
-    return { ok: true, authenticated: false };
   }
 }
 
@@ -436,7 +403,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     }
 
     if (message.type === 'GET_STATE') {
-      const data = await getStorage([LATEST_KEY, STATUS_KEY, 'lastError', 'health', 'healthError', 'healthCheckedAt', API_BASE_KEY, WEB_APP_KEY, ACCESS_TOKEN_KEY, ACCESS_EXPIRES_KEY]);
+      const data = await getStorage([LATEST_KEY, STATUS_KEY, 'lastError', 'health', 'healthError', 'healthCheckedAt', API_BASE_KEY, WEB_APP_KEY]);
       sendResponse({ ok: true, state: data });
       return;
     }
@@ -445,23 +412,6 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
       const value = String(message.apiBaseUrl || DEFAULT_API_BASE).replace(/\/$/, '');
       await setStorage({ [API_BASE_KEY]: value });
       sendResponse({ ok: true, apiBaseUrl: value });
-      return;
-    }
-
-    if (message.type === 'AUTH_LOGIN') {
-      try { sendResponse(await runAccessLogin(message.password)); }
-      catch (err) { sendResponse({ ok: false, error: err && err.message ? err.message : String(err) }); }
-      return;
-    }
-
-    if (message.type === 'AUTH_STATUS') {
-      sendResponse(await getAccessStatus());
-      return;
-    }
-
-    if (message.type === 'AUTH_LOGOUT') {
-      await chrome.storage.local.remove([ACCESS_TOKEN_KEY, ACCESS_EXPIRES_KEY]);
-      sendResponse({ ok: true });
       return;
     }
 

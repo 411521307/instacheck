@@ -140,19 +140,3 @@ class SmartCheckResult(BaseModel):
     kind: Literal["fact", "scam"]
     fact_result: CheckResult | None = None
     scam_result: ScamCheckResult | None = None
-
-
-class AccessLoginRequest(BaseModel):
-    password: str = Field(min_length=1, max_length=256)
-
-
-class AccessTokenResponse(BaseModel):
-    access_token: str
-    token_type: Literal["bearer"] = "bearer"
-    expires_in: int
-
-
-class AccessSessionResponse(BaseModel):
-    enabled: bool
-    authenticated: bool
-    expires_at: int | None = None

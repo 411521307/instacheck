@@ -137,8 +137,8 @@ export default function SimpleView({ onSwitchToTech }) {
         url.searchParams.set('id', data.fact_result.id)
         window.history.replaceState({}, '', url)
       }
-    } catch (err) {
-      setError(err?.status ? (err.message || 'The check was limited. Try again later.') : 'Sorry — we couldn’t reach the checker right now. Please make sure it is turned on and try again.')
+    } catch {
+      setError('Sorry — we couldn’t reach the checker right now. Please make sure it is turned on and try again.')
     } finally {
       setLoading(false)
     }
@@ -161,8 +161,8 @@ export default function SimpleView({ onSwitchToTech }) {
         previous_summary: fact.claims?.[0]?.reasoning || '',
       })
       setInvestigation(data)
-    } catch (err) {
-      setInvestigateError(err?.status ? (err.message || 'The check was limited. Try again later.') : 'Could not run the deeper search right now. Please try again in a moment.')
+    } catch {
+      setInvestigateError('Could not run the deeper search right now. Please try again in a moment.')
     } finally {
       setInvestigating(false)
     }

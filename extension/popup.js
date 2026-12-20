@@ -42,11 +42,6 @@ const apiBaseInput = el('api-base-input');
 const webAppInput = el('web-app-input');
 const btnSaveSettings = el('btn-save-settings');
 const settingsSaved = el('settings-saved');
-const hostedAuthControls = el('hosted-auth-controls');
-const accessPasswordInput = el('access-password');
-const btnAccessLogin = el('btn-access-login');
-const btnAccessLogout = el('btn-access-logout');
-const accessStatus = el('access-status');
 
 let currentResult = null;
 let currentApiBase = DEFAULT_API_BASE;
@@ -308,46 +303,12 @@ async function refreshHealth() {
   const res = await sendMessage({ type: 'GET_HEALTH' });
   if (res && res.ok) {
     renderHealth(res.health, null);
-    const enabled = Boolean(res.health && res.health.access_control && res.health.access_control.enabled);
-    if (hostedAuthControls) hostedAuthControls.style.display = enabled ? 'block' : 'none';
-    if (enabled) {
-      const auth = await sendMessage({ type: 'AUTH_STATUS' });
-      if (accessStatus) accessStatus.textContent = auth && auth.authenticated ? 'Signed in on this browser.' : 'Enter the shared access password to sign in.';
-    }
   } else {
     // Try to show stored health error
     const stateRes = await sendMessage({ type: 'GET_STATE' });
     const state = stateRes && stateRes.state ? stateRes.state : {};
     renderHealth(state.health || null, state.healthError || (res && res.error) || 'Offline');
   }
-}
-
-function requestHostPermissions(...values) {
-  const origins = [];
-  for (const value of values) {
-    let parsed;
-    try { parsed = new URL(value); } catch { return Promise.resolve(false); }
-    if (parsed.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(parsed.hostname)) continue;
-    if (parsed.protocol !== 'https:') return Promise.resolve(false);
-    origins.push(`${parsed.origin}/*`);
-  }
-  if (!origins.length) return Promise.resolve(true);
-  return new Promise((resolve) => chrome.permissions.request({ origins: [...new Set(origins)] }, resolve));
-}
-
-async function handleAccessLogin() {
-  const password = (accessPasswordInput && accessPasswordInput.value) || '';
-  if (!password) { if (accessStatus) accessStatus.textContent = 'Enter the hosted access password first.'; return; }
-  btnAccessLogin.disabled = true;
-  const result = await sendMessage({ type: 'AUTH_LOGIN', password });
-  accessPasswordInput.value = '';
-  btnAccessLogin.disabled = false;
-  if (accessStatus) accessStatus.textContent = result && result.ok ? 'Signed in on this browser.' : (result && result.error) || 'Sign-in failed.';
-}
-
-async function handleAccessLogout() {
-  await sendMessage({ type: 'AUTH_LOGOUT' });
-  if (accessStatus) accessStatus.textContent = 'Signed out.';
 }
 
 async function loadState() {
@@ -538,11 +499,6 @@ async function handleSaveSettings() {
   const apiBase = (apiBaseInput.value || '').trim().replace(/\/$/, '') || DEFAULT_API_BASE;
   const webApp = (webAppInput.value || '').trim().replace(/\/$/, '') || DEFAULT_WEB_APP;
   const showPill = togglePill ? Boolean(togglePill.checked) : true;
-  const hostsAllowed = await requestHostPermissions(apiBase, webApp);
-  if (!hostsAllowed) {
-    settingsSaved.textContent = 'Use local URLs or HTTPS URLs with extension permission.';
-    return;
-  }
   const [a, w] = await Promise.all([
     sendMessage({ type: 'SET_API_BASE', apiBaseUrl: apiBase }),
     sendMessage({ type: 'SET_WEB_APP_URL', webAppUrl: webApp }),
@@ -569,8 +525,6 @@ function init() {
   btnOpenTech.addEventListener('click', () => handleOpenReport('tech'));
   btnInvestigate.addEventListener('click', handleInvestigate);
   btnSaveSettings.addEventListener('click', handleSaveSettings);
-  if (btnAccessLogin) btnAccessLogin.addEventListener('click', handleAccessLogin);
-  if (btnAccessLogout) btnAccessLogout.addEventListener('click', handleAccessLogout);
 
   chrome.storage.local.get(['showSelectionPill'], (items) => {
     if (togglePill && typeof items?.showSelectionPill === 'boolean') {
