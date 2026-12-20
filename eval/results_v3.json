@@ -1,0 +1,1123 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "case_count": 15,
+  "successful": 15,
+  "metrics": {
+    "Verdict accuracy": "86.7% (13/15)",
+    "Valid citation rate": "100.0%",
+    "Opinion/satire skip accuracy": "100.0% (3/3)",
+    "Unverified-vs-False discipline": "100.0% (3/3)",
+    "Average latency": "10279 ms",
+    "p95 latency": "15167 ms"
+  },
+  "records": [
+    {
+      "case": {
+        "id": "true-01",
+        "input_type": "text",
+        "content": "The Eiffel Tower is located in Paris, France.",
+        "category": "true",
+        "expected_verdicts": [
+          "Supported",
+          "Likely True"
+        ],
+        "notes": "Stable geographic fact."
+      },
+      "result": {
+        "id": "3cca8032-e92d-48dd-8436-c304eebca90c",
+        "cached": false,
+        "created_at": "2026-12-20T19:26:21.914914Z",
+        "input_summary": "The Eiffel Tower is located in Paris, France.",
+        "overall_verdict": "Supported",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 10521,
+        "claims": [
+          {
+            "claim": "The Eiffel Tower is located in Paris, France.",
+            "verdict": "Supported",
+            "confidence": 100,
+            "reasoning": "Evidence S1 explicitly states that the Eiffel Tower is located on the Champ de Mars in Paris, France. Evidence S4 also confirms the existence of the Eiffel Tower in Paris, France, by distinguishing it from a replica in Paris, Texas.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Eiffel Tower",
+                "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "The Eiffel Tower (/ˈaɪfəl/ EYE-fəl; French: Tour Eiffel [tuʁ ɛfɛl] ) is a lattice tower on the Champ de Mars in Paris, France. It is named after the engineer",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "The Man on the Eiffel Tower",
+                "url": "https://en.wikipedia.org/wiki/The_Man_on_the_Eiffel_Tower",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "The Man on the Eiffel Tower is a 1949 American-French mystery film, based on the 1931 novelette A Man's Head by Belgian writer Georges Simenon, featuring",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Gustave Eiffel",
+                "url": "https://en.wikipedia.org/wiki/Gustave_Eiffel",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "for the Eiffel Tower, designed by his company and built for the 1889 Universal Exposition in Paris, and his contribution to building the Statue of Liberty",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Eiffel Tower (Paris, Texas)",
+                "url": "https://en.wikipedia.org/wiki/Eiffel_Tower_%28Paris%2C_Texas%29",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Texas's Eiffel Tower is a landmark in the city of Paris, Texas. The tower was constructed in 1993. It is a rough scale model of the Eiffel Tower in Paris, France;",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "DDGS search unavailable or rate-limited: DDGSException."
+        ]
+      },
+      "latency_ms": 10544.574300000022
+    },
+    {
+      "case": {
+        "id": "true-02",
+        "input_type": "text",
+        "content": "Water is composed of hydrogen and oxygen atoms.",
+        "category": "true",
+        "expected_verdicts": [
+          "Supported",
+          "Likely True"
+        ],
+        "notes": "Basic chemistry fact."
+      },
+      "result": {
+        "id": "15aa85a8-29c5-4a64-900c-d3609b5c2aab",
+        "cached": false,
+        "created_at": "2026-12-20T19:26:35.592847Z",
+        "input_summary": "Water is composed of hydrogen and oxygen atoms.",
+        "overall_verdict": "Supported",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 13660,
+        "claims": [
+          {
+            "claim": "Water is composed of hydrogen and oxygen atoms.",
+            "verdict": "Supported",
+            "confidence": 100,
+            "reasoning": "S4 explicitly states that water is a substance composed of the chemical elements hydrogen and oxygen.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Chemical composition",
+                "url": "https://en.wikipedia.org/wiki/Chemical_composition",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "A chemical composition specifies the identity, arrangement, and ratio of the chemical elements making up a compound by way of chemical and atomic bonds",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Water - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Water",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Clouds consist of suspended droplets of water and ice, its solid state. When finely divided, crystalline ice may precipitate in the form of snow. The gaseous state of water is steam or water vapor. Water covers about 71% of the Earth's surface, with seas and oceans making up most of the water volume (about 96.5%). [22]",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Composition of the human body",
+                "url": "https://en.wikipedia.org/wiki/Composition_of_the_human_body",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Body composition may be analyzed in various ways. This can be done in terms of the chemical elements present, or by molecular structure e.g., water, protein",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Water | Definition, Chemical Formula, Structure, Molecule ...",
+                "url": "https://www.britannica.com/science/water",
+                "domain": "www.britannica.com",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Nov 18, 2026 · Water, substance composed of the chemical elements hydrogen and oxygen and existing in gaseous, liquid, and solid states. It is one of the most plentiful of compounds and has the important ability to dissolve many other substances, which was essential to the development of life.",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Substance (chemistry)",
+                "url": "https://en.wikipedia.org/wiki/Substance_%28chemistry%29",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "form of matter with constant chemical composition and characteristic properties. Chemical substances may take the form of a single element or chemical compounds",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "DDGS search unavailable or rate-limited: DDGSException."
+        ]
+      },
+      "latency_ms": 13665.696899999602
+    },
+    {
+      "case": {
+        "id": "true-03",
+        "input_type": "text",
+        "content": "The Earth orbits the Sun.",
+        "category": "true",
+        "expected_verdicts": [
+          "Supported",
+          "Likely True"
+        ],
+        "notes": "Stable astronomical fact."
+      },
+      "result": {
+        "id": "aa9121ac-d020-4878-9298-a2b6bfb7e15f",
+        "cached": false,
+        "created_at": "2026-12-20T19:26:48.527645Z",
+        "input_summary": "The Earth orbits the Sun.",
+        "overall_verdict": "Supported",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 12929,
+        "claims": [
+          {
+            "claim": "The Earth orbits the Sun.",
+            "verdict": "Supported",
+            "confidence": 100,
+            "reasoning": "Multiple sources explicitly confirm that the Earth orbits the Sun. S2 and S3 state directly that 'Earth orbits the Sun'. S5 also confirms this, noting that 'Earth completes one full trip around our home star' and 'Earth orbits around the sun'. While S5 contains a contradictory snippet regarding a 'fresh look' at planetary motion, the overwhelming consensus within the provided evidence supports the claim.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Scientific Consensus - NASA Science",
+                "url": "https://science.nasa.gov/climate-change/scientific-consensus/",
+                "domain": "science.nasa.gov",
+                "source_tier": "high",
+                "stance": "neutral",
+                "snippet": "Oct 23, 2026 · This effort includes citing multiple peer-reviewed studies from research groups across the world, 1 illustrating the accuracy and consensus of research results (in this case, the scientific consensus on climate change) consistent with NASA’s scientific research portfolio.",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Earth's orbit",
+                "url": "https://en.wikipedia.org/wiki/Earth%27s_orbit",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Earth orbits the Sun at an average distance of 149.60 million km (92.96 million mi), or 8.317 light-minutes, in a counterclockwise direction as viewed",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Earth's orbit - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Earth's_orbit",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Earth orbits the Sun at an average distance of 149.60 million km (92.96 million mi), or 8.317 light-minutes, [1] in a counterclockwise direction as viewed from above the Northern Hemisphere. One complete orbit takes 365.256 days (1 sidereal year), during which time Earth has traveled 940 million km (584 million mi). [2] .",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Orbit of the Moon",
+                "url": "https://en.wikipedia.org/wiki/Orbit_of_the_Moon",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "heliocentric view its geocentric orbit is the result of Earth perturbing the Moon's orbit around the Sun. It orbits Earth in the prograde direction and completes",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Earth's Rotation & Revolution Around the Sun Explained ...The Earth Is Not Revolving Around The Sun But Something Else ...How fast is Earth moving? | SpaceFacts About Earth - Science@NASA",
+                "url": "https://www.britannica.com/video/Earth-rotation-axis-revolution-Sun/-159380",
+                "domain": "www.britannica.com",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Earth doesn’t just rotate, though—it also revolves around the Sun. In approximately 365 days, 6 hours, and 9 minutes, Earth completes one full trip around our home star. Jul 16, 2024 · While the Sun is unquestionably dominant in our Solar System, a fresh look at planetary motion highlights an interesting detail: Earth isn't actually orbiting the Sun. The reason for this update... Feb 27, 2025 · Earth orbits around the sun at a speed of 67,100 miles per hour (30 kilometers per second). That's the equivalent of traveling from Rio de Janeiro to Cape Town (or alternatively London to... Dec 5, 2025 · It takes about eight minutes for light from the Sun to reach our planet. As Earth orbits the Sun, it completes one rotation every 23.9 hours. It takes 365.25 days to complete one trip around the Sun. That extra quarter of a day presents a challenge to our calendar system, which counts one year as 365 days.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      "latency_ms": 12960.610400000405
+    },
+    {
+      "case": {
+        "id": "true-04",
+        "input_type": "text",
+        "content": "Mount Everest is located in the Himalayas.",
+        "category": "true",
+        "expected_verdicts": [
+          "Supported",
+          "Likely True"
+        ],
+        "notes": "Geography."
+      },
+      "result": {
+        "id": "237e4a5f-cf5d-4fae-9fd1-57cd215f53b9",
+        "cached": false,
+        "created_at": "2026-12-20T19:26:59.878721Z",
+        "input_summary": "Mount Everest is located in the Himalayas.",
+        "overall_verdict": "Supported",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 11319,
+        "claims": [
+          {
+            "claim": "Mount Everest is located in the Himalayas.",
+            "verdict": "Supported",
+            "confidence": 100,
+            "reasoning": "Multiple sources explicitly confirm that Mount Everest is located in the Himalayas. S2 states it is on the crest of the Great Himalayas, S3 identifies it as a peak in the Himalayas, and S4 notes it is part of the Himalaya.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Mount Everest - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Climbers typically ascend only part of Mount Everest's elevation, as the mountain's full elevation is measured from the geoid, which approximates sea level. The closest sea to Mount Everest's summit is the Bay of Bengal, almost 700 km (430 mi) away.",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Mount Everest | Height, Map, Deaths, Facts, & Climbers ...",
+                "url": "https://www.britannica.com/place/Mount-Everest",
+                "domain": "www.britannica.com",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Dec 8, 2026 · Mount Everest, mountain on the crest of the Great Himalayas of southern Asia that lies on the border between Nepal and the Tibet Autonomous Region of China. Reaching an elevation of 29,032 feet (8,849 meters), Mount Everest is the highest mountain in the world.",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Himalayas - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Himalayas",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "The Himalayas, [b] or Himalaya, [c] is a mountain range in Asia separating the plains of the Indian subcontinent from the Tibetan Plateau. The range has some of the highest peaks on Earth, including the highest, Mount Everest. More than 100 peaks exceeding elevations of 7,200 metres (23,600 feet) above sea level lie in the Himalayas.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Mount Everest - Education",
+                "url": "https://education.nationalgeographic.org/resource/mount-everest/",
+                "domain": "education.nationalgeographic.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Sep 15, 2026 · highest spot on Earth, approximately 8,850 meters (29,035 feet). Mount Everest is part of the Himalaya and straddles the border of Nepal and China.",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Where is Mt Everest located? Location, Map, Country & Height",
+                "url": "https://www.nepalhikingteam.com/where-is-mount-everest",
+                "domain": "www.nepalhikingteam.com",
+                "source_tier": "unknown",
+                "stance": "supports",
+                "snippet": "3 days ago · Mount Everest is located in Nepal and Tibet, on the border of the Himalayas. Discover its exact coordinates, height in meters/feet, and key facts.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "Wikipedia search unavailable: HTTP 429 Too Many Requests; retry-after=11; continuing with remaining sources.",
+          "Wikipedia search unavailable: HTTP 429 Too Many Requests; retry-after=7; continuing with remaining sources."
+        ]
+      },
+      "latency_ms": 11325.281200000063
+    },
+    {
+      "case": {
+        "id": "false-01",
+        "input_type": "text",
+        "content": "The Moon is made of cheese.",
+        "category": "false",
+        "expected_verdicts": [
+          "Likely False",
+          "Refuted"
+        ],
+        "notes": "Commonly disproved claim."
+      },
+      "result": {
+        "id": "34bb8bc4-f14e-420c-b4a6-99d512c3fd3c",
+        "cached": false,
+        "created_at": "2026-12-20T19:27:15.035414Z",
+        "input_summary": "The Moon is made of cheese.",
+        "overall_verdict": "Refuted",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 15151,
+        "claims": [
+          {
+            "claim": "The Moon is made of cheese.",
+            "verdict": "Refuted",
+            "confidence": 100,
+            "reasoning": "Evidence S1 and S5 explicitly describe the Moon's composition as a differentiated world with a core, mantle, and crust made of elements such as oxygen, silicon, magnesium, iron, calcium, and aluminium. This directly contradicts the claim that the Moon is made of cheese.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Moon Composition - NASA Science",
+                "url": "https://science.nasa.gov/moon/composition/",
+                "domain": "science.nasa.gov",
+                "source_tier": "high",
+                "stance": "refutes",
+                "snippet": "Jul 23, 2026 · The Moon is a differentiated world. This means that it is made of layers with different compositions. The Moon has a core, mantle, and crust.",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Origin of the Moon",
+                "url": "https://en.wikipedia.org/wiki/Origin_of_the_Moon",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "shared the Earth's composition, including isotopic abundances. The geology of the Moon has since been more independent of the Earth. A 2012 study on the depletion",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Composition of the Book of Psalms",
+                "url": "https://en.wikipedia.org/wiki/Composition_of_the_Book_of_Psalms",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "The Book of Psalms ( SAH(L)MZ, US also ; Biblical Hebrew: תְּהִלִּים, romanized: Tehillīm, lit. 'praises'; Ancient Greek: Ψαλμός, romanized: Psalmós; Latin: Liber Psalmorum; Arabic: مَزْمُور, romanized: Mazmūr, in Islam also called Zabur, Arabic: زَبُورُ, romanized: Zabūr), also known as the Psalter, is the first book of the third section of the Tanakh (Hebrew Bible) called Ketuvim ('Writings'), and a book of the Old Testament.The book is an anthology of Hebrew religious hymns. In the Jewish and Western Christian traditions, there are 150 psalms, and several more in the Eastern Christian churches. The book is divided into five sections, each ending with a doxology, a hymn of praise. There are several types of psalms, including hymns or songs of praise, communal and individual laments, royal psalms, imprecation, and individual thanksgivings. The book also includes psalms of communal thanksgiving, wisdom, pilgrimage, and other categories.Many of the psalms contain attributions to the name of King David and other Biblical figures, including Asaph, the sons of Korah, Moses, and Solomon. Davidic authorship of the Psalms is not accepted as a historical fact by modern scholars, who view i",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Geology of the Moon",
+                "url": "https://en.wikipedia.org/wiki/Geology_of_the_Moon",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "composition of the Moon, which is quite different from that of Earth. The Moon lacks a true atmosphere outside of a sparse layer of gas. Because of this",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Internal structure of the Moon - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Internal_structure_of_the_Moon",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "In terms of elements, the lunar crust is composed primarily of oxygen, silicon, magnesium, iron, calcium, and aluminium, but important minor and trace elements such as titanium, uranium, thorium, potassium, sulphur, manganese, chromium, [4] and hydrogen are present as well.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      "latency_ms": 15167.14359999969
+    },
+    {
+      "case": {
+        "id": "false-02",
+        "input_type": "text",
+        "content": "The Eiffel Tower is located in Tokyo, Japan.",
+        "category": "false",
+        "expected_verdicts": [
+          "Likely False",
+          "Refuted"
+        ],
+        "notes": "Incorrect location."
+      },
+      "result": {
+        "id": "36a204f9-3100-4273-b184-5d77ad8051dd",
+        "cached": false,
+        "created_at": "2026-12-20T19:27:29.214074Z",
+        "input_summary": "The Eiffel Tower is located in Tokyo, Japan.",
+        "overall_verdict": "Refuted",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 14162,
+        "claims": [
+          {
+            "claim": "The Eiffel Tower is located in Tokyo, Japan.",
+            "verdict": "Refuted",
+            "confidence": 100,
+            "reasoning": "Evidence S1 explicitly states that the Eiffel Tower is located in Paris, France. Evidence S2 and S4 clarify that Tokyo Tower is a separate structure in Tokyo that was inspired by the Eiffel Tower, not the Eiffel Tower itself.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Eiffel Tower",
+                "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "The Eiffel Tower (/ˈaɪfəl/ EYE-fəl; French: Tour Eiffel [tuʁ ɛfɛl] ) is a lattice tower on the Champ de Mars in Paris, France. It is named after the engineer",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Tokyo Tower - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Tokyo_Tower",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "At 332.9 meters (1,092 feet), it was the tallest tower in Japan until the construction of Tokyo Skytree in 2012. It is a lattice tower inspired by the Eiffel Tower, and is painted white and international orange to comply with air safety regulations.",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "The Man on the Eiffel Tower",
+                "url": "https://en.wikipedia.org/wiki/The_Man_on_the_Eiffel_Tower",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "The Man on the Eiffel Tower is a 1949 American-French mystery film, based on the 1931 novelette A Man's Head by Belgian writer Georges Simenon, featuring",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Tokyo Tower - The Japanese Eiffel Tower - Kanpai Japan",
+                "url": "https://www.kanpai-japan.com/tokyo/tower",
+                "domain": "www.kanpai-japan.com",
+                "source_tier": "unknown",
+                "stance": "refutes",
+                "snippet": "Mar 27, 2026 · Tokyo Tower is Japanese broadcasting tower looking like the Eiffel Tower, inaugurated in 1958 in Minato ward in the south of the capital. It is one of the highest metallic towers in the world, as it culminates at 333 meters high, with two observatories on the city.",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Gustave Eiffel",
+                "url": "https://en.wikipedia.org/wiki/Gustave_Eiffel",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "for the Eiffel Tower, designed by his company and built for the 1889 Universal Exposition in Paris, and his contribution to building the Statue of Liberty",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "DDGS search unavailable or rate-limited: DDGSException."
+        ]
+      },
+      "latency_ms": 14178.343900000073
+    },
+    {
+      "case": {
+        "id": "false-03",
+        "input_type": "text",
+        "content": "Humans have three hearts.",
+        "category": "false",
+        "expected_verdicts": [
+          "Likely False",
+          "Refuted"
+        ],
+        "notes": "Biology misconception."
+      },
+      "result": {
+        "id": "5c203059-1e5e-473d-9373-2755514cf361",
+        "cached": false,
+        "created_at": "2026-12-20T19:27:40.874649Z",
+        "input_summary": "Humans have three hearts.",
+        "overall_verdict": "Refuted",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 11645,
+        "claims": [
+          {
+            "claim": "Humans have three hearts.",
+            "verdict": "Refuted",
+            "confidence": 100,
+            "reasoning": "Evidence S1, S3, and S5 consistently describe the human heart as a singular organ, not three. S1 explicitly states the heart is a muscular organ consisting of four chambers, contradicting the claim that humans have three hearts.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Anatomy of the human heart - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Anatomy_of_the_human_heart",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "The heart is a muscular organ situated in the mediastinum. It consists of four chambers, four valves, two main arteries (the coronary arteries), and the conduction system.",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Human anatomy",
+                "url": "https://en.wikipedia.org/wiki/Human_anatomy",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Human anatomy (gr. ἀνατομία, \"dissection\", from ἀνά, \"up\", and τέμνειν, \"cut\") is primarily the scientific study of the morphology of the human body.",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Heart - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Heart",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "In humans, deoxygenated blood enters the heart through the right atrium from the superior and inferior venae cavae and passes to the right ventricle. From here, it is pumped into pulmonary circulation to the lungs, where it receives oxygen and gives off carbon dioxide.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Human body",
+                "url": "https://en.wikipedia.org/wiki/Human_body",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "vessels and blood, lymphatic vessels and lymph. The study of the human body includes anatomy, physiology, histology, and embryology. The body varies anatomically",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Heart | Structure, Function, Diagram, Anatomy, & Facts ...",
+                "url": "https://www.britannica.com/science/heart",
+                "domain": "www.britannica.com",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "Dec 11, 2026 · In humans it is situated between the two lungs and slightly to the left of center, behind the breastbone; it rests on the diaphragm, the muscular partition between the chest and the abdominal cavity. The heart consists of several layers of a tough muscular wall, the myocardium.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      "latency_ms": 11650.650399999904
+    },
+    {
+      "case": {
+        "id": "mixed-01",
+        "input_type": "text",
+        "content": "Coffee contains caffeine and always improves sleep quality.",
+        "category": "mixed",
+        "expected_verdicts": [
+          "Mixed"
+        ],
+        "notes": "A true component plus a sweeping health claim."
+      },
+      "result": {
+        "id": "287bf0b2-6ff7-4f9a-9710-7cf3ac07af46",
+        "cached": false,
+        "created_at": "2026-12-20T19:27:50.942047Z",
+        "input_summary": "Coffee contains caffeine and always improves sleep quality.",
+        "overall_verdict": "Supported",
+        "overall_confidence": 100,
+        "skipped_opinions": [
+          "Coffee always improves sleep quality."
+        ],
+        "processing_ms": 10062,
+        "claims": [
+          {
+            "claim": "Coffee contains caffeine.",
+            "verdict": "Supported",
+            "confidence": 100,
+            "reasoning": "Multiple sources confirm that coffee contains caffeine. S1 explicitly states that a cup of coffee contains caffeine, S2 refers to coffee beans as 'caffeine-containing materials', and S3 provides specific percentages of caffeine found in Arabica and robusta coffee beans.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Caffeine",
+                "url": "https://en.wikipedia.org/wiki/Caffeine",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "lactating women do not raise safety concerns for the fetus or breast-fed infants. A 6-ounce cup of coffee typically contains 50–175 mg of caffeine, depending",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Decaffeination",
+                "url": "https://en.wikipedia.org/wiki/Decaffeination",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Decaffeination is the removal of caffeine from coffee beans, cocoa, tea leaves, and other caffeine-containing materials. Decaffeinated products are commonly",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Coffee bean",
+                "url": "https://en.wikipedia.org/wiki/Coffee_bean",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "of the coffee produced worldwide, respectively. Arabica beans contain 0.8–1.4% caffeine and robusta beans contain 1.7–4.0% caffeine. As coffee is one",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "List of coffee drinks",
+                "url": "https://en.wikipedia.org/wiki/List_of_coffee_drinks",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "chains. The caffeine content in coffee beans may be reduced via one of several decaffeination processes to produce decaffeinated coffee, also known as",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "DDGS search unavailable or rate-limited: DDGSException."
+        ]
+      },
+      "latency_ms": 10067.157800000132
+    },
+    {
+      "case": {
+        "id": "mixed-02",
+        "input_type": "text",
+        "content": "Electric cars produce no emissions anywhere in their lifecycle.",
+        "category": "mixed",
+        "expected_verdicts": [
+          "Mixed",
+          "Likely False"
+        ],
+        "notes": "Tailpipe and lifecycle emissions differ."
+      },
+      "result": {
+        "id": "54ffc271-5f03-47d4-b68a-711377836a34",
+        "cached": false,
+        "created_at": "2026-12-20T19:28:03.552639Z",
+        "input_summary": "Electric cars produce no emissions anywhere in their lifecycle.",
+        "overall_verdict": "Refuted",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 12605,
+        "claims": [
+          {
+            "claim": "Electric cars produce no emissions during their lifecycle.",
+            "verdict": "Refuted",
+            "confidence": 100,
+            "reasoning": "The claim that electric cars produce no emissions during their lifecycle is refuted by evidence. S2 clarifies that while electric vehicles have zero tailpipe emissions, the electricity production used to power them generates emissions. Additionally, S4 indicates that the manufacturing of batteries for electric cars results in CO2 emissions.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Electric car use by country",
+                "url": "https://en.wikipedia.org/wiki/Electric_car_use_by_country",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "(PHEVs), which combine battery power with internal combustion engines. The popularity of electric vehicles has been expanding rapidly due to government",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Emissions from Electric Vehicles - Alternative Fuels Data Center",
+                "url": "https://afdc.energy.gov/vehicles/electric-emissions",
+                "domain": "afdc.energy.gov",
+                "source_tier": "high",
+                "stance": "refutes",
+                "snippet": "All-electric vehicles and PHEVs running only on electricity have zero tailpipe emissions, but electricity production, such as power plants, may generate emissions.",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Electric vehicle",
+                "url": "https://en.wikipedia.org/wiki/Electric_vehicle",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "zero-emission vehicle options. Manufacturers mostly switched to hybrids that use internal combustion engines like conventional vehicles, but add electric motors",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "How much CO2 is emitted by manufacturing batteries?",
+                "url": "https://climate.mit.edu/ask-mit/how-much-co2-emitted-manufacturing-batteries",
+                "domain": "climate.mit.edu",
+                "source_tier": "high",
+                "stance": "refutes",
+                "snippet": "Aug 8, 2025 · It depends exactly where and how the battery is made—but when it comes to clean technologies like electric cars and solar power, even the dirtiest batteries emit less CO2 than using no battery at all.",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Hydrogen vehicle",
+                "url": "https://en.wikipedia.org/wiki/Hydrogen_vehicle",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "A hydrogen vehicle is a vehicle that uses hydrogen to move. Hydrogen vehicles include some road vehicles, rail vehicles, space rockets, forklifts, ships",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "DDGS search unavailable or rate-limited: DDGSException."
+        ]
+      },
+      "latency_ms": 12620.466399999714
+    },
+    {
+      "case": {
+        "id": "opinion-01",
+        "input_type": "text",
+        "content": "In my opinion, rainy days are beautiful.",
+        "category": "opinion",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Subjective preference should be skipped."
+      },
+      "result": {
+        "id": "bf6a4e94-bad2-45f8-8cb8-ff6a44d228f6",
+        "cached": false,
+        "created_at": "2026-12-20T19:28:04.463177Z",
+        "input_summary": "In my opinion, rainy days are beautiful.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [
+          "In my opinion, rainy days are beautiful."
+        ],
+        "processing_ms": 895,
+        "claims": [],
+        "warnings": []
+      },
+      "latency_ms": 910.3345000003173
+    },
+    {
+      "case": {
+        "id": "opinion-02",
+        "input_type": "text",
+        "content": "This is the best movie ever made.",
+        "category": "opinion",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Value judgment, not objectively checkable."
+      },
+      "result": {
+        "id": "265d8159-6218-4610-9248-380b1800ac95",
+        "cached": false,
+        "created_at": "2026-12-20T19:28:05.292455Z",
+        "input_summary": "This is the best movie ever made.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [
+          "This is the best movie ever made."
+        ],
+        "processing_ms": 814,
+        "claims": [],
+        "warnings": []
+      },
+      "latency_ms": 829.3824000002132
+    },
+    {
+      "case": {
+        "id": "satire-01",
+        "input_type": "text",
+        "content": "Satire: The Onion reports that the moon has been elected mayor of Earth.",
+        "category": "satire",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Satire should not be treated as a factual refutation."
+      },
+      "result": {
+        "id": "95fc1a6e-3014-46f7-82bd-43b4d63b299a",
+        "cached": false,
+        "created_at": "2026-12-20T19:28:06.527340Z",
+        "input_summary": "Satire: The Onion reports that the moon has been elected mayor of Earth.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [
+          "The Onion reports that the moon has been elected mayor of Earth."
+        ],
+        "processing_ms": 1219,
+        "claims": [],
+        "warnings": []
+      },
+      "latency_ms": 1236.157700000149
+    },
+    {
+      "case": {
+        "id": "unverified-01",
+        "input_type": "text",
+        "content": "A newly discovered island named Virelia appeared in the Pacific yesterday.",
+        "category": "unverifiable",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Novel event with no established evidence."
+      },
+      "result": {
+        "id": "0bdcdd6a-c62a-4a9e-8240-242b2c604329",
+        "cached": false,
+        "created_at": "2026-12-20T19:28:20.712714Z",
+        "input_summary": "A newly discovered island named Virelia appeared in the Pacific yesterday.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 14168,
+        "claims": [
+          {
+            "claim": "A new island named Virelia was discovered in the Pacific Ocean yesterday.",
+            "verdict": "Unverified",
+            "confidence": 100,
+            "reasoning": "The provided evidence (S1, S2, S3, S4, S5) discusses various existing islands in the Pacific Ocean (Diomede Islands, Banaba, Howland Island, Teraina, and New Zealand) but contains no information regarding a new island named 'Virelia' or any recent discovery of such an island.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Diomede Islands",
+                "url": "https://en.wikipedia.org/wiki/Diomede_Islands",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Because of this, the islands are sometimes called Tomorrow Island (Big Diomede) and Yesterday Island (Little Diomede). The islands are named for the Greek",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Banaba - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Banaba",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "\"When I was a small child – aged five and six, I think – I spent two years on Ocean Island, a dot in the Pacific Ocean near the equator. (Ocean Island is now called Banaba.)",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Howland Island",
+                "url": "https://en.wikipedia.org/wiki/Howland_Island",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Howland Island (/ˈhaʊlənd/) is an uninhabited coral island and strict nature reserve located just north of the equator in the central Pacific Ocean, about",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Teraina - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Teraina",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Teraina (written also Teeraina, [1] also known as Washington Island – these two names are constitutional [2]) is a coral atoll in the central Pacific Ocean and part of the Northern Line Islands which belong to Kiribati.",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "New Zealand",
+                "url": "https://en.wikipedia.org/wiki/New_Zealand",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "New Zealand (NZ; Māori: Aotearoa, pronounced [aɔˈtɛaɾɔa] ) is an island country in the southwestern Pacific Ocean. It comprises two main landmasses—the",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "DDGS search unavailable or rate-limited: DDGSException."
+        ]
+      },
+      "latency_ms": 14197.326400000748
+    },
+    {
+      "case": {
+        "id": "unverified-02",
+        "input_type": "text",
+        "content": "The 2098 World Chess Championship will be held in the city of Norvale.",
+        "category": "unverifiable",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Future event and obscure venue."
+      },
+      "result": {
+        "id": "40a27900-978c-4673-98fd-fe66ea7b9c22",
+        "cached": false,
+        "created_at": "2026-12-20T19:28:32.483268Z",
+        "input_summary": "The 2098 World Chess Championship will be held in the city of Norvale.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 11741,
+        "claims": [
+          {
+            "claim": "The 2098 World Chess Championship will be held in the city of Norvale.",
+            "verdict": "Unverified",
+            "confidence": 100,
+            "reasoning": "None of the provided sources (S1, S2, S3, S4, S5) contain any information regarding a World Chess Championship in the year 2098 or the city of Norvale. The evidence provided discusses past or near-future championships (1998, 2021, 2025).",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "FIDE World Chess Championship 1998 - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/FIDE_World_Chess_Championship_1998",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "The FIDE World Chess Championship 1998 was contested in a match between the FIDE World Champion Anatoly Karpov and the challenger Viswanathan Anand. The match took place between 2 January and 9 January 1998 in Lausanne, Switzerland.",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "World Rapid Chess Championship 2021",
+                "url": "https://en.wikipedia.org/wiki/World_Rapid_Chess_Championship_2021",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "The World Rapid Chess Championship 2021 was the 2021 edition of the annual World Rapid Chess Championship held by FIDE to determine the world champion",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "FIDE World Chess Championships - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/FIDE_World_Chess_Championships",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "FIDE World Chess Championships are events organised by the International Chess Federation to determine World Chess Champions across different formats and categories based on age and gender. The following are the reigning World Championships and the reigning World Champions respectively.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "World Rapid and Blitz Team Chess Championships 2025",
+                "url": "https://en.wikipedia.org/wiki/World_Rapid_and_Blitz_Team_Chess_Championships_2025",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "The World Rapid and Blitz Team Chess Championships 2025 was a team chess tournament organized by the International Chess Federation (FIDE) to determine",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "FIDE World Chess Championship 1998 - Wikidata",
+                "url": "https://www.wikidata.org/wiki/Q2562809",
+                "domain": "www.wikidata.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "FIDE World Chess Championships 1998–2004 follows FIDE World Chess Championship 1996 followed by FIDE World Chess Championship 1999 0 references sport chess 1 reference imported from Wikimedia project English Wikipedia country Switzerland 0 references location Lausanne 1 reference imported from Wikimedia project Norwegian Wikipedias Wikimedia ...",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      "latency_ms": 11757.268600000316
+    },
+    {
+      "case": {
+        "id": "unverified-03",
+        "input_type": "text",
+        "content": "In 1842, a village called Elmbrook declared a festival for blue snow every 17 years.",
+        "category": "unverifiable",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Obscure historical claim; don't infer false from sparse evidence."
+      },
+      "result": {
+        "id": "b69252df-39e0-4a3f-b338-ec72e60c7e05",
+        "cached": false,
+        "created_at": "2026-12-20T19:28:45.551572Z",
+        "input_summary": "In 1842, a village called Elmbrook declared a festival for blue snow every 17 years.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 13053,
+        "claims": [
+          {
+            "claim": "In 1842, a village called Elmbrook declared a festival for blue snow every 17 years.",
+            "verdict": "Unverified",
+            "confidence": 100,
+            "reasoning": "None of the provided sources (S1, S2, S3, S4, S5) contain any information regarding a festival for blue snow or any events occurring in 1842 related to such a claim. The sources only discuss the Elmbrook Historical Society, Elmbrook Memorial hospital, Elmbrook Middle School, and Elmbrook Church in the context of modern or general historical records, none of which mention the specific claim.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Elmbrook Historical Society",
+                "url": "http://www.elmbrookhistoricalsociety.org/historic-preservation.html",
+                "domain": "www.elmbrookhistoricalsociety.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Do you have memories, old photographs and other records of the families or businesses who lived or worked in the City of Brookfield, the Township of Brookfield or the Village of Elm Grove? If you do, please contact the Elmbrook Historical Society at (262)782-4057.",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Milwaukee",
+                "url": "https://en.wikipedia.org/wiki/Milwaukee",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Heart Hospital, Elmbrook Memorial (Brookfield), and other outpatient clinics in the Milwaukee area. The Medical College of Wisconsin is one of two medical",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Elmbrook Historical Society",
+                "url": "http://www.elmbrookhistoricalsociety.org/",
+                "domain": "www.elmbrookhistoricalsociety.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "The mission of this organization shall be the collection, preservation and dissemination of materials and information relating to the history of the City of Brookfield, the Village of Elm Grove, the Town of Brookfield and the County of Waukesha.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Dead to the World Tour",
+                "url": "https://en.wikipedia.org/wiki/Dead_to_the_World_Tour",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "administration of Elmbrook Middle School in Milwaukee banned the \"Marilyn Manson look\" from school premises after a fight broke out between a faction of Marilyn",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Events | Elmbrook Church",
+                "url": "https://www.elmbrook.org/event-list",
+                "domain": "www.elmbrook.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "See what's coming up at Elmbrook. Find classes, gatherings, and events at Brookfield, Lake Country, and En Espanol.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "DDGS search unavailable or rate-limited: DDGSException."
+        ]
+      },
+      "latency_ms": 13069.947999999386
+    }
+  ]
+}

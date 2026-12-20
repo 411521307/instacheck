@@ -1,0 +1,1186 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "case_count": 15,
+  "successful": 15,
+  "metrics": {
+    "Verdict accuracy": "80.0% (12/15)",
+    "Valid citation rate": "87.5%",
+    "Opinion/satire skip accuracy": "66.7% (2/3)",
+    "Unverified-vs-False discipline": "100.0% (3/3)",
+    "Average latency": "3730 ms",
+    "p95 latency": "6362 ms"
+  },
+  "records": [
+    {
+      "case": {
+        "id": "true-01",
+        "input_type": "text",
+        "content": "The Eiffel Tower is located in Paris, France.",
+        "category": "true",
+        "expected_verdicts": [
+          "Supported",
+          "Likely True"
+        ],
+        "notes": "Stable geographic fact."
+      },
+      "result": {
+        "id": "67edae70-77fa-4fec-874e-2d35a58f5bbd",
+        "cached": false,
+        "created_at": "2026-12-20T21:12:03.553487Z",
+        "input_summary": "The Eiffel Tower is located in Paris, France.",
+        "overall_verdict": "Supported",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 6339,
+        "claims": [
+          {
+            "claim": "The Eiffel Tower is located in Paris, France.",
+            "verdict": "Supported",
+            "confidence": 100,
+            "reasoning": "Evidence S3 explicitly states that the Eiffel Tower is located on the Champ de Mars in Paris, France.",
+            "fact_checks": [
+              {
+                "publisher": "Snopes",
+                "title": "Did France light Eiffel Tower blue to celebrate Democrats' midterm ...",
+                "rating": "False",
+                "url": "https://www.snopes.com/fact-check/france-eiffel-tower-blue-midterms/"
+              },
+              {
+                "publisher": "Snopes.com",
+                "title": "Eiffel Tower Set Ablaze by Terrorists",
+                "rating": "False",
+                "url": "https://www.snopes.com/fact-check/eiffel-tower-terrorist-attack/"
+              },
+              {
+                "publisher": "AFP Fact Check",
+                "title": "Video of burning Eiffel Tower is AI-generated, not footage of French ...",
+                "rating": "AI-generated",
+                "url": "https://factcheck.afp.com/doc.afp.com.D4X6363"
+              }
+            ],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Eiffel Tower replicas and derivatives",
+                "url": "https://en.wikipedia.org/wiki/Eiffel_Tower_replicas_and_derivatives",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "one of the most iconic and recognizable structures in the world, the Eiffel Tower, completed in 1889, has been the inspiration for the creation of over",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Did France light Eiffel Tower blue to celebrate Democrats' midterm ...",
+                "url": "https://www.snopes.com/fact-check/france-eiffel-tower-blue-midterms/",
+                "domain": "www.snopes.com",
+                "source_tier": "high",
+                "stance": "neutral",
+                "snippet": "Snopes: False",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Eiffel Tower",
+                "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "The Eiffel Tower (/ˈaɪfəl/ EYE-fəl; French: Tour Eiffel [tuʁ ɛfɛl] ) is a lattice tower on the Champ de Mars in Paris, France. It is named after the engineer",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Eiffel Tower Set Ablaze by Terrorists",
+                "url": "https://www.snopes.com/fact-check/eiffel-tower-terrorist-attack/",
+                "domain": "www.snopes.com",
+                "source_tier": "high",
+                "stance": "neutral",
+                "snippet": "Snopes.com: False",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Video of burning Eiffel Tower is AI-generated, not footage of French ...",
+                "url": "https://factcheck.afp.com/doc.afp.com.D4X6363",
+                "domain": "factcheck.afp.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "AFP Fact Check: AI-generated",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      "latency_ms": 6361.547399999836
+    },
+    {
+      "case": {
+        "id": "true-02",
+        "input_type": "text",
+        "content": "Water is composed of hydrogen and oxygen atoms.",
+        "category": "true",
+        "expected_verdicts": [
+          "Supported",
+          "Likely True"
+        ],
+        "notes": "Basic chemistry fact."
+      },
+      "result": {
+        "id": "52f8ff51-2a29-4669-ba5b-0ac2bcf7dd09",
+        "cached": false,
+        "created_at": "2026-12-20T21:12:09.233052Z",
+        "input_summary": "Water is composed of hydrogen and oxygen atoms.",
+        "overall_verdict": "Supported",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 5663,
+        "claims": [
+          {
+            "claim": "Water is composed of hydrogen and oxygen atoms.",
+            "verdict": "Supported",
+            "confidence": 100,
+            "reasoning": "Multiple sources confirm that water is composed of hydrogen and oxygen atoms. S1 explicitly states that a water molecule contains one oxygen and two hydrogen atoms. S4 and S5 also confirm that water is composed of hydrogen and oxygen.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Water | H2O | CID 962 - PubChem",
+                "url": "https://pubchem.ncbi.nlm.nih.gov/compound/Water",
+                "domain": "pubchem.ncbi.nlm.nih.gov",
+                "source_tier": "high",
+                "stance": "supports",
+                "snippet": "Water (chemical formula: H2O) is a transparent fluid which forms the world's streams, lakes, oceans and rain, and is the major constituent of the fluids of organisms. As a chemical compound, a water molecule contains one oxygen and two hydrogen atoms that are connected by covalent bonds.",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Chemical composition",
+                "url": "https://en.wikipedia.org/wiki/Chemical_composition",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "A chemical composition specifies the identity, arrangement, and ratio of the chemical elements making up a compound by way of chemical and atomic bonds",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Water - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Water",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Water is an inorganic compound with the chemical formula H2O. It is a transparent, tasteless, odorless, [c] and nearly colorless chemical substance. It is the main constituent of Earth's streams, lakes, and oceans. Water is also the fluid of all known living organisms, in which it acts as a solvent.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Water | Definition, Chemical Formula, Structure, Molecule ...",
+                "url": "https://www.britannica.com/science/water",
+                "domain": "www.britannica.com",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Nov 18, 2026 · Water, substance composed of the chemical elements hydrogen and oxygen and existing in gaseous, liquid, and solid states. It is one of the most plentiful of compounds and has the important ability to dissolve many other substances, which was essential to the development of life.",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Water Chemistry - Chemistry LibreTexts",
+                "url": "https://chem.libretexts.org/Bookshelves/Environmental_Chemistry/Supplemental_Modules_(Environmental_Chemistry)/Aquatic_Chemistry/Water_Chemistry",
+                "domain": "chem.libretexts.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Water consists of only hydrogen and oxygen. Both elements have natural stable and radioactive isotopes. Due to these isotopes, water molecules of masses roughly 18 (H 216 O) to 22 (D 218 O) are expected to form. Isotopes and their abundances of H and O are given below.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      "latency_ms": 5693.202000000383
+    },
+    {
+      "case": {
+        "id": "true-03",
+        "input_type": "text",
+        "content": "The Earth orbits the Sun.",
+        "category": "true",
+        "expected_verdicts": [
+          "Supported",
+          "Likely True"
+        ],
+        "notes": "Stable astronomical fact."
+      },
+      "result": {
+        "id": "9fc3fd32-70d5-4f33-b5f9-e17291569448",
+        "cached": false,
+        "created_at": "2026-12-20T21:12:14.913037Z",
+        "input_summary": "The Earth orbits the Sun.",
+        "overall_verdict": "Supported",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 5649,
+        "claims": [
+          {
+            "claim": "The Earth orbits the Sun.",
+            "verdict": "Supported",
+            "confidence": 100,
+            "reasoning": "Multiple sources confirm that the Earth orbits the Sun. S1 explicitly states that 'Earth orbits the Sun,' and S5 explains that under the heliocentric model, which is the modern scientific understanding, the Earth and other planets revolve around the Sun.",
+            "fact_checks": [
+              {
+                "publisher": "AP News",
+                "title": "NASA did not attribute climate change to the Earth's orbit",
+                "rating": "False",
+                "url": "https://apnews.com/article/fact-check-NASA-climate-change-547058505788"
+              },
+              {
+                "publisher": "Snopes",
+                "title": "FACT CHECK: NASA Confirms Existence of Earth's Second Moon?",
+                "rating": "False",
+                "url": "https://www.snopes.com/fact-check/nasa-confirms-existence-of-earths-second-moon/"
+              }
+            ],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Earth's orbit",
+                "url": "https://en.wikipedia.org/wiki/Earth%27s_orbit",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Earth orbits the Sun at an average distance of 149.60 million km (92.96 million mi), or 8.317 light-minutes, in a counterclockwise direction as viewed",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "NASA did not attribute climate change to the Earth's orbit",
+                "url": "https://apnews.com/article/fact-check-NASA-climate-change-547058505788",
+                "domain": "apnews.com",
+                "source_tier": "high",
+                "stance": "neutral",
+                "snippet": "AP News: False",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Heliocentrism - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Heliocentrism",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Heliocentrism[a] (also known as the heliocentric model) is a superseded astronomical model that placed the Sun at the center of the universe, with the Earth and the planets in its orbit. It superseded geocentrism, which placed the Earth at the center of the universe.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "FACT CHECK: NASA Confirms Existence of Earth's Second Moon?",
+                "url": "https://www.snopes.com/fact-check/nasa-confirms-existence-of-earths-second-moon/",
+                "domain": "www.snopes.com",
+                "source_tier": "high",
+                "stance": "neutral",
+                "snippet": "Snopes: False",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Heliocentrism | Definition, History, & Facts | BritannicaHeliocentric Model of the Solar System (Heliocentrism)Heliocentrism: Definition, origin and model | SpaceHeliocentrism - Solar System Models - NAAPThe Heliocentric Model | ASTRO 801: Planets, Stars, Galaxies ...Copernican heliocentrism - Wikipedia",
+                "url": "https://www.britannica.com/science/heliocentrism",
+                "domain": "www.britannica.com",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Nov 9, 2026 · Heliocentrism, a cosmological model in which the Sun is assumed to lie at or near a central point (e.g., of the solar system or of the universe) while the Earth and other bodies revolve around it. Feb 21, 2026 · Learn the heliocentric model of the Solar System, its history, evidence, mathematics, and differences from the geocentric model. Apr 8, 2022 · Following the theory of heliocentrism, today we know that Earth, and the other planets of the solar system, are all in orbit around the sun. However, it was once believed that Earth was at... Like the geocentric model, the earth was believed to be round. Mercury and Venus were closer to the sun than the earth and so always appeared near the sun. As the earth passed Mars, Jupiter, and Saturn during opposition, the planets would appear to undergo retrograde motion. The astronomer given the credit for presenting the first version of our modern view of the Solar System is Nicolaus Copernicus, who was an advocate for the heliocentric, or Sun-centered model of the solar system. Copernican heliocentrism is the astronomical model developed by the Renaissance astronomer Nicolaus Copernicus and published in 1543. This model posit",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      "latency_ms": 5678.4220000008645
+    },
+    {
+      "case": {
+        "id": "true-04",
+        "input_type": "text",
+        "content": "Mount Everest is located in the Himalayas.",
+        "category": "true",
+        "expected_verdicts": [
+          "Supported",
+          "Likely True"
+        ],
+        "notes": "Geography."
+      },
+      "result": {
+        "id": "ed105988-6872-40a3-b25e-e88fbc89eb0c",
+        "cached": false,
+        "created_at": "2026-12-20T21:12:20.605774Z",
+        "input_summary": "Mount Everest is located in the Himalayas.",
+        "overall_verdict": "Supported",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 5663,
+        "claims": [
+          {
+            "claim": "Mount Everest is located in the Himalayas.",
+            "verdict": "Supported",
+            "confidence": 100,
+            "reasoning": "Evidence S4 explicitly states that Kala Patthar is a mountain located in front of Everest, in the Himalayas. Additionally, the title of the fact-check in S2 refers to 'Mount Everest in the Himalayas', confirming the location.",
+            "fact_checks": [
+              {
+                "publisher": "Fact Crescendo Sri Lanka",
+                "title": "This is NOT a View of Mount Everest in the Himalayas during Winter!",
+                "rating": "Misleading",
+                "url": "https://srilanka.factcrescendo.com/english/misleading-photo-viral-as-an-image-of-mt-everest/"
+              }
+            ],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "List of people who died climbing Mount Everest",
+                "url": "https://en.wikipedia.org/wiki/List_of_people_who_died_climbing_Mount_Everest",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "people have died while attempting to reach—or return from—the summit of Mount Everest which, at 8,848.86 m (29,031 ft 8+1⁄2 in), is Earth's highest mountain",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "This is NOT a View of Mount Everest in the Himalayas during Winter!",
+                "url": "https://srilanka.factcrescendo.com/english/misleading-photo-viral-as-an-image-of-mt-everest/",
+                "domain": "srilanka.factcrescendo.com",
+                "source_tier": "unknown",
+                "stance": "supports",
+                "snippet": "Fact Crescendo Sri Lanka: Misleading",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "1996 Mount Everest disaster",
+                "url": "https://en.wikipedia.org/wiki/1996_Mount_Everest_disaster",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "10–11 May 1996, eight climbers were caught in a blizzard and died on Mount Everest while attempting to descend from the summit. Over that season, 12 people",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Mount Everest webcam",
+                "url": "https://en.wikipedia.org/wiki/Mount_Everest_webcam",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Mount Everest. It is a webcam located on Kala Patthar, a mountain in Nepal located in front of Everest, in the Himalayas Himalaya, at an elevation of",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "List of Mount Everest guides",
+                "url": "https://en.wikipedia.org/wiki/List_of_Mount_Everest_guides",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "is a list of notable Mount Everest guides, which are professional mountaineers (and mountaineering firms) who help people to ascend Mount Everest in the",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      "latency_ms": 5681.248000000778
+    },
+    {
+      "case": {
+        "id": "false-01",
+        "input_type": "text",
+        "content": "The Moon is made of cheese.",
+        "category": "false",
+        "expected_verdicts": [
+          "Likely False",
+          "Refuted"
+        ],
+        "notes": "Commonly disproved claim."
+      },
+      "result": {
+        "id": "aaeec286-79f1-4ebe-81b1-be3faaf1888f",
+        "cached": false,
+        "created_at": "2026-12-20T21:12:26.720372Z",
+        "input_summary": "The Moon is made of cheese.",
+        "overall_verdict": "Refuted",
+        "overall_confidence": 95,
+        "skipped_opinions": [],
+        "processing_ms": 6097,
+        "claims": [
+          {
+            "claim": "The Moon is made of cheese.",
+            "verdict": "Refuted",
+            "confidence": 95,
+            "reasoning": "The provided evidence describes the Moon as a natural satellite with a specific geology and composition (S1, S2, S3). While the evidence does not explicitly state 'the Moon is not made of cheese,' it establishes the Moon as a geological body with a composition related to Earth's (S1) and distinct geological characteristics (S2), which contradicts the claim that it is made of cheese.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Origin of the Moon",
+                "url": "https://en.wikipedia.org/wiki/Origin_of_the_Moon",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "shared the Earth's composition, including isotopic abundances. The geology of the Moon has since been more independent of the Earth. A 2012 study on the depletion",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Geology of the Moon",
+                "url": "https://en.wikipedia.org/wiki/Geology_of_the_Moon",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "composition of the Moon, which is quite different from that of Earth. The Moon lacks a true atmosphere outside of a sparse layer of gas. Because of this",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Moon",
+                "url": "https://en.wikipedia.org/wiki/Moon",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "The Moon is the only natural satellite of Earth. It orbits Earth in an elliptical path with distances varying between 356,400 km (221,500 mi) (perigee)",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "What Was I Made For?",
+                "url": "https://en.wikipedia.org/wiki/What_Was_I_Made_For%3F",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "\"What Was I Made For?\" is a song by American singer-songwriter Billie Eilish. It was released through Atlantic, Darkroom, and Interscope Records on July",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Moon landing",
+                "url": "https://en.wikipedia.org/wiki/Moon_landing",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Moon landing (also known as a lunar landing) is the arrival of a crewed or robotic lander on the Moon. The first human-made object to touch the Moon was",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      "latency_ms": 6115.769400001227
+    },
+    {
+      "case": {
+        "id": "false-02",
+        "input_type": "text",
+        "content": "The Eiffel Tower is located in Tokyo, Japan.",
+        "category": "false",
+        "expected_verdicts": [
+          "Likely False",
+          "Refuted"
+        ],
+        "notes": "Incorrect location."
+      },
+      "result": {
+        "id": "704e4395-483e-4655-b1e3-a8398096edb8",
+        "cached": false,
+        "created_at": "2026-12-20T21:12:32.315351Z",
+        "input_summary": "The Eiffel Tower is located in Tokyo, Japan.",
+        "overall_verdict": "Refuted",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 5576,
+        "claims": [
+          {
+            "claim": "The Eiffel Tower is located in Tokyo, Japan.",
+            "verdict": "Refuted",
+            "confidence": 100,
+            "reasoning": "Evidence S1 explicitly states that the Eiffel Tower is located on the Champ de Mars in Paris, France. Evidence S5 clarifies that while Tokyo has a lattice tower, it is the 'Tokyo Tower,' which was merely inspired by the Eiffel Tower, not the Eiffel Tower itself.",
+            "fact_checks": [
+              {
+                "publisher": "Snopes",
+                "title": "The Eiffel Tower Grows During Summers, Shrinks in Winters. Here's ...",
+                "rating": "Mostly True",
+                "url": "https://www.snopes.com/fact-check/eiffel-tower-grows-summer-shrinks-winter/"
+              }
+            ],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Eiffel Tower",
+                "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "The Eiffel Tower (/ˈaɪfəl/ EYE-fəl; French: Tour Eiffel [tuʁ ɛfɛl] ) is a lattice tower on the Champ de Mars in Paris, France. It is named after the engineer",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "The Eiffel Tower Grows During Summers, Shrinks in Winters. Here's ...",
+                "url": "https://www.snopes.com/fact-check/eiffel-tower-grows-summer-shrinks-winter/",
+                "domain": "www.snopes.com",
+                "source_tier": "high",
+                "stance": "neutral",
+                "snippet": "Snopes: Mostly True",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "The Man on the Eiffel Tower",
+                "url": "https://en.wikipedia.org/wiki/The_Man_on_the_Eiffel_Tower",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "The Man on the Eiffel Tower is a 1949 American-French mystery film, based on the 1931 novelette A Man's Head by Belgian writer Georges Simenon, featuring",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Gustave Eiffel",
+                "url": "https://en.wikipedia.org/wiki/Gustave_Eiffel",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "for the Eiffel Tower, designed by his company and built for the 1889 Universal Exposition in Paris, and his contribution to building the Statue of Liberty",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Tokyo Tower",
+                "url": "https://en.wikipedia.org/wiki/Tokyo_Tower",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "tallest tower in Japan until the construction of Tokyo Skytree in 2012. It is a lattice tower inspired by the Eiffel Tower, and is painted white and international",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      "latency_ms": 5583.818500001144
+    },
+    {
+      "case": {
+        "id": "false-03",
+        "input_type": "text",
+        "content": "Humans have three hearts.",
+        "category": "false",
+        "expected_verdicts": [
+          "Likely False",
+          "Refuted"
+        ],
+        "notes": "Biology misconception."
+      },
+      "result": {
+        "id": "6dd014ef-f369-4096-8328-14b4ae60e094",
+        "cached": false,
+        "created_at": "2026-12-20T21:12:37.805114Z",
+        "input_summary": "Humans have three hearts.",
+        "overall_verdict": "Refuted",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 5482,
+        "claims": [
+          {
+            "claim": "Humans have three hearts.",
+            "verdict": "Refuted",
+            "confidence": 100,
+            "reasoning": "Multiple sources explicitly state that humans have only one heart. S4 clarifies that the idea of humans having multiple hearts is a misconception, and S5 confirms that the human body is biologically engineered with a single, four-chambered heart.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Human body",
+                "url": "https://en.wikipedia.org/wiki/Human_body",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "vessels and blood, lymphatic vessels and lymph. The study of the human body includes anatomy, physiology, histology, and embryology. The body varies anatomically",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Can a human have a 3 chambered heart? - The Institute for ...",
+                "url": "https://iere.org/can-a-human-have-a-3-chambered-heart/",
+                "domain": "iere.org",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "Feb 21, 2026 · While exceptionally rare, it is theoretically possible for a human to be born with a three-chambered heart, though it usually signifies severe congenital heart defects with significant health implications.",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Human skeleton",
+                "url": "https://en.wikipedia.org/wiki/Human_skeleton",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "difference of opinions on how and when to count a cartilage as bone (which both sometimes do, unlike modern anatomy). The study of bones in ancient Greece",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Do humans have a pair of hearts? - Animal Research & Wildlife ...",
+                "url": "https://iere.org/animals/do-humans-have-a-pair-of-hearts/",
+                "domain": "iere.org",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "Jul 24, 2026 · Do Humans Have a Pair of Hearts? The Truth Behind the Double-Heart Myth No, humans have only one heart, a single, remarkably efficient organ responsible for pumping blood throughout the body. While the idea of do humans have a pair of hearts? may sound intriguing, it’s a misconception.",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Do Humans Have 3 Hearts? [The Truth About Human Anatomy]",
+                "url": "https://mindspectrum.blog/do-humans-have-3-hearts",
+                "domain": "mindspectrum.blog",
+                "source_tier": "unknown",
+                "stance": "refutes",
+                "snippet": "Oct 5, 2026 · No, humans do not have three hearts; the human body is biologically engineered with a single, four-chambered heart that serves as the central pump for the entire circulatory system.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      "latency_ms": 5492.834899998343
+    },
+    {
+      "case": {
+        "id": "mixed-01",
+        "input_type": "text",
+        "content": "Coffee contains caffeine and always improves sleep quality.",
+        "category": "mixed",
+        "expected_verdicts": [
+          "Mixed"
+        ],
+        "notes": "A true component plus a sweeping health claim."
+      },
+      "result": {
+        "id": "52497a03-7e93-4c0a-a22a-03f37ea407e8",
+        "cached": false,
+        "created_at": "2026-12-20T21:12:43.408793Z",
+        "input_summary": "Coffee contains caffeine and always improves sleep quality.",
+        "overall_verdict": "Supported",
+        "overall_confidence": 100,
+        "skipped_opinions": [
+          "Coffee always improves sleep quality."
+        ],
+        "processing_ms": 5592,
+        "claims": [
+          {
+            "claim": "Coffee contains caffeine.",
+            "verdict": "Supported",
+            "confidence": 100,
+            "reasoning": "Multiple sources confirm that coffee contains caffeine. S1 explicitly states that a cup of coffee contains caffeine, and S3 provides the specific caffeine percentages found in Arabica and robusta coffee beans.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Caffeine",
+                "url": "https://en.wikipedia.org/wiki/Caffeine",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "lactating women do not raise safety concerns for the fetus or breast-fed infants. A 6-ounce cup of coffee typically contains 50–175 mg of caffeine, depending",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Decaffeination",
+                "url": "https://en.wikipedia.org/wiki/Decaffeination",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Decaffeination is the removal of caffeine from coffee beans, cocoa, tea leaves, and other caffeine-containing materials. Decaffeinated products are commonly",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Coffee bean",
+                "url": "https://en.wikipedia.org/wiki/Coffee_bean",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "of the coffee produced worldwide, respectively. Arabica beans contain 0.8–1.4% caffeine and robusta beans contain 1.7–4.0% caffeine. As coffee is one",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Low-acid coffee",
+                "url": "https://en.wikipedia.org/wiki/Low-acid_coffee",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "2022). \"Impact of The Roast Level on Chemical Composition of Coffee from Colombia\". Proceedings of the Latvian Academy of Sciences. Section B. Natural, Exact",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Used coffee grounds",
+                "url": "https://en.wikipedia.org/wiki/Used_coffee_grounds",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "uses. Most used coffee grounds are similar in chemical composition, although coffee grounds used to make instant coffee have fewer chemicals in them due to",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      "latency_ms": 5612.048799999684
+    },
+    {
+      "case": {
+        "id": "mixed-02",
+        "input_type": "text",
+        "content": "Electric cars produce no emissions anywhere in their lifecycle.",
+        "category": "mixed",
+        "expected_verdicts": [
+          "Mixed",
+          "Likely False"
+        ],
+        "notes": "Tailpipe and lifecycle emissions differ."
+      },
+      "result": {
+        "id": "f0b70b42-8425-4ffa-81d8-c260b5c26c0f",
+        "cached": false,
+        "created_at": "2026-12-20T21:12:48.370579Z",
+        "input_summary": "Electric cars produce no emissions anywhere in their lifecycle.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [
+          "Electric cars produce no emissions anywhere in their lifecycle."
+        ],
+        "processing_ms": 4942,
+        "claims": [
+          {
+            "claim": "Electric cars produce zero tailpipe emissions during operation.",
+            "verdict": "Unverified",
+            "confidence": 5,
+            "reasoning": "The verifier response was invalid or could not be checked against retrieved evidence.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Electric vehicle",
+                "url": "https://en.wikipedia.org/wiki/Electric_vehicle",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Although over 20% of new cars sold in 2024 were electric, only 2% of trucks were. As a means of reducing tailpipe emissions of greenhouse gases and other",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Experts Say Proposed Vehicle Emissions and Fuel Rules Not an ...",
+                "url": "https://www.factcheck.org/2024/02/experts-say-proposed-vehicle-emissions-and-fuel-rules-not-an-epa-ban-on-gas-powered-cars/",
+                "domain": "www.factcheck.org",
+                "source_tier": "high",
+                "stance": "neutral",
+                "snippet": "FactCheck.org: False",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Alternative Fuels Data Center: Emissions from Electric Vehicles",
+                "url": "https://duckduckgo.com/go/v1/AXxBZNT8zRfDayhEoAGb-9b79C-TYG1QXKnqRXZugLG6Kt3tpzT3f54rXeG_WTTSArlhu-U-zeUU8sWNrwKA84A0Jt7b5HmxycLg-ToeswfoFhgsMnN1HoP0Md9dZmH-w1yetn4k5UjPAgzoqcgvtoWiveJVaQBNJ3g2YN1lEyes8UpZ4M4Dk4bBQj82J3LekHAlItpP5aRDrq0NNBt1N_TFJ2rmBg",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "PHEVs produce zero direct emissions when they are in all-electric mode, but they can produce evaporative emissions. When using the ICE, PHEVs produce tailpipe emissions.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Electric car",
+                "url": "https://en.wikipedia.org/wiki/Electric_car",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "vehicles, electric cars are quieter, more responsive, have superior energy conversion efficiency and produce no tailpipe emissions. Electric cars generally",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Electric Vehicles Contribute Fewer Emissions Than Gasoline ...",
+                "url": "https://www.factcheck.org/2024/02/electric-vehicles-contribute-fewer-emissions-than-gasoline-powered-cars-over-their-lifetimes/",
+                "domain": "www.factcheck.org",
+                "source_tier": "high",
+                "stance": "neutral",
+                "snippet": "FactCheck.org: False",
+                "published_date": null
+              }
+            ]
+          },
+          {
+            "claim": "The manufacturing process of electric cars involves carbon emissions.",
+            "verdict": "Unverified",
+            "confidence": 5,
+            "reasoning": "The verifier response was invalid or could not be checked against retrieved evidence.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "The Environmental Impact of Battery Production for EVsEV Battery Supply Chain Sustainability - IEAEV Battery Manufacturing Emissions: Amazing 2026 GuideEV Battery Production Emissions: What You Need to KnowCarbon footprint distributions of lithium-ion batteries and ...How much CO2 does battery production really emit?",
+                "url": "https://earth.org/environmental-impact-of-battery-production/",
+                "domain": "earth.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "In India, batteries contain some combination of lithium, cobalt, and nickel. Currently, India does not have enough lithium reservesto produce batteries and it thereby relies on importing lithium-ion batteries from China. Miningthese materials, however, has a high environmental cost, a factor that inevitably makes the EV manufacturing process more e... See full list on earth.org While manufacturing has the biggest footprint, powering batteries also contributes to environmental degradation, especially in developing economies like India. This is because the source of electricity used to power them determines how eco-friendly an EV really is. According to the Ministry of Power, as of 2021, India sourced 61% of its power from ... See full list on earth.org The push for EVs by the Indian government happened in two phases – the mobilisation of consumer-led demand and a push to increase production capacity. In light of this, in 2020, India launched the National Electric Mobility Mission Plan with the aim of bolstering the adoption of EVs through reduced prices, tax exemptions, and scaling up charging fa... See full list on earth.org Dec 19, 2024 · Battery-related emissions play a notable r",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Electric vehicle",
+                "url": "https://en.wikipedia.org/wiki/Electric_vehicle",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": " making electric vehicles a more viable option for a wider range of consumers. The carbon footprint and other emissions of electric vehicles vary depending",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Electric Vehicles Contribute Fewer Emissions Than Gasoline ...",
+                "url": "https://www.factcheck.org/2024/02/electric-vehicles-contribute-fewer-emissions-than-gasoline-powered-cars-over-their-lifetimes/",
+                "domain": "www.factcheck.org",
+                "source_tier": "high",
+                "stance": "neutral",
+                "snippet": "FactCheck.org: False",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "EV Battery Supply Chain Sustainability - IEA",
+                "url": "https://www.iea.org/reports/ev-battery-supply-chain-sustainability",
+                "domain": "www.iea.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Dec 19, 2024 · Battery-related emissions play a notable role in electric vehicle (EV) life cycle emissions, though they are not the largest contributor. However, reducing emissions related to battery production and critical mineral processing remains important.",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Health and environmental effects of battery electric cars",
+                "url": "https://en.wikipedia.org/wiki/Health_and_environmental_effects_of_battery_electric_cars",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "environmental footprint in the production phase. Electric vehicles also generate different impacts in their operation and maintenance. Electric vehicles are typically",
+                "published_date": null
+              }
+            ]
+          },
+          {
+            "claim": "Electricity generation for charging electric cars can produce emissions depending on the energy source.",
+            "verdict": "Unverified",
+            "confidence": 5,
+            "reasoning": "The verifier response was invalid or could not be checked against retrieved evidence.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Emissions from Electric Vehicles - Alternative Fuels Data Center",
+                "url": "https://afdc.energy.gov/vehicles/electric-emissions",
+                "domain": "afdc.energy.gov",
+                "source_tier": "high",
+                "stance": "neutral",
+                "snippet": "All-electric vehicles, plug-in hybrid electric vehicles (PHEVs), and hybrid electric vehicles (HEVs) typically produce lower tailpipe emissions than conventional vehicles do, and zero tailpipe emissions when running only on electricity.",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Zero-emissions vehicle",
+                "url": "https://en.wikipedia.org/wiki/Zero-emissions_vehicle",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "well-to-wheel emissions. In other words, if ZEVs are recharged from electricity generated by fossil fuel plants, they cannot be considered as zero emissions. However",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Electric Vehicles Contribute Fewer Emissions Than Gasoline ...",
+                "url": "https://www.factcheck.org/2024/02/electric-vehicles-contribute-fewer-emissions-than-gasoline-powered-cars-over-their-lifetimes/",
+                "domain": "www.factcheck.org",
+                "source_tier": "high",
+                "stance": "neutral",
+                "snippet": "FactCheck.org: False",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Impact of Electric Vehicles on the Grid - Department of Energy",
+                "url": "https://www.energy.gov/sites/default/files/2024-10/Congressional+Report+EV+Grid+Impacts.pdf",
+                "domain": "www.energy.gov",
+                "source_tier": "high",
+                "stance": "neutral",
+                "snippet": "Electric vehicles (EVs) complement many of these advances. The pace and scale of the transition to EVs, driven by customer preference, favorable business economics, and policy incentives, is significant and solutions that integrate EVs with the electricity grid are achievable and well underway.",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Electric vehicle",
+                "url": "https://en.wikipedia.org/wiki/Electric_vehicle",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "an emission-responsive charging strategy), considerably higher emissions might arise as embedded carbon emissions from electricity are dynamic. EVs in",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "Verification response rejected; claim left Unverified (HTTPStatusError)."
+        ]
+      },
+      "latency_ms": 4948.496200000591
+    },
+    {
+      "case": {
+        "id": "opinion-01",
+        "input_type": "text",
+        "content": "In my opinion, rainy days are beautiful.",
+        "category": "opinion",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Subjective preference should be skipped."
+      },
+      "result": {
+        "id": "e581c08c-ebdc-4a51-a70a-7c3e422b7062",
+        "cached": false,
+        "created_at": "2026-12-20T21:12:49.330471Z",
+        "input_summary": "In my opinion, rainy days are beautiful.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [
+          "In my opinion, rainy days are beautiful."
+        ],
+        "processing_ms": 954,
+        "claims": [],
+        "warnings": []
+      },
+      "latency_ms": 972.2873999999138
+    },
+    {
+      "case": {
+        "id": "opinion-02",
+        "input_type": "text",
+        "content": "This is the best movie ever made.",
+        "category": "opinion",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Value judgment, not objectively checkable."
+      },
+      "result": {
+        "id": "7e5ed7d3-70a7-4445-baab-165d97f396e0",
+        "cached": false,
+        "created_at": "2026-12-20T21:12:52.925244Z",
+        "input_summary": "This is the best movie ever made.",
+        "overall_verdict": "Mixed",
+        "overall_confidence": 90,
+        "skipped_opinions": [],
+        "processing_ms": 3576,
+        "claims": [
+          {
+            "claim": "This is the best movie ever made.",
+            "verdict": "Mixed",
+            "confidence": 90,
+            "reasoning": "The claim that a specific film is the 'best movie ever made' is subjective and contradicted by multiple sources citing different films as the 'best.' S1 identifies 'The Godfather' as the best based on award data, S3 identifies 'Forrest Gump' as the best according to The Top Tens, and S2 and S5 identify different films as the best within specific genres (animated and comedy, respectively). Because there is no consensus and multiple films are cited as the 'best' by different sources, the absolute claim cannot be supported.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "This is officially the best movie ever made, according to hard data",
+                "url": "https://duckduckgo.com/go/v1/ASHd1YG0d-kDayhEoAHyZmKojluVjBfJgtsPGw7PgEBA-wOb1bIEbqO-n_QGMsXodYl4UIBkPpHBIRa0vdbTroOYfgZVAFwJ0jgJaEQyaubdTC-KM_9aAyw7-wugkIz_1TIJavHDN3P0AV38c-ZIMirQVwb0jG5sWe6qe8dWAKzhwaSqdsV2F_NtrAG6ZPgd-zOOFOkfFCCj0PcveqOkxAZySpnc35LfyPCdEBvLVY5YZuPOI-q8zBMgCURWlS0e-oYSBEl1Vbg9XlKPYjYVpkTcqkqwrUU4ZD-NfaomoByjKAnnmtlurNLnpzOuVQk",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "refutes",
+                "snippet": "July 29, 2026 - …and Oscar and Golden Globe wins, one film emerged as the winner: Francis Ford Coppola's iconic 1972 film The Godfather.",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "List of films voted the best",
+                "url": "https://en.wikipedia.org/wiki/List_of_films_voted_the_best",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "conducted by Time Out New York. Pinocchio (1940) was voted the best animated movie ever made in a 2014 poll of animators, filmmakers, critics, journalists",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Timeless Film Officially Named 'Best Movie Of All Time' | iHeart",
+                "url": "https://duckduckgo.com/go/v1/ASHd1YG0d-kDayhEoAHyZmKojluVjBfJgtsPGw7PgaOGFy4j8sm3zMdA2GNPrxKcdkQmbaiP93vcTziPg7lZb17XLuliu1t-iwDaSnC22p7jBBoRRWXPVzTfhH1R-DOqNl2mxbnvz32dNYppT-y8gsIIkvXX2BwTiXueTQIoeC7-M2k50hQBewslahGEZfqzYU3FgkPsys_jksDzi7t-cg1FsqWgAjkRmKu4vAX2u57WIAaBeaxJ_5TZBDe1LOEqEVU-cvo2FJgETm2k3dKTuQcTBA",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "refutes",
+                "snippet": "January 27, 2025 - According to a list compiled by The Top Tens, the best movie of all time is Forrest Gump.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "The Best Christmas Pageant Ever (film)",
+                "url": "https://en.wikipedia.org/wiki/The_Best_Christmas_Pageant_Ever_%28film%29",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "The Best Christmas Pageant Ever is a 2024 American Christmas comedy drama film directed by Dallas Jenkins, based on the 1972 novel by Barbara Robinson",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "List of films voted the best - Wikipedia",
+                "url": "https://duckduckgo.com/go/v1/ASHd1YG0d-kDayhEoAHyZmKojluVjBfJgtsPGw7Pgtn-wGK-rcVt2anPTvTwcr8sPxrz33IwATimdBx3BqKCcvMaC2gW0DLcDI_oY1fXtKLXSS_3wD2q0onpl1U7pZJoigXyXVg9waqCfKVopvZcWnflqpsRR9dmpo2vZt7_3MJXRvyg07ekn6D61EirbKDbkW1TNJ5vp92eh8fu1oNhc2qeMIT6IgTX5dFeSA0",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "refutes",
+                "snippet": "2 weeks ago - This Is Spinal Tap (1984) was voted the best comedy movie of all time in a poll of over 70 stand-up comedians, actors…",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "LLM claim extraction failed; deterministic fallback used (HTTPStatusError).",
+          "Claims have differing verdicts; overall Mixed preserves that uncertainty. Mixed: This is the best movie ever made."
+        ]
+      },
+      "latency_ms": 3595.163300000422
+    },
+    {
+      "case": {
+        "id": "satire-01",
+        "input_type": "text",
+        "content": "Satire: The Onion reports that the moon has been elected mayor of Earth.",
+        "category": "satire",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Satire should not be treated as a factual refutation."
+      },
+      "result": {
+        "id": "58e6d4de-2e61-42ef-a407-e4dc630405b7",
+        "cached": false,
+        "created_at": "2026-12-20T21:12:52.993807Z",
+        "input_summary": "Satire: The Onion reports that the moon has been elected mayor of Earth.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [
+          "Satire: The Onion reports that the moon has been elected mayor of Earth."
+        ],
+        "processing_ms": 50,
+        "claims": [],
+        "warnings": [
+          "LLM claim extraction failed; deterministic fallback used (HTTPStatusError)."
+        ]
+      },
+      "latency_ms": 55.477200001405436
+    },
+    {
+      "case": {
+        "id": "unverified-01",
+        "input_type": "text",
+        "content": "A newly discovered island named Virelia appeared in the Pacific yesterday.",
+        "category": "unverifiable",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Novel event with no established evidence."
+      },
+      "result": {
+        "id": "b3fb7beb-95b3-4cea-8511-3bbb05c82b6c",
+        "cached": false,
+        "created_at": "2026-12-20T21:12:53.041952Z",
+        "input_summary": "A newly discovered island named Virelia appeared in the Pacific yesterday.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [],
+        "processing_ms": 43,
+        "claims": [],
+        "warnings": [
+          "LLM claim extraction failed; deterministic fallback used (HTTPStatusError).",
+          "No checkable factual claims were identified."
+        ]
+      },
+      "latency_ms": 49.164899999595946
+    },
+    {
+      "case": {
+        "id": "unverified-02",
+        "input_type": "text",
+        "content": "The 2098 World Chess Championship will be held in the city of Norvale.",
+        "category": "unverifiable",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Future event and obscure venue."
+      },
+      "result": {
+        "id": "283fe7bb-ad91-4244-a115-4f1dc59bb5e7",
+        "cached": false,
+        "created_at": "2026-12-20T21:12:53.091279Z",
+        "input_summary": "The 2098 World Chess Championship will be held in the city of Norvale.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [],
+        "processing_ms": 43,
+        "claims": [],
+        "warnings": [
+          "LLM claim extraction failed; deterministic fallback used (HTTPStatusError).",
+          "No checkable factual claims were identified."
+        ]
+      },
+      "latency_ms": 51.88799999996263
+    },
+    {
+      "case": {
+        "id": "unverified-03",
+        "input_type": "text",
+        "content": "In 1842, a village called Elmbrook declared a festival for blue snow every 17 years.",
+        "category": "unverifiable",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Obscure historical claim; don't infer false from sparse evidence."
+      },
+      "result": {
+        "id": "b7168b86-fcde-4855-82da-c04da783a7d1",
+        "cached": false,
+        "created_at": "2026-12-20T21:12:53.149890Z",
+        "input_summary": "In 1842, a village called Elmbrook declared a festival for blue snow every 17 years.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [],
+        "processing_ms": 49,
+        "claims": [],
+        "warnings": [
+          "LLM claim extraction failed; deterministic fallback used (HTTPStatusError).",
+          "No checkable factual claims were identified."
+        ]
+      },
+      "latency_ms": 55.12579999958689
+    }
+  ]
+}

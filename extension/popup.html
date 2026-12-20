@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fact-Checker</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">FC</div>
+          <div>
+            <h1 class="title">Fact-Checker</h1>
+            <p class="subtitle">Local AI Lab backend</p>
+          </div>
+        </div>
+        <div class="health" id="health-indicator" title="Checking backend…">
+          <span class="dot dot-neutral" id="health-dot"></span>
+          <span class="health-text" id="health-text">Checking…</span>
+        </div>
+      </header>
+
+      <section class="controls">
+        <div class="btn-row">
+          <button id="btn-selection" class="btn btn-primary" type="button">Check selected text</button>
+          <button id="btn-page" class="btn btn-secondary" type="button">Scan current page</button>
+        </div>
+
+        <label class="label" for="manual-text">Quick paste (optional)</label>
+        <textarea id="manual-text" class="textarea" rows="4" placeholder="Paste a claim or paragraph to check…"></textarea>
+        <div class="actions-row">
+          <div class="meta">
+            <label class="inline-label">Max claims
+              <select id="max-claims" class="select">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5" selected>5</option>
+              </select>
+            </label>
+          </div>
+          <button id="btn-check-text" class="btn btn-primary btn-small" type="button">Check pasted text</button>
+        </div>
+        <p id="status-line" class="status-line" role="status" aria-live="polite"></p>
+
+        <details class="settings" id="settings-details">
+          <summary class="settings-summary">Settings</summary>
+          <div class="settings-body">
+            <label class="label" for="api-base-input">Backend API base URL</label>
+            <input id="api-base-input" class="text-input" type="text" value="http://localhost:8000" spellcheck="false" />
+            <label class="label" for="web-app-input" style="margin-top:8px;">Web app URL</label>
+            <input id="web-app-input" class="text-input" type="text" value="http://localhost:5173" spellcheck="false" />
+            <label class="inline-label" style="margin-top:8px; display:flex; align-items:center; gap:6px;">
+              <input id="toggle-pill" type="checkbox" checked />
+              Show “Check fact” button when I select text
+            </label>
+            <div class="settings-actions">
+              <button id="btn-save-settings" class="btn btn-secondary btn-small" type="button">Save settings</button>
+              <span id="settings-saved" class="settings-saved" aria-live="polite"></span>
+            </div>
+            <p class="settings-hint">Changes are stored locally in this extension. Click Save to apply.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="card" id="result-card">
+        <div class="card-header">
+          <span class="section-label">Latest result</span>
+          <span id="cached-badge" class="pill pill-muted" style="display:none;">Cached</span>
+        </div>
+
+        <div id="empty-state" class="empty">
+          <p class="empty-title">No check yet</p>
+          <p class="empty-text">Select text on a page and use the right-click menu, or use the buttons above.</p>
+        </div>
+
+        <div id="result-content" class="result-content" style="display:none;">
+          <div class="verdict-row">
+            <span id="verdict-badge" class="verdict-badge verdict-unverified">Not clear yet</span>
+            <span id="confidence-text" class="confidence-text"></span>
+          </div>
+
+          <div class="claim-block">
+            <p id="top-claim" class="top-claim"></p>
+          </div>
+
+          <div id="investigate-block" style="display:none; margin-top:8px;">
+            <p id="investigate-prompt" class="empty-text" style="margin:0 0 6px;">Mixed or unclear — want a quick closer look?</p>
+            <button id="btn-investigate" class="btn btn-primary btn-small" type="button" style="width:100%;">Investigate further</button>
+            <div id="investigate-result" style="display:none; margin-top:8px; padding:8px 10px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; font-size:12px;"></div>
+          </div>
+
+          <div id="warnings-block" class="warnings-block" style="display:none;">
+            <p class="block-label">Warnings</p>
+            <ul id="warnings-list" class="warnings-list"></ul>
+          </div>
+
+          <div class="sources-block">
+            <div class="sources-header">
+              <p class="block-label">Top sources</p>
+              <span id="source-count" class="source-count"></span>
+            </div>
+            <ul id="sources-list" class="sources-list"></ul>
+          </div>
+
+          <div class="card-footer">
+            <p id="result-meta" class="result-meta"></p>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <button id="btn-open-report" class="btn btn-link" type="button" disabled>Simple page ↗</button>
+              <button id="btn-open-tech" class="btn btn-link" type="button" disabled style="color:#64748b; font-weight:500;">Tech view</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span id="api-base-label" class="footer-text"></span>
+      </footer>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

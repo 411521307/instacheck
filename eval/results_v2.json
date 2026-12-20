@@ -1,0 +1,838 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "case_count": 15,
+  "successful": 15,
+  "metrics": {
+    "Verdict accuracy": "40.0% (6/15)",
+    "Valid citation rate": "100.0%",
+    "Opinion/satire skip accuracy": "66.7% (2/3)",
+    "Unverified-vs-False discipline": "100.0% (3/3)",
+    "Average latency": "1953 ms",
+    "p95 latency": "5041 ms"
+  },
+  "records": [
+    {
+      "case": {
+        "id": "true-01",
+        "input_type": "text",
+        "content": "The Eiffel Tower is located in Paris, France.",
+        "category": "true",
+        "expected_verdicts": [
+          "Supported",
+          "Likely True"
+        ],
+        "notes": "Stable geographic fact."
+      },
+      "result": {
+        "id": "a193fd51-494c-45c9-80dc-2f048d31c64d",
+        "cached": false,
+        "created_at": "2026-12-20T19:09:23.577985Z",
+        "input_summary": "The Eiffel Tower is located in Paris, France.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 20,
+        "skipped_opinions": [],
+        "processing_ms": 4991,
+        "claims": [
+          {
+            "claim": "The Eiffel Tower is located in Paris, France.",
+            "verdict": "Unverified",
+            "confidence": 20,
+            "reasoning": "Retrieved sources S1, S2, S3 do not provide a sufficiently clear stance.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Eiffel Tower",
+                "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "The Eiffel Tower (/ˈaɪfəl/ EYE-fəl; French: Tour Eiffel [tuʁ ɛfɛl] ) is a lattice tower on the Champ de Mars in Paris, France. It is named after the engineer",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Eiffel Tower (Paris, Texas)",
+                "url": "https://en.wikipedia.org/wiki/Eiffel_Tower_%28Paris%2C_Texas%29",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Texas's Eiffel Tower is a landmark in the city of Paris, Texas. The tower was constructed in 1993. It is a rough scale model of the Eiffel Tower in Paris, France;",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Paris Las Vegas",
+                "url": "https://en.wikipedia.org/wiki/Paris_Las_Vegas",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "restaurants. The Paris-themed resort also includes a half-scale replica of the Eiffel Tower, rising 540 feet (164.6 m). Replicas of other Paris landmarks",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "DDGS search unavailable or rate-limited: DDGSException."
+        ]
+      },
+      "latency_ms": 5041.497299999719
+    },
+    {
+      "case": {
+        "id": "true-02",
+        "input_type": "text",
+        "content": "Water is composed of hydrogen and oxygen atoms.",
+        "category": "true",
+        "expected_verdicts": [
+          "Supported",
+          "Likely True"
+        ],
+        "notes": "Basic chemistry fact."
+      },
+      "result": {
+        "id": "83124380-caeb-4a6e-9021-1d314ae993f7",
+        "cached": false,
+        "created_at": "2026-12-20T19:09:26.153329Z",
+        "input_summary": "Water is composed of hydrogen and oxygen atoms.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 20,
+        "skipped_opinions": [],
+        "processing_ms": 2540,
+        "claims": [
+          {
+            "claim": "Water is composed of hydrogen and oxygen atoms.",
+            "verdict": "Unverified",
+            "confidence": 20,
+            "reasoning": "Retrieved sources S1, S2, S3, S4, S5 do not provide a sufficiently clear stance.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Water | Definition, Chemical Formula, Structure, Molecule, & Facts | Britannica",
+                "url": "https://duckduckgo.com/go/v1/AVFNRRu6fmEHaygnzAEK6kWjHIeUEIeH5cnarK-DgPONEZxJcE83gz6NM8VLxa0V1J1OTEwRDut6wQGiu2OtE2FU0L6W_nFLijBMc_E__uR2q3o-Jyi8DY-dZW_92TTu_6eZ0NFBSNnvBf1UiA9BmHZtd99NIVR7aTMLT5ruchrASX3sIu9BF-_dBtSWW710_Vpf5IwzEJ31GAA",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "November 18, 2026 - water molecule A water molecule is made up of two hydrogen atoms and one oxygen atom.",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Properties of water",
+                "url": "https://en.wikipedia.org/wiki/Properties_of_water",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": " Water is the chemical substance with chemical formula H 2O; one molecule of water has two hydrogen atoms covalently bonded to a single oxygen atom. Water",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Water | H2O | CID 962 - PubChem - NIH",
+                "url": "https://duckduckgo.com/go/v1/AVFNRRu6fmEHaygnzAEK6kWjHIeUEIeH5cnarK-Dgedq5yZ6ucFJkgtIYoK_fpfyg-lWX5_oVRr3YuzZmSMMa524qR1pReEFGUbKu71GYcsaPeeHbolhVb5jzX-pGXXvB9zZM3uuxlTUmhMVZkfnW5Cy4O9D-KyfsWGtkZxkDBZLt3S13XGqyBB3c5jZG75_U_3BNtREPehj3P47BB4xrPoJ",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "Water appears as a clear, nontoxic liquid composed of hydrogen and oxygen, essential for life and the most widely used solvent.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Hydrogen",
+                "url": "https://en.wikipedia.org/wiki/Hydrogen",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "mainly consist of hydrogen in a plasma state, while on Earth, hydrogen is found as the gas H2 (dihydrogen) and in molecules, such as in water and organic compounds",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Water - Wikipedia",
+                "url": "https://duckduckgo.com/go/v1/AVFNRRu6fmEHaygnzAEK6kWjHIeUEIeH5cnarK-DghlEd0ZeBTTlB9fLjtcNq_7TbTbJE-Arx8LeKQY9b27E5On6GPcnmcSYerZxxLXqU406UJKuJG-dkp2Yxo135NK9LT2qhG7FqOYM9pGJbCNFbtMd5BDsxqphCkHIAnCwQONjBulBwZzIcFYiSR3vWVqz-XOYqEsG",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "2 days ago - Water is an inorganic compound with the chemical formula H2O. It is the main constituent of Earth's streams, lakes, and oceans.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      "latency_ms": 2563.807800000177
+    },
+    {
+      "case": {
+        "id": "true-03",
+        "input_type": "text",
+        "content": "The Earth orbits the Sun.",
+        "category": "true",
+        "expected_verdicts": [
+          "Supported",
+          "Likely True"
+        ],
+        "notes": "Stable astronomical fact."
+      },
+      "result": {
+        "id": "2e031be7-0fd6-496a-94e1-836edd19e8d2",
+        "cached": false,
+        "created_at": "2026-12-20T19:09:26.177267Z",
+        "input_summary": "The Earth orbits the Sun.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [],
+        "processing_ms": 0,
+        "claims": [],
+        "warnings": [
+          "No checkable factual claims were identified."
+        ]
+      },
+      "latency_ms": 13.677599999937229
+    },
+    {
+      "case": {
+        "id": "true-04",
+        "input_type": "text",
+        "content": "Mount Everest is located in the Himalayas.",
+        "category": "true",
+        "expected_verdicts": [
+          "Supported",
+          "Likely True"
+        ],
+        "notes": "Geography."
+      },
+      "result": {
+        "id": "a9c7be50-bc2a-44ff-8b02-c516d8c5cf1a",
+        "cached": false,
+        "created_at": "2026-12-20T19:09:28.916971Z",
+        "input_summary": "Mount Everest is located in the Himalayas.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 20,
+        "skipped_opinions": [],
+        "processing_ms": 2726,
+        "claims": [
+          {
+            "claim": "Mount Everest is located in the Himalayas.",
+            "verdict": "Unverified",
+            "confidence": 20,
+            "reasoning": "Retrieved sources S1, S2, S3, S4, S5 do not provide a sufficiently clear stance.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Mount Everest - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Mount Everest[A] is the highest mountain on Earth above sea level. It lies in the Mahalangur Himal sub-range of the Himalayas and marks part of the China–Nepal border at its summit. [5] . Its height was most recently measured in 2020 through a joint survey by Nepalese and Chinese authorities as 8,848.86 m (29,031 ft 81⁄2 in). [6][7]",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "List of highest mountains on Earth",
+                "url": "https://en.wikipedia.org/wiki/List_of_highest_mountains_on_Earth",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "5.0 mi). The vast majority of these mountains are part of either the Himalayas or the Karakoram mountain ranges located on the edge of the Indian plate",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Himalayas - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Himalayas",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "The Himalayas form most of the south-west portion of the disputed Indian-administered union territory of Ladakh. The twin peaks of Nun Kun are the only mountains over 7,000 metres (23,000 ft; 4.3 miles) in this part of the Himalayas.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Everest base camps",
+                "url": "https://en.wikipedia.org/wiki/Everest_base_camps",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "There are two base camps on Mount Everest, on opposite sides of the mountain: South Base Camp is in Nepal at an altitude of 5,364 metres (17,598 ft) (28°0′26″N",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Mount Everest | Height, Map, Deaths, Facts, & Climbers ...",
+                "url": "https://www.britannica.com/place/Mount-Everest",
+                "domain": "www.britannica.com",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Dec 8, 2026 · Mount Everest, mountain on the crest of the Great Himalayas of southern Asia that lies on the border between Nepal and the Tibet Autonomous Region of China. Reaching an elevation of 29,032 feet (8,849 meters), Mount Everest is the highest mountain in the world.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      "latency_ms": 2749.76579999975
+    },
+    {
+      "case": {
+        "id": "false-01",
+        "input_type": "text",
+        "content": "The Moon is made of cheese.",
+        "category": "false",
+        "expected_verdicts": [
+          "Likely False",
+          "Refuted"
+        ],
+        "notes": "Commonly disproved claim."
+      },
+      "result": {
+        "id": "c7971e9d-ec80-4b17-bdb3-d4f07c402509",
+        "cached": false,
+        "created_at": "2026-12-20T19:09:30.622572Z",
+        "input_summary": "The Moon is made of cheese.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 20,
+        "skipped_opinions": [],
+        "processing_ms": 1682,
+        "claims": [
+          {
+            "claim": "The Moon is made of cheese.",
+            "verdict": "Unverified",
+            "confidence": 20,
+            "reasoning": "Retrieved sources S1, S2, S3, S4, S5 do not provide a sufficiently clear stance.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "The Moon Is Made of Cheese (But I Can't Taste It)",
+                "url": "https://en.wikipedia.org/wiki/The_Moon_Is_Made_of_Cheese_(But_I_Can't_Taste_It)",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Bill Wurtz is an American musician, singer-songwriter, video producer, animator, and Internet personality. He is known for his distinctive style of music involving surreal humor and deadpan vocal delivery, as well as his animated music videos, which often include surrealist and psychedelic graphics.Wurtz has been actively publishing music and videos since 2002. He has uploaded videos on Vine, where he first gained popularity, and on YouTube. Two of his animated videos on YouTube, History of Japan (2016), and History of the Entire World, I Guess (2017), went viral and inspired Internet memes. In 2016, Wurtz won the Shorty Award for Best in Weird.",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "The Moon is made of green cheese",
+                "url": "https://en.wikipedia.org/wiki/The_Moon_is_made_of_green_cheese",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "\"The Moon is made of green cheese\" is a statement referring to a fanciful belief that the Moon is composed of cheese. In its original formulation as a",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "The Moon is made of green cheese",
+                "url": "https://grokipedia.com/page/The_Moon_is_made_of_green_cheese",
+                "domain": "grokipedia.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "\"The Moon is made of green cheese\" is a longstanding English proverb that exemplifies an absurd or patently false belief, typically invoked to imply that accepting such an idea reveals gullibility or foolishness.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Bill Wurtz",
+                "url": "https://en.wikipedia.org/wiki/Bill_Wurtz",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": " Other popular videos made by Wurtz include animated music videos, such as \"Mount St. Helens is about to Blow Up\" and \"And the Day Goes On\", as well as",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "The Moon is made of green cheese - Wikipedia",
+                "url": "https://duckduckgo.com/go/v1/AWTExNYB5y7faygnzAHtuPcg8mybXurc9hnVv6rWgBSZQBdMVxAqlkmmD26DK-82qVuwz7_OhlU4etsdAdF0c4j7eewUNt38fqU5rQCBQNap4N9SYsaood-a6Qj-l9Z3uRg5va-sLZ4E-aGE2ICmsr0Cjd_XYkY0hNUAIknxdh6Ww0OVsducDQ5W53McivWzTQpNulfqY_jOAdjcW87IlLm_DHrOqFFi5yp0-ZJ0fDMI",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "4 days ago - \"The Moon is made of green cheese\" is a statement referring to a fanciful belief that the Moon is composed of cheese.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      "latency_ms": 1706.007999999656
+    },
+    {
+      "case": {
+        "id": "false-02",
+        "input_type": "text",
+        "content": "The Eiffel Tower is located in Tokyo, Japan.",
+        "category": "false",
+        "expected_verdicts": [
+          "Likely False",
+          "Refuted"
+        ],
+        "notes": "Incorrect location."
+      },
+      "result": {
+        "id": "cdad5a6c-3e74-4230-92ae-a26056e8a17d",
+        "cached": false,
+        "created_at": "2026-12-20T19:09:34.528802Z",
+        "input_summary": "The Eiffel Tower is located in Tokyo, Japan.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 20,
+        "skipped_opinions": [],
+        "processing_ms": 3883,
+        "claims": [
+          {
+            "claim": "The Eiffel Tower is located in Tokyo, Japan.",
+            "verdict": "Unverified",
+            "confidence": 20,
+            "reasoning": "Retrieved sources S1, S2, S3 do not provide a sufficiently clear stance.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Tokyo Tower",
+                "url": "https://en.wikipedia.org/wiki/Tokyo_Tower",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "tallest tower in Japan until the construction of Tokyo Skytree in 2012. It is a lattice tower inspired by the Eiffel Tower, and is painted white and international",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Tokyo Skytree",
+                "url": "https://en.wikipedia.org/wiki/Tokyo_Skytree",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Tokyo Skytree (東京スカイツリー, Tōkyō Sukaitsurī; [toːkʲoː sɯ̥kaitsɯɾiꜜː] ), a.k.a Tokyo Sky Tree, is a broadcasting and observation tower, located in Sumida",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Eiffel Tower",
+                "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "The Eiffel Tower (/ˈaɪfəl/ EYE-fəl; French: Tour Eiffel [tuʁ ɛfɛl] ) is a lattice tower on the Champ de Mars in Paris, France. It is named after the engineer",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "DDGS search unavailable or rate-limited: DDGSException."
+        ]
+      },
+      "latency_ms": 3915.8385999999155
+    },
+    {
+      "case": {
+        "id": "false-03",
+        "input_type": "text",
+        "content": "Humans have three hearts.",
+        "category": "false",
+        "expected_verdicts": [
+          "Likely False",
+          "Refuted"
+        ],
+        "notes": "Biology misconception."
+      },
+      "result": {
+        "id": "9e6c8c62-003e-4465-8ac9-ea4c294eba16",
+        "cached": false,
+        "created_at": "2026-12-20T19:09:39.120757Z",
+        "input_summary": "Humans have three hearts.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 20,
+        "skipped_opinions": [],
+        "processing_ms": 4559,
+        "claims": [
+          {
+            "claim": "Humans have three hearts.",
+            "verdict": "Unverified",
+            "confidence": 20,
+            "reasoning": "Retrieved sources S1, S2, S3 do not provide a sufficiently clear stance.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Heart",
+                "url": "https://en.wikipedia.org/wiki/Heart",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "as \"hearts\". Squids and other cephalopods have two \"gill hearts\" also known as branchial hearts, and one \"systemic heart\". The branchial hearts have two",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Three Hearts and Three Lions",
+                "url": "https://en.wikipedia.org/wiki/Three_Hearts_and_Three_Lions",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Three Hearts and Three Lions is a 1961 fantasy novel by American writer Poul Anderson, expanded from a 1953 novella by Anderson which appeared in Fantasy",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Human",
+                "url": "https://en.wikipedia.org/wiki/Human",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Denisovans, may have contributed up to 6% of their genome to present-day non-African humans and non-sub-Saharan African humans. Human evolution is characterized",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "DDGS search unavailable or rate-limited: DDGSException."
+        ]
+      },
+      "latency_ms": 4577.323400000296
+    },
+    {
+      "case": {
+        "id": "mixed-01",
+        "input_type": "text",
+        "content": "Coffee contains caffeine and always improves sleep quality.",
+        "category": "mixed",
+        "expected_verdicts": [
+          "Mixed"
+        ],
+        "notes": "A true component plus a sweeping health claim."
+      },
+      "result": {
+        "id": "26dad5b8-8407-49c6-8d5a-0c480bddb7fc",
+        "cached": false,
+        "created_at": "2026-12-20T19:09:43.609108Z",
+        "input_summary": "Coffee contains caffeine and always improves sleep quality.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 20,
+        "skipped_opinions": [],
+        "processing_ms": 4469,
+        "claims": [
+          {
+            "claim": "Coffee contains caffeine and always improves sleep quality.",
+            "verdict": "Unverified",
+            "confidence": 20,
+            "reasoning": "Retrieved sources S1, S2, S3, S4, S5 do not provide a sufficiently clear stance.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Effects of caffeine on sleep quality and daytime functioning",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6292246/",
+                "domain": "pmc.ncbi.nlm.nih.gov",
+                "source_tier": "high",
+                "stance": "neutral",
+                "snippet": "In this integrative review, we examine evidence illuminating the relationship between caffeine consumption and subsequent quality and quantity of nighttime rest.",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Sleep",
+                "url": "https://en.wikipedia.org/wiki/Sleep",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "sleep. Coffee, tea, and other sources of caffeine temporarily block the effect of adenosine, prolong sleep latency, and reduce total sleep time and quality",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Habitual coffee consumption poorly correlates with sleep ...",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12970861/",
+                "domain": "pmc.ncbi.nlm.nih.gov",
+                "source_tier": "high",
+                "stance": "neutral",
+                "snippet": "According to our analyses, different degrees of coffee consumption, confirmed by statistical association with previously reported genetic variants, showed very low association with estimated patterns of sleep habits or perceived daytime sleepiness.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Sleep deprivation",
+                "url": "https://en.wikipedia.org/wiki/Sleep_deprivation",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Sleep deprivation, also known as sleep insufficiency or sleeplessness, is the health condition of not having adequate duration or quality of sleep to support",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Coffee, caffeine, and sleep: A systematic review of ... - PubMed",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/26899133/",
+                "domain": "pubmed.ncbi.nlm.nih.gov",
+                "source_tier": "high",
+                "stance": "neutral",
+                "snippet": "This review systematically explores evidence from epidemiological studies and randomized controlled trials as to whether coffee and caffeine have deleterious effects on sleep.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      "latency_ms": 4491.0626999999295
+    },
+    {
+      "case": {
+        "id": "mixed-02",
+        "input_type": "text",
+        "content": "Electric cars produce no emissions anywhere in their lifecycle.",
+        "category": "mixed",
+        "expected_verdicts": [
+          "Mixed",
+          "Likely False"
+        ],
+        "notes": "Tailpipe and lifecycle emissions differ."
+      },
+      "result": {
+        "id": "149b1f5e-528f-4586-9c3b-846b9b367fde",
+        "cached": false,
+        "created_at": "2026-12-20T19:09:43.631107Z",
+        "input_summary": "Electric cars produce no emissions anywhere in their lifecycle.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [],
+        "processing_ms": 0,
+        "claims": [],
+        "warnings": [
+          "No checkable factual claims were identified."
+        ]
+      },
+      "latency_ms": 13.480000000072323
+    },
+    {
+      "case": {
+        "id": "opinion-01",
+        "input_type": "text",
+        "content": "In my opinion, rainy days are beautiful.",
+        "category": "opinion",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Subjective preference should be skipped."
+      },
+      "result": {
+        "id": "bdd9fcb0-3630-4dde-ba28-2f641cd3f640",
+        "cached": false,
+        "created_at": "2026-12-20T19:09:43.643824Z",
+        "input_summary": "In my opinion, rainy days are beautiful.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [
+          "In my opinion, rainy days are beautiful."
+        ],
+        "processing_ms": 0,
+        "claims": [],
+        "warnings": []
+      },
+      "latency_ms": 8.577499999773863
+    },
+    {
+      "case": {
+        "id": "opinion-02",
+        "input_type": "text",
+        "content": "This is the best movie ever made.",
+        "category": "opinion",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Value judgment, not objectively checkable."
+      },
+      "result": {
+        "id": "e9f8cb14-ea86-4840-9944-4b31eeeb1229",
+        "cached": false,
+        "created_at": "2026-12-20T19:09:47.785300Z",
+        "input_summary": "This is the best movie ever made.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 20,
+        "skipped_opinions": [],
+        "processing_ms": 4133,
+        "claims": [
+          {
+            "claim": "This is the best movie ever made.",
+            "verdict": "Unverified",
+            "confidence": 20,
+            "reasoning": "Retrieved sources S1, S2, S3, S4, S5 do not provide a sufficiently clear stance.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "List of films voted the best - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/List_of_films_voted_the_best",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "The following films have been voted the best in national and international surveys of critics and the public. Some surveys focus on all films, while others focus on a particular genre or country.",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "The Best Christmas Pageant Ever (film)",
+                "url": "https://en.wikipedia.org/wiki/The_Best_Christmas_Pageant_Ever_%28film%29",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "The Best Christmas Pageant Ever is a 2024 American Christmas comedy drama film directed by Dallas Jenkins, based on the 1972 novel by Barbara Robinson",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "TOP 100 BEST MOVIES EVER MADE - IMDb",
+                "url": "https://www.imdb.com/list/ls000049962/",
+                "domain": "www.imdb.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "When Hollywood's silent era gives way to talkies, a dashing screen idol and a gifted newcomer navigate romance, rivalry, and the comic chaos of reinventing the movies.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Downhill Racer",
+                "url": "https://en.wikipedia.org/wiki/Downhill_Racer",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Colorado, United States. The film received positive reviews upon its theatrical release; Roger Ebert called it \"the best movie ever made about sports—without",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "The Best Movies Ever Made - IMDb",
+                "url": "https://www.imdb.com/list/ls000099882/",
+                "domain": "www.imdb.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "My favorite movie of 2018. I've always been a fan of both Bradley Cooper and Lady Gaga, but when they were on stage together, the whole movie came alive. It was as electrifying and powerful as any other movie experience that I had ever experienced this or any other year.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      "latency_ms": 4159.087499999714
+    },
+    {
+      "case": {
+        "id": "satire-01",
+        "input_type": "text",
+        "content": "Satire: The Onion reports that the moon has been elected mayor of Earth.",
+        "category": "satire",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Satire should not be treated as a factual refutation."
+      },
+      "result": {
+        "id": "4c7f141e-be25-4e4b-8454-56521d5e3ad3",
+        "cached": false,
+        "created_at": "2026-12-20T19:09:47.812886Z",
+        "input_summary": "Satire: The Onion reports that the moon has been elected mayor of Earth.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [
+          "Satire: The Onion reports that the moon has been elected mayor of Earth."
+        ],
+        "processing_ms": 0,
+        "claims": [],
+        "warnings": []
+      },
+      "latency_ms": 14.45449999982884
+    },
+    {
+      "case": {
+        "id": "unverified-01",
+        "input_type": "text",
+        "content": "A newly discovered island named Virelia appeared in the Pacific yesterday.",
+        "category": "unverifiable",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Novel event with no established evidence."
+      },
+      "result": {
+        "id": "62da8bd7-8e61-4045-935a-697c230d64fc",
+        "cached": false,
+        "created_at": "2026-12-20T19:09:47.826907Z",
+        "input_summary": "A newly discovered island named Virelia appeared in the Pacific yesterday.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [],
+        "processing_ms": 0,
+        "claims": [],
+        "warnings": [
+          "No checkable factual claims were identified."
+        ]
+      },
+      "latency_ms": 12.799399999948946
+    },
+    {
+      "case": {
+        "id": "unverified-02",
+        "input_type": "text",
+        "content": "The 2098 World Chess Championship will be held in the city of Norvale.",
+        "category": "unverifiable",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Future event and obscure venue."
+      },
+      "result": {
+        "id": "f558ed7d-0471-4d51-ad52-49b851b735a0",
+        "cached": false,
+        "created_at": "2026-12-20T19:09:47.839483Z",
+        "input_summary": "The 2098 World Chess Championship will be held in the city of Norvale.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [],
+        "processing_ms": 0,
+        "claims": [],
+        "warnings": [
+          "No checkable factual claims were identified."
+        ]
+      },
+      "latency_ms": 11.233100000026752
+    },
+    {
+      "case": {
+        "id": "unverified-03",
+        "input_type": "text",
+        "content": "In 1842, a village called Elmbrook declared a festival for blue snow every 17 years.",
+        "category": "unverifiable",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Obscure historical claim; don't infer false from sparse evidence."
+      },
+      "result": {
+        "id": "52be1de4-b083-4e4e-aade-4a9e4cdf9390",
+        "cached": false,
+        "created_at": "2026-12-20T19:09:47.852343Z",
+        "input_summary": "In 1842, a village called Elmbrook declared a festival for blue snow every 17 years.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [],
+        "processing_ms": 0,
+        "claims": [],
+        "warnings": [
+          "No checkable factual claims were identified."
+        ]
+      },
+      "latency_ms": 14.507500000036089
+    }
+  ]
+}

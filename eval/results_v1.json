@@ -1,0 +1,908 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "case_count": 15,
+  "successful": 15,
+  "metrics": {
+    "Verdict accuracy": "40.0% (6/15)",
+    "Valid citation rate": "100.0%",
+    "Opinion/satire skip accuracy": "66.7% (2/3)",
+    "Unverified-vs-False discipline": "100.0% (3/3)",
+    "Average latency": "1483 ms",
+    "p95 latency": "5586 ms"
+  },
+  "records": [
+    {
+      "case": {
+        "id": "true-01",
+        "input_type": "text",
+        "content": "The Eiffel Tower is located in Paris, France.",
+        "category": "true",
+        "expected_verdicts": [
+          "Supported",
+          "Likely True"
+        ],
+        "notes": "Stable geographic fact."
+      },
+      "result": {
+        "id": "fc25a302-d2d0-4f86-b268-acc456a16d2e",
+        "cached": false,
+        "created_at": "2026-12-20T19:05:44.934951Z",
+        "input_summary": "The Eiffel Tower is located in Paris, France.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 20,
+        "skipped_opinions": [],
+        "processing_ms": 4244,
+        "claims": [
+          {
+            "claim": "The Eiffel Tower is located in Paris, France.",
+            "verdict": "Unverified",
+            "confidence": 20,
+            "reasoning": "Retrieved sources S1, S2, S3, S4, S5 do not provide a sufficiently clear stance.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Eiffel Tower - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "The Eiffel Tower (/ ˈaɪfəl / ⓘ EYE-fəl; French: Tour Eiffel [tuʁ ɛfɛl] ⓘ) is a lattice tower on the Champ de Mars in Paris, France. It is named after the engineer Gustave Eiffel, whose company designed and built the tower from 1887 to 1889.",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Tour the Eiffel Tower - Eiffel Tours",
+                "url": "https://www.bing.com/aclick?ld=e82-DlgrF9SBSvrgcLUY6OhTVUCUwLpX4LzRMswnHxItS4yXPvK2nqZVbYwxb8ZjgaokyeZnEt_HU1YZlQIFPMqNp4dcJoQDAhlRKOs_MwJYnGGP9H644SZhzue1eAqth7YSlBRizZ3zKZjDGHswOw_FKZ_ATX7nmIx2Q31puwy-ZwJ6wuH6YGeMclO9TY6p_5CuZoKaynp5ouNF6WMMQTayN1hRU&u=aHR0cHMlM2ElMmYlMmZ3d3cuZ2V0eW91cmd1aWRlLmNvbSUyZmVuLWF1JTJmZWlmZmVsLXRvd2VyLTJuZC1mbG9vci1sOTAxMTElMmZndWlkZWQtdG91cnMtdGMxMTQ0JTJmJTNmY21wJTNkYmluZyUyNmFkX2lkJTNkNzgxMzQyNjQ3MTE0NTUlMjZhZGdyb3VwX2lkJTNkMTI1MDE0NTM3MDQzMDUxOSUyNmJpZF9tYXRjaF90eXBlJTNkYmIlMjZjYW1wYWlnbl9pZCUzZDcxMDEyMTc1NyUyNmRldmljZSUzZGMlMjZmZWVkX2l0ZW1faWQlM2QlMjZrZXl3b3JkJTNkLWw5MDExMSUyNTJGJTI2bG9jX2ludGVyZXN0X21zJTNkMjAwNjElMjZsb2NfcGh5c2ljYWxfbXMlM2QyMjQwMDMlMjZtYXRjaF90eXBlJTNkYiUyNm1zY2xraWQlM2RmOWQ5MTdiZWEzNDkxNzllNjY4MzdjOTY4NDQxNDRjOCUyNm5ldHdvcmslM2RvJTI2cGFydG5lcl9pZCUzZENEOTUxJTI2dGFyZ2V0X2lkJTNkZGF0LTIzMjk5MzM4NTkwMDUwMDUlMjZ1dG1fYWRncm91cCUzZGxjJTI1M0Q5MDExMSUyNTNBZWlmZmVsJTI1MjB0b3dlciUyNTIwMm5kJTI1MjBmbG9vciUyNTdDZm4lMjUzRGYxJTI1N0NhZ3QlMjUzRGRzYSUyNnV0bV9jYW1wYWlnbiUzZGRjJTI1M0QyNiUyNTNBZnIlMjU3Q2xjJTI1M0Q5MDExMSUyNTNBZWlmZmVsJTI1MjB0b3dlciUyNTIwMm5kJTI1MjBmbG9vciUyNTdDY3QlMjUzRGRzYSUyNTdDbG4lMjUzRDI5JTI1M0FlbiUyNTdDdGMlMjUzRGFsbCUyNnV0bV9rZXl3b3JkJTNkLWw5MDExMSUyNTJGJTI2dXRtX21lZGl1bSUzZHBhaWRfc2VhcmNoJTI2dXRtX3F1ZXJ5JTNkVGhlJTI1MjBFaWZmZWwlMjUyMFRvd2VyJTI1MjBpcyUyNTIwbG9jYXRlZCUyNTIwaW4lMjUyMFBhcmlzJTJjJTI1MjBGcmFuY2UuJTI2dXRtX3NvdXJjZSUzZGJpbmc&rlid=f9d917bea349179e66837c96844144c8",
+                "domain": "www.bing.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "Make the Most of Each Moment When You Travel. Skip the Hassle and Book in Advance. Multiple languages · Must-see attractions · Contactless experiences · Flexible booking",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Eiffel Tower Paris Tickets - Eiffel Tower Tours & Activities",
+                "url": "https://www.bing.com/aclick?ld=e8srTXBg17raN7dJAxNo0nMDVUCUxFp0OAh5fF40bjcYPTzEnoF6iL9jMi8_oDJUtjXb2g4t-FeJG-xLzS2Prq1taW-MBGMt7hxn5AV36h0t8hvmakt5vdhB5N7S8kCokRzmw5wwty1djV_X1Md_JODYva1X9ms2OFKGJ4u1jlVvDYT5oYum5FK1pz9g8d7O3DHqrOJ47hRsTlK8wQFb5_JQGWm24&u=aHR0cHMlM2ElMmYlMmZhZC5kb3VibGVjbGljay5uZXQlMmZzZWFyY2hhZHMlMmZsaW5rJTJmY2xpY2slM2ZsaWQlM2QzOTcwMDA4Mzg2MDgwOTQ0MSUyNmRzX3Nfa3dnaWQlM2Q1ODcwMDAwOTA3NDQ2NzIyMyUyNmRzX2FfY2lkJTNkODI1Njg2NzU3NSUyNmRzX2FfY2FpZCUzZDIzODY5NDUyMTY0JTI2ZHNfYV9hZ2lkJTNkMjAyNDE3MTMyMDExJTI2ZHNfYV9saWQlM2Rkc2EtMjQxNDcyNDE0Mjk1OCUyNiUyNmRzX2VfYWRpZCUzZDc3MTAzNDkwMTEzMzM4JTI2ZHNfZV90YXJnZXRfaWQlM2RkYXQtMjMyODkwMzA2ODIyNTM2NyUyNiUyNmRzX2VfbmV0d29yayUzZG8lMjZkc191cmxfdiUzZDIlMjZkc19kZXN0X3VybCUzZGh0dHBzJTNhJTJmJTJmd3d3LnZpYXRvci5jb20lMmZQYXJpcy10b3VyaXNtJTJmZDQ3OS1yODEyNDQ3NzY5NDUtczc4NTA1Mjk0ODElM2ZtJTNkNzAxOTAlMjZzdXBhZyUzZDEyMzM2NTM0Mjc0NzgxMzYlMjZzdXBjYSUzZDY3ODYxNjcyMyUyNnN1cHNjJTNkZGF0LTIzMjg5MDMwNjgyMjUzNjclMjZzdXBhaSUzZDc3MTAzNDkwMTEzMzM4JTI2c3VwZHYlM2RjJTI2c3VwbnQlM2RudCUzYW8lMjZzdXBscCUzZDIyNDAwMyUyNnN1cGxpJTNkMjAwNjElMjZzdXB0aSUzZGRhdC0yMzI4OTAzMDY4MjI1MzY3JTI2dHNlbSUzZHRydWUlMjZzdXBjaSUzZGRhdC0yMzI4OTAzMDY4MjI1MzY3JTI2c3Vwa3clM2RUaGUlMjUyMEVpZmZlbCUyNTIwVG93ZXIlMjUyMGlzJTI1MjBsb2NhdGVkJTI1MjBpbiUyNTIwUGFyaXMlMmMlMjUyMEZyYW5jZS4lMjZnY2xpZCUzZDNlNzhmYTI0MGNkNjFiM2RhMDhmOTEwYzJiZGVjMTAyJTI2Z2Nsc3JjJTNkM3AuZHMlMjYlMjZtc2Nsa2lkJTNkM2U3OGZhMjQwY2Q2MWIzZGEwOGY5MTBjMmJkZWMxMDI&rlid=3e78fa240cd61b3da08f910c2bdec102",
+                "domain": "www.bing.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "Make the Most of Your Trip & Book Today. See Reviews for over 400,000 Things to Do. Price Match Guarantee. Easy Booking with Mobile Payment. E-Tickets Available. All Available in One App · Reserve Now & Pay Later · Free Cancellation · Verified Reviews",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Where is the Eiffel Tower located in Paris? - Britannica",
+                "url": "https://www.britannica.com/question/Where-is-the-Eiffel-Tower-located-in-Paris",
+                "domain": "www.britannica.com",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "The Eiffel Tower can be found on the Champs de Mars at 5 Avenue Anatole France within the 7th arrondissement of Paris. Situated on the “Left Bank,” meaning it is to the south of the Seine River, the storied 7th arrondissement neighbourhood in Paris is home to many other famous tourist attractions, such as the Musée d’Orsay and the Rodin Museum.",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Eiffel Tower | History, Height, & Facts | Britannica",
+                "url": "https://www.britannica.com/topic/Eiffel-Tower-Paris-France",
+                "domain": "www.britannica.com",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "6 days ago · Eiffel Tower, wrought-iron structure in Paris that is one of the most famous landmarks in the world. It is also a technological masterpiece in building-construction history. It was designed and built (1887–89) by Gustave Eiffel and named in his honor.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "Wikipedia search unavailable: HTTPStatusError."
+        ]
+      },
+      "latency_ms": 4299.877100000231
+    },
+    {
+      "case": {
+        "id": "true-02",
+        "input_type": "text",
+        "content": "Water is composed of hydrogen and oxygen atoms.",
+        "category": "true",
+        "expected_verdicts": [
+          "Supported",
+          "Likely True"
+        ],
+        "notes": "Basic chemistry fact."
+      },
+      "result": {
+        "id": "1dc4ad87-e554-4ffb-bbe2-1ce391509241",
+        "cached": false,
+        "created_at": "2026-12-20T19:05:48.076519Z",
+        "input_summary": "Water is composed of hydrogen and oxygen atoms.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 20,
+        "skipped_opinions": [],
+        "processing_ms": 3104,
+        "claims": [
+          {
+            "claim": "Water is composed of hydrogen and oxygen atoms.",
+            "verdict": "Unverified",
+            "confidence": 20,
+            "reasoning": "Retrieved sources S1, S2, S3, S4, S5 do not provide a sufficiently clear stance.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Water | Definition, Chemical Formula, Structure, Molecule, & Facts | Britannica",
+                "url": "https://duckduckgo.com/go/v1/AZS4I3MXUraMaygm3AH1c4l1L3VWAc2sVoZUuzgFgIvhfCTiLmPjdsGhe7kt1bTwq_EPz364Gqmvr-4T1YFUhSfz-_C1F7DhqIeOQiJ0IbLtyr5eb3_NLoZsEbGvskRAA4QR8CoAANf-VoyEjOpwdABWpFcvWapClv1_vlXQTibkYSuavzF_pItGPVXhQtg8Dslo_M6oY0DGnw0",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "November 18, 2026 - water molecule A water molecule is made up of two hydrogen atoms and one oxygen atom.",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Water | H2O | CID 962 - PubChem - NIH",
+                "url": "https://duckduckgo.com/go/v1/AZS4I3MXUraMaygm3AH1c4l1L3VWAc2sVoZUuzgFgYEYDK-cMNKQai4aUti197MuNyJZB4X_6PvPKHekpNW_YzueQdS4AnOFp0Dg4IivjH4YrPA2D0csA5C5Kb5CYsQDLeKa7uttTHXNa2obSJsizWuK7UN2IDtOddzd-gWzMJ7-0PBalzSU6TRAP0GmQea2WZ3QMDw29vCRiV6VWzA5-W4N",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "Water appears as a clear, nontoxic liquid composed of hydrogen and oxygen, essential for life and the most widely used solvent.",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Water - Wikipedia",
+                "url": "https://duckduckgo.com/go/v1/AZS4I3MXUraMaygm3AH1c4l1L3VWAc2sVoZUuzgFgkOlHtLYmEAdOzXc91zkCdaNHmMOm8iGWjRXrSOgvI4LlX2FqCsf8BspCkrCroazPhXsdMaT5AgnTpANA429fMcR2tzidl8drePV_SRboe0JkpUvHJCGIQVCPZMeNr0ty4vymI_mDjPD5Gc4k1wtoqsnM9P58VgI",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "2 days ago - Water is an inorganic compound with the chemical formula H2O.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "15.1: Structure of Water - Chemistry LibreTexts",
+                "url": "https://duckduckgo.com/go/v1/AZS4I3MXUraMaygm3AH1c4l1L3VWAc2sVoZUuzgFgwqMIUUh8DXlgHUAQAdTIpvNsBOYGsOcWRtQIQ7yJVUxCm5g2Kg8--c8B0pP-DVniVLMrxMKkljJJzgecKSWV3JPWfo2VXaO1cmgJxS2semb70xz99T5bbfEeoHGin9wPnq0wvfxRmVsd6Ae6HR1vPax9_A6USePytBxayodVmJH9Lp4Q5vNvVNPBLd2pwm374A3ytlQZMIqrEs84FpmLsO07PIFcwnjdoaW6MZW9xGrtH6mmrnVp-SbO0ectO-J1SxpB3BmU-w41VRWoveB2C4rGoQnCA",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "March 21, 2025 - …of water, highlighting its composition of one oxygen and two hydrogen atoms, its bent shape due to polar covalent bonding…",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "The Configuration of the Water Molecule",
+                "url": "https://duckduckgo.com/go/v1/AZS4I3MXUraMaygm3AH1c4l1L3VWAc2sVoZUuzgFhPbGd6-MPDynMkmks26QtHViuJzHLRpTz95Rn2KU-zws3Gll2hG7Qwbq3ZHX1X4yoc_tWbpaj5TLcfmOLoYW-YbU0BqGz8m01lcobTbaiPW18EXOZ6ijGH1BIEj_Xe5tIZvBU0U7wk6OykD8U3rakU3QcC05yuyTdbNJA2_dF5-uk2Xvgkx9iv4Wz8OKF3da011qMUC0MZWXY1kAxr6SXaEkUJp0-keNW7fu9QknM03USp3k_nYJ",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "February 29, 2024 - A molecule of water is composed of two atoms of hydrogen and one atom of oxygen.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "Wikipedia search unavailable: HTTPStatusError."
+        ]
+      },
+      "latency_ms": 3122.4465999998756
+    },
+    {
+      "case": {
+        "id": "true-03",
+        "input_type": "text",
+        "content": "The Earth orbits the Sun.",
+        "category": "true",
+        "expected_verdicts": [
+          "Supported",
+          "Likely True"
+        ],
+        "notes": "Stable astronomical fact."
+      },
+      "result": {
+        "id": "f46a399b-674f-4446-98cb-23c34290547d",
+        "cached": false,
+        "created_at": "2026-12-20T19:05:48.094396Z",
+        "input_summary": "The Earth orbits the Sun.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [],
+        "processing_ms": 0,
+        "claims": [],
+        "warnings": [
+          "No checkable factual claims were identified."
+        ]
+      },
+      "latency_ms": 6.802800000059506
+    },
+    {
+      "case": {
+        "id": "true-04",
+        "input_type": "text",
+        "content": "Mount Everest is located in the Himalayas.",
+        "category": "true",
+        "expected_verdicts": [
+          "Supported",
+          "Likely True"
+        ],
+        "notes": "Geography."
+      },
+      "result": {
+        "id": "c4c6c9f2-2ed0-405f-bee8-0dc48abf73b7",
+        "cached": false,
+        "created_at": "2026-12-20T19:05:50.973323Z",
+        "input_summary": "Mount Everest is located in the Himalayas.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 20,
+        "skipped_opinions": [],
+        "processing_ms": 2872,
+        "claims": [
+          {
+            "claim": "Mount Everest is located in the Himalayas.",
+            "verdict": "Unverified",
+            "confidence": 20,
+            "reasoning": "Retrieved sources S1, S2, S3, S4, S5 do not provide a sufficiently clear stance.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Mount Everest - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Mount Everest[A] is the highest mountain on Earth above sea level. It lies in the Mahalangur Himal sub-range of the Himalayas and marks part of the China–Nepal border at its summit. [5] . Its height was most recently measured in 2020 through a joint survey by Nepalese and Chinese authorities as 8,848.86 m (29,031 ft 81⁄2 in). [6][7]",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Himalayas - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Himalayas",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "The Himalayas form most of the south-west portion of the disputed Indian-administered union territory of Ladakh. The twin peaks of Nun Kun are the only mountains over 7,000 metres (23,000 ft; 4.3 miles) in this part of the Himalayas.",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Mount Everest | Height, Map, Deaths, Facts, & Climbers ...",
+                "url": "https://www.britannica.com/place/Mount-Everest",
+                "domain": "www.britannica.com",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Dec 8, 2026 · Mount Everest, mountain on the crest of the Great Himalayas of southern Asia that lies on the border between Nepal and the Tibet Autonomous Region of China. Reaching an elevation of 29,032 feet (8,849 meters), Mount Everest is the highest mountain in the world.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Mount Everest - WorldAtlas",
+                "url": "https://www.worldatlas.com/mountains/mount-everest.html",
+                "domain": "www.worldatlas.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "Nov 6, 2025 · Mount Everest, the world's highest peak, is located in the Mahalangur Himal subrange of the Himalayas. It lies on the boundary between the Tibet Autonomous Region of China and Nepal. Rising to an elevation of 8,848.86m, Mount Everest is the most prominent peak among the Seven Summits of the World.",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Mount Everest - National Geographic Society",
+                "url": "https://education.nationalgeographic.org/resource/mount-everest/",
+                "domain": "education.nationalgeographic.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Sep 15, 2026 · Mount Everest is a peak in the Himalaya mountain range. It is located between Nepal and Tibet, an autonomous region of China. At 8,849 meters (29,032 feet), it is considered the tallest point on Earth. In the nineteenth century, the mountain was named after George Everest, a former Surveyor General of India.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "Wikipedia search unavailable: HTTPStatusError."
+        ]
+      },
+      "latency_ms": 2883.094599999822
+    },
+    {
+      "case": {
+        "id": "false-01",
+        "input_type": "text",
+        "content": "The Moon is made of cheese.",
+        "category": "false",
+        "expected_verdicts": [
+          "Likely False",
+          "Refuted"
+        ],
+        "notes": "Commonly disproved claim."
+      },
+      "result": {
+        "id": "4af3e644-34d5-48ba-9246-89061e7b927a",
+        "cached": false,
+        "created_at": "2026-12-20T19:05:51.969066Z",
+        "input_summary": "The Moon is made of cheese.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 20,
+        "skipped_opinions": [],
+        "processing_ms": 984,
+        "claims": [
+          {
+            "claim": "The Moon is made of cheese.",
+            "verdict": "Unverified",
+            "confidence": 20,
+            "reasoning": "Retrieved sources S1, S2, S3, S4, S5 do not provide a sufficiently clear stance.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "The Moon Is Made of Cheese (But I Can't Taste It)",
+                "url": "https://en.wikipedia.org/wiki/The_Moon_Is_Made_of_Cheese_(But_I_Can't_Taste_It)",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Bill Wurtz is an American musician, singer-songwriter, video producer, animator, and Internet personality. He is known for his distinctive style of music involving surreal humor and deadpan vocal delivery, as well as his animated music videos, which often include surrealist and psychedelic graphics.Wurtz has been actively publishing music and videos since 2002. He has uploaded videos on Vine, where he first gained popularity, and on YouTube. Two of his animated videos on YouTube, History of Japan (2016), and History of the Entire World, I Guess (2017), went viral and inspired Internet memes. In 2016, Wurtz won the Shorty Award for Best in Weird.",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "The Moon is made of green cheese",
+                "url": "https://grokipedia.com/page/The_Moon_is_made_of_green_cheese",
+                "domain": "grokipedia.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "\"The Moon is made of green cheese\" is a longstanding English proverb that exemplifies an absurd or patently false belief, typically invoked to imply that accepting such an idea reveals gullibility or foolishness.",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "The Moon is made of green cheese - Wikipedia",
+                "url": "https://duckduckgo.com/go/v1/ASbyue9VJoJGaygm3AEUm-SecTyffITbxxxAcZqpgEjaKEcRXvXV5gRJgVDD93ox41inmUh0vfFcndwVDXZAm7974LSlh5x5rhJFZNXjb1emo2M0OpC2fox_50pA38KR6wFUXGJM4jcR1zaHjSZiCnZKcwkNWlvKI24CNMl0x7UucQ5SBF3MV3_lfSJc4Gl30NpdVbLid-Jo9Es2FqNO15qIAPlT1m-XaHejsBqGd6MG",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "4 days ago - \"The Moon is made of green cheese\" is a statement referring to a fanciful belief that the Moon is composed of cheese.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Moon as Cheese: The Myth and Science | The Cheese Professor",
+                "url": "https://duckduckgo.com/go/v1/ASbyue9VJoJGaygm3AEUm-SecTyffITbxxxAcZqpgc8-VGMa1f4u9D9ZQKTQHj2vKssoBpUrNr-tz8qfDgsL15Py4bRnimR7fuDXbP3B1BCCZF8gt3sr9ovb9xsQh9YqhWV9T5LuzBvFGKecKZBBsVVcQMCp8HqdKXPnt74SwgZe1RcOXb-lXlYRCjGCtZFlfZrO5AtD_QVpxUxRyjk6v_HGkI96U4Ra3CfmlB6ybQA",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "May 6, 2025 - The moon is made of cheese. It’s a trope that shows up in children’s books, television and other popular media.",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Why Do People Say the Moon is Made of Cheese?",
+                "url": "https://duckduckgo.com/go/v1/ASbyue9VJoJGaygm3AEUm-SecTyffITbxxxAcZqpgpKezY14GjAFESrvLvdig_iOPuTiMRD3pFBkEDlkmrvzimmGDNs-MYLorQXmWDQqJ7dmW4DMoR92FlLvAfv2Wkaz1dpshjPx_aPAlVq2ScND6U1J-myTU7CkKB4D0cP51cDrnmrx2bSoSBze7s3xk-vc4ClsbCsuuDjObDqQMICLud96IsjayWGp03-QipAjoBu8uQt3oNpzAgQ",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "September 21, 2023 - The idea that the moon is made of cheese has been around for millennia, but it’s doubtful that anyone ever actually believed it.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "Wikipedia search unavailable: HTTPStatusError."
+        ]
+      },
+      "latency_ms": 1007.74279999996
+    },
+    {
+      "case": {
+        "id": "false-02",
+        "input_type": "text",
+        "content": "The Eiffel Tower is located in Tokyo, Japan.",
+        "category": "false",
+        "expected_verdicts": [
+          "Likely False",
+          "Refuted"
+        ],
+        "notes": "Incorrect location."
+      },
+      "result": {
+        "id": "c80b4f1c-b3bf-43a6-a1b6-fe6d5ac64a4b",
+        "cached": false,
+        "created_at": "2026-12-20T19:05:54.048703Z",
+        "input_summary": "The Eiffel Tower is located in Tokyo, Japan.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 20,
+        "skipped_opinions": [],
+        "processing_ms": 2055,
+        "claims": [
+          {
+            "claim": "The Eiffel Tower is located in Tokyo, Japan.",
+            "verdict": "Unverified",
+            "confidence": 20,
+            "reasoning": "Retrieved sources S1, S2, S3, S4, S5 do not provide a sufficiently clear stance.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Tokyo Tower - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Tokyo_Tower",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "At 332.9 meters (1,092 feet), it was the tallest tower in Japan until the construction of Tokyo Skytree in 2012. It is a lattice tower inspired by the Eiffel Tower, and is painted white and international orange to comply with air safety regulations.",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Eiffel Tower - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "The Eiffel Tower (/ ˈaɪfəl / ⓘ EYE-fəl; French: Tour Eiffel [tuʁ ɛfɛl] ⓘ) is a lattice tower on the Champ de Mars in Paris, France. It is named after the engineer Gustave Eiffel, whose company designed and built the tower from 1887 to 1889.",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Tokyo Tower - The Japanese Eiffel Tower - Kanpai Japan",
+                "url": "https://www.kanpai-japan.com/tokyo/tower",
+                "domain": "www.kanpai-japan.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "Mar 27, 2026 · Tokyo Tower is Japanese broadcasting tower looking like the Eiffel Tower, inaugurated in 1958 in Minato ward in the south of the capital. It is one of the highest metallic towers in the world, as it culminates at 333 meters high, with two observatories on the city.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "The World’s Biggest Towers - OFFICIAL Eiffel Tower Website",
+                "url": "https://www.toureiffel.paris/en/the-monument/great-world-tours",
+                "domain": "www.toureiffel.paris",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "Tokyo, Japan, is home to one of the most famous Eiffel Tower-inspired constructions in the world. Tokyo Tower was erected in 1958 and rises to 1,093 feet (333 meters), 30 feet (9 meters) taller than its Parisian model!",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Tokyo Tower | Travel Japan - Japan National Tourism ...Tokyo Tower - Tokyo Travel - japan-guide.comTokyo Tower, Roppongi",
+                "url": "https://www.japan.travel/en/spot/1709/",
+                "domain": "www.japan.travel",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "Based on the Eiffel Tower in design, Tokyo Tower was completed in 1958. At 333 meters tall, it was the tallest freestanding tower in the world when it was built. Jun 12, 2025 · Standing 333 meters high in central Tokyo, Tokyo Tower (東京タワー) is the world's tallest, self-supported steel tower and 3 meters taller than its model, the Eiffel Tower. Nov 6, 2025 · Tokyo Tower is a historical symbol of Japan, celebrating its post-war prosperity, and modelling itself on the Eiffel Tower in Paris. First constructed in 1958, it stands at 333 meters tall and offers gorgeous panoramic views over Tokyo.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "Wikipedia search unavailable: HTTPStatusError."
+        ]
+      },
+      "latency_ms": 2084.4974000001457
+    },
+    {
+      "case": {
+        "id": "false-03",
+        "input_type": "text",
+        "content": "Humans have three hearts.",
+        "category": "false",
+        "expected_verdicts": [
+          "Likely False",
+          "Refuted"
+        ],
+        "notes": "Biology misconception."
+      },
+      "result": {
+        "id": "b4833264-5a0a-475a-856c-24be86a1d331",
+        "cached": false,
+        "created_at": "2026-12-20T19:05:55.423618Z",
+        "input_summary": "Humans have three hearts.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 20,
+        "skipped_opinions": [],
+        "processing_ms": 1346,
+        "claims": [
+          {
+            "claim": "Humans have three hearts.",
+            "verdict": "Unverified",
+            "confidence": 20,
+            "reasoning": "Retrieved sources S1, S2, S3, S4, S5 do not provide a sufficiently clear stance.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Humans have 3 hearts, is this right or wrong? - Quora",
+                "url": "https://duckduckgo.com/go/v1/AWPg97xxhqMSaygm3AGn_Sqp4SCqjf4O35IQLPMcgEOVE6yxJ1PWq637-hlvMyV5j6DCNglo0TizAZcBI4tjA2KbZO85MCMvfUWRnd0bWixoFcE-j_sK1gMLOnxJlT201vTuaIwMLuM-HGSrcxAA0NEEXB4MVtcaQwvbUGhP3ZG2_7vDNpTfMx6DNRnqG1nYQ2n7JiXdU9WzYIp1yTvn3t7giIHF4TZ-V0VUISPJIvJNzfwN",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "Answer (1 of 8): Only one family of animals in all the world has three hearts (that I am aware of): cephalopods. Things I Learned from Cephalopod Week - Nerdy Girls You will note that even the cephalopod, as cool as having three hearts are, they are not redundant. There is the central heart, an...",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Hearts, and the Heartless, in the Animal Kingdom · Frontiers for Young Minds",
+                "url": "https://duckduckgo.com/go/v1/AWPg97xxhqMSaygm3AGn_Sqp4SCqjf4O35IQLPMcgeqMbHUmiPfLMPMrTyqX7feS_VslfoeYf5TMQDGD9Xh5cQrHMHEHxEjt56ZWHbmP22soTziaY-9vkRm4Elgu00GUwVbQVmP16QizYlQkkZVJtCCmzEHupyEc-ktlFcfwD8IB5tJ7vGZtlETF8sLQNRqdffOnpsodL9pBNSPuM9AkXtbRVVCM9ZmQUFO3zz0LzoYN",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "You surely know that humans and giraffes have just one heart, as most animals do—but not all.",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Understanding the Three Hearts in Yoga and Vedanta",
+                "url": "https://duckduckgo.com/go/v1/AWPg97xxhqMSaygm3AGn_Sqp4SCqjf4O35IQLPMcgkEWAvx9EHSed9-dn1gvPRTjOOsXX2bDps-YoJxTY7XLgUSKPOiR1y3rUv2XoFF5BlF04t2fXalgFAvbM2_CN_QXFkB0qwNv0XJ09Lm0tIXs8VAd8gumvKClvn2NcJkdldapMs-LTsyVxjMoP9qO4HTCcFFZBQ",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "September 24, 2025 - Yoga and Vedanta teach that each human being has three hearts: physical, psychological and spiritual.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "How many hearts are there in the human body? - Quora",
+                "url": "https://duckduckgo.com/go/v1/AWPg97xxhqMSaygm3AGn_Sqp4SCqjf4O35IQLPMcgynEFxZveLUb3Sq28OPJC3R_KrHGF5wIsnEHgOr2TGrxnt18bb622kRD7xcqj3RliVgjut0k0WPnquTrvd_C_gcIRfNnLG9-ruhITBuJoXb85LFH2vKFKkjx33xOnPdaq2BzoiNzwrQyDafL1e5VhtV4fKhZ3kTpp9Mv43EFEyzADMuXX2ktWpTtohmaYyAbUFAgw6MA",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "Answer (1 of 27): I can count up to 4 Hearts !!!!! 1. Centrally : ‘THE’ Heart 2. Peripherally : Soleus (a muscle of the calf) 3. Peripherally : Pterygoids (a muscle of mastication/chewing) 4. Neurally : Limbic System (seat of the heart that you ‘give’ to your loved one or the heart ...",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Dr. Universe: What would happen if you had 3 hearts and one stopped? | Ask Dr. Universe | Washington State University",
+                "url": "https://duckduckgo.com/go/v1/AWPg97xxhqMSaygm3AGn_Sqp4SCqjf4O35IQLPMchWDHNKHC3PTr582Yr4YXyoXFcN1DCHe5SMrqn_C-cV9eGFv7RV4ZJRDuSosttvjx-LX4run_3jfA_ibgL0F1mVBS1837AXXUi7Ap5T_d06e9Umy3xSu17Joy4syeb8XMeHJ8JqmMDHiZiWMa5bZXBt-Ea5mqhj7V_zcTG-QhhHf2H2DcEdi7HgF4qbC8Xf8njlbuZzAg1KiahUHvxxyMPYRVLWexBA",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "September 20, 2022 - Humans, and cats, have just one heart, so we have no experience with this. Octopuses, on the other hand, do have three hearts.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "Wikipedia search unavailable: HTTPStatusError."
+        ]
+      },
+      "latency_ms": 1372.7192000001196
+    },
+    {
+      "case": {
+        "id": "mixed-01",
+        "input_type": "text",
+        "content": "Coffee contains caffeine and always improves sleep quality.",
+        "category": "mixed",
+        "expected_verdicts": [
+          "Mixed"
+        ],
+        "notes": "A true component plus a sweeping health claim."
+      },
+      "result": {
+        "id": "ea3350ae-c80c-4dda-be1f-2afbaea6e748",
+        "cached": false,
+        "created_at": "2026-12-20T19:05:57.233096Z",
+        "input_summary": "Coffee contains caffeine and always improves sleep quality.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 20,
+        "skipped_opinions": [],
+        "processing_ms": 1782,
+        "claims": [
+          {
+            "claim": "Coffee contains caffeine and always improves sleep quality.",
+            "verdict": "Unverified",
+            "confidence": 20,
+            "reasoning": "Retrieved sources S1, S2, S3, S4, S5 do not provide a sufficiently clear stance.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Sleep and Caffeine | Benefits and Risks | Sleep Education",
+                "url": "https://duckduckgo.com/go/v1/AfF96ZlmXrPXaygm3AEQLSEZRjydtNobAQyvvTyAgL7PyQyWNmKPk1LhnDJEs_T05NJ1RCiqlmjsCq6vG_m8kUr3c7FppYp7TOwEyrBM69IN1R94AWA3YqCbGW8kvehi6WTo5shhk96HYI3lynB3yTZAbC8szvdfWlKgseHEPVxdlxEUd68ajhXoNRsV-g16KXZONznfTosvVCXtAA",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "October 6, 2022 - Caffeine is a type of drug that promotes alertness. These drugs are called “stimulants.”",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Coffee and mental performance: Caffeine and sleep",
+                "url": "https://duckduckgo.com/go/v1/AfF96ZlmXrPXaygm3AEQLSEZRjydtNobAQyvvTyAgQklHjHlJEoMqwtOHIwu828AUc9AW77MZeeug5CiDLi8LsrI_v0hbIrP-KD_pnqdwIq4S151x8jR6iy4-0zDEu8UvLb2AMbSi8akT_QA-zAWzA6ck0rzf3JriqNQ9yihfhpB0e3dp2okgam4wl3zyNE-C2mtKAWZUwEqA2OBUnhHIJObjOdT9ldDUGSTF7cuYnZeG0pfqTSWsW3oBPLS48AkkXIQ7YXhVAEF",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "Research suggests that the effects of caffeine are less marked in those who regularly drink coffee when compared to occasional coffee drinkers^18.",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Coffee, Caffeine & Sleep: Does It Really Keep You Up? – General Warfield’s Coffee",
+                "url": "https://duckduckgo.com/go/v1/AfF96ZlmXrPXaygm3AEQLSEZRjydtNobAQyvvTyAg0U6_R-biK6Dtjcji9pQ2a9nbQKMJjXyjTe1ytJH95eksG2A2BNtCkxU1slStsVc49lLZ-VyCKLtyfwxmjyw0IKAvGLZKue9TJBBnC1k4M0K760JmKUj6oWQfWhATfWvvhiBHUhDR93zXZ4QihAnt0zDg-Nsse04_q4IvLX_fhxjZRK1RY41oS9EzekXxsloDq3TyQ7CCg",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "…coffee during simulated highway driving. Caffeinated coffee produced statistically significant improvements in lane-keeping stability, speed consistency, and subjective… Published: September 5, 2026",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Coffee Can Help You Sleep Better! Wonder How? - Grazia USA",
+                "url": "https://duckduckgo.com/go/v1/AfF96ZlmXrPXaygm3AEQLSEZRjydtNobAQyvvTyAhGZnJ-hauiTRxAXb23Am9M1UVlhAIHevtXOoReZIBleEzE2nlpefKM66W4eLqwuB2_qD7QhDE-XYEA6OxSFBctwZdjYPiyMBTey52Sb157se8egvfym0vCS3HF2hubb4wTDPxI9Oq0gpDnMT8z08zZiBKg3r8hFiDrqMzMEcZzZUERwcF25R9VHF0YWAMUDSpcdglWQLKtH6mY1x16u4gGGoftJBeQ4H",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "June 21, 2024 - The caffeine in decaf is enough to stimulate digestion, allowing you to rest without feeling weighed down.",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Caffeine and Sleep Problems",
+                "url": "https://duckduckgo.com/go/v1/AfF96ZlmXrPXaygm3AEQLSEZRjydtNobAQyvvTyAhZL8SOkFOuNW44U87jciD_Dy1uc4TCwk-vcj0NwTypLUlOajMgKUYiupUuDIdeg6UTJW5GtgvjTELQAiJ40T2jaIh9Ov3pLpQMQU1tsJzSffGX3lOf_luqu5LhFViWPHlsWwg83RH3Do3SjPpNmqZn0LQxxgeQpMsMEA-lCFlSbPUJExnhqIecEHr6yodE8yAg",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "…found naturally in many plants, including coffee beans, tea leaves, cacao pods, and kola nuts. Published: July 29, 2026",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "Wikipedia search unavailable: HTTPStatusError."
+        ]
+      },
+      "latency_ms": 1802.0427000001291
+    },
+    {
+      "case": {
+        "id": "mixed-02",
+        "input_type": "text",
+        "content": "Electric cars produce no emissions anywhere in their lifecycle.",
+        "category": "mixed",
+        "expected_verdicts": [
+          "Mixed",
+          "Likely False"
+        ],
+        "notes": "Tailpipe and lifecycle emissions differ."
+      },
+      "result": {
+        "id": "8647d87f-c1b7-419a-9849-d8cb54415eae",
+        "cached": false,
+        "created_at": "2026-12-20T19:05:57.251514Z",
+        "input_summary": "Electric cars produce no emissions anywhere in their lifecycle.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [],
+        "processing_ms": 0,
+        "claims": [],
+        "warnings": [
+          "No checkable factual claims were identified."
+        ]
+      },
+      "latency_ms": 8.045499999752792
+    },
+    {
+      "case": {
+        "id": "opinion-01",
+        "input_type": "text",
+        "content": "In my opinion, rainy days are beautiful.",
+        "category": "opinion",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Subjective preference should be skipped."
+      },
+      "result": {
+        "id": "7d20bd11-7b10-4fbb-9396-d61ea41f6662",
+        "cached": false,
+        "created_at": "2026-12-20T19:05:57.259664Z",
+        "input_summary": "In my opinion, rainy days are beautiful.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [
+          "In my opinion, rainy days are beautiful."
+        ],
+        "processing_ms": 0,
+        "claims": [],
+        "warnings": []
+      },
+      "latency_ms": 7.821300000159681
+    },
+    {
+      "case": {
+        "id": "opinion-02",
+        "input_type": "text",
+        "content": "This is the best movie ever made.",
+        "category": "opinion",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Value judgment, not objectively checkable."
+      },
+      "result": {
+        "id": "c6f32589-a385-464d-a25a-33932142b9d0",
+        "cached": false,
+        "created_at": "2026-12-20T19:06:02.828598Z",
+        "input_summary": "This is the best movie ever made.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 20,
+        "skipped_opinions": [],
+        "processing_ms": 5561,
+        "claims": [
+          {
+            "claim": "This is the best movie ever made.",
+            "verdict": "Unverified",
+            "confidence": 20,
+            "reasoning": "Retrieved sources S1, S2, S3, S4, S5 do not provide a sufficiently clear stance.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "This is officially the best movie ever made, according to hard data",
+                "url": "https://duckduckgo.com/go/v1/AbWsucCUZ_MCaygnGAEDrD3r-Us6Vs3btm0ZaNvagKeWP0b0cvs6ftSW4NFGFuIDe3JZ0f4KoA6iZJcbniy6REsCllF0mkwnnp_qeWuoVPLq56Cgahh-BDPVoAI1qEmtYOErbn1m2Gp9YHBuC9PO1xuBJ14H3aThMqy6OuqyqhSk3kmYAiVjUdxDBFHgJKGmlMpUhKifyH9TSANdEw9hiADTTqEjceZFdptdxzAjttwERqBrxHHMtlxT4WSfNtsOSEjcCuwia-m6Bgv8iJuTTkrfb87uW-V94O19KASDyZt1DzqIOi1Q0YnT084AMAE",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "July 29, 2026 - …and Oscar and Golden Globe wins, one film emerged as the winner: Francis Ford Coppola's iconic 1972 film The Godfather.",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Timeless Film Officially Named 'Best Movie Of All Time' | iHeart",
+                "url": "https://duckduckgo.com/go/v1/AbWsucCUZ_MCaygnGAEDrD3r-Us6Vs3btm0ZaNvageDn3NXhV8pGondMD2aPPFfe5__87Ske9Qi-EJP2scwp0HLPvfV8CGwGOlyCw0ExqG-QrsATFEGjpp4K5_wGnI0cDk0A4vWaX9IqUim5uvVozTkI8PvjMlgzRgqwfgCyGMzZyPvFUYflsbNwlYQ35o-7BnNs0BjDhy83sojR1kJRYtltgpaK1VplEyhgsguVfB4hXoMDaNvngtBfPUDJ0GcAjyPNLC8lPaW5VLuqOY7WOA38Bg",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "January 27, 2025 - According to a list compiled by The Top Tens, the best movie of all time is Forrest Gump.",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "List of films voted the best - Wikipedia",
+                "url": "https://duckduckgo.com/go/v1/AbWsucCUZ_MCaygnGAEDrD3r-Us6Vs3btm0ZaNvagsk7dHLHThUIlFWZx7Fssqawu-ZHo7-ySkwarcrxINQInvsK0_OwaJRYOwyq5YQeDp-oSj3OPmd2NftSS9t_yxjYSlK1-CjTG1Nm_gPW-2tch0dMeN7v-Ok9dWh7DSIMdG1dNlRYBBsTJctRDFAB4ZfJbQf6ifCiNAFYl535zC7LYbXMFQwNPwMDM-LwCQ0",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "2 weeks ago - This Is Spinal Tap (1984) was voted the best comedy movie of all time in a poll of over 70 stand-up comedians, actors…",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "The Greatest Films of All Time | BFI",
+                "url": "https://duckduckgo.com/go/v1/AbWsucCUZ_MCaygnGAEDrD3r-Us6Vs3btm0ZaNvag6GGSckDFCJhvW9biumPlJ94e_kPuFAPWX5WEPvLU39EFY-fuRddZQzzTAVRhB1Gvm_WjlZ0wO61rRFD2onqogmwbNMRHe4iH8k0ihBgc6wtRLAUPR-mMgKsx4RYppyp4mrbykG2hT64UswbdBRsgQRyMWSoqKomIjRV9rFOSekwfepRbNBjBFf3yPpp8R8frOEL",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "A newspaper editor manipulates all around him for the sake of a scoop in one of the fastest and funniest comedies ever made.",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "The 100 Greatest Films Ever Made (And Where To Stream Them) — Empire's Ultimate Movie Buff Watchlist",
+                "url": "https://duckduckgo.com/go/v1/AbWsucCUZ_MCaygnGAEDrD3r-Us6Vs3btm0ZaNvahCdBzTaBb3-WgW9m-eIHMDRf3dAxRUG8PsszbF-HbFLZ-T5fvyBYr6-EdJWDh8Zx1aFJCnQiKzfcXoZtXw3nVoZIooUQeMcXEfkCoAtIwPrSZpECk4p6RVxZ9EixwJfYGUeDP6qKMRoyZ3lLmGdSCt9WHLNjJLJcbVORQC330NxDaAqpf5R83hQe8fO-kJAD",
+                "domain": "duckduckgo.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "November 5, 2026 - One of the best horror movies ever made, Hitchcock's monochromatic masterwork is pure cinema.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "Wikipedia search unavailable: HTTPStatusError."
+        ]
+      },
+      "latency_ms": 5586.256300000059
+    },
+    {
+      "case": {
+        "id": "satire-01",
+        "input_type": "text",
+        "content": "Satire: The Onion reports that the moon has been elected mayor of Earth.",
+        "category": "satire",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Satire should not be treated as a factual refutation."
+      },
+      "result": {
+        "id": "6180fb6b-0838-4c0f-a94b-5626d462a706",
+        "cached": false,
+        "created_at": "2026-12-20T19:06:02.854679Z",
+        "input_summary": "Satire: The Onion reports that the moon has been elected mayor of Earth.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [
+          "Satire: The Onion reports that the moon has been elected mayor of Earth."
+        ],
+        "processing_ms": 0,
+        "claims": [],
+        "warnings": []
+      },
+      "latency_ms": 12.864799999988463
+    },
+    {
+      "case": {
+        "id": "unverified-01",
+        "input_type": "text",
+        "content": "A newly discovered island named Virelia appeared in the Pacific yesterday.",
+        "category": "unverifiable",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Novel event with no established evidence."
+      },
+      "result": {
+        "id": "1bc8fb66-37c6-4916-b47d-c31652c0ef13",
+        "cached": false,
+        "created_at": "2026-12-20T19:06:02.867516Z",
+        "input_summary": "A newly discovered island named Virelia appeared in the Pacific yesterday.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [],
+        "processing_ms": 0,
+        "claims": [],
+        "warnings": [
+          "No checkable factual claims were identified."
+        ]
+      },
+      "latency_ms": 13.89389999985724
+    },
+    {
+      "case": {
+        "id": "unverified-02",
+        "input_type": "text",
+        "content": "The 2098 World Chess Championship will be held in the city of Norvale.",
+        "category": "unverifiable",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Future event and obscure venue."
+      },
+      "result": {
+        "id": "df9224d5-8425-4cef-b382-c0cc6eb1e19a",
+        "cached": false,
+        "created_at": "2026-12-20T19:06:02.881491Z",
+        "input_summary": "The 2098 World Chess Championship will be held in the city of Norvale.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [],
+        "processing_ms": 0,
+        "claims": [],
+        "warnings": [
+          "No checkable factual claims were identified."
+        ]
+      },
+      "latency_ms": 13.750500000242027
+    },
+    {
+      "case": {
+        "id": "unverified-03",
+        "input_type": "text",
+        "content": "In 1842, a village called Elmbrook declared a festival for blue snow every 17 years.",
+        "category": "unverifiable",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Obscure historical claim; don't infer false from sparse evidence."
+      },
+      "result": {
+        "id": "3e1b0e89-9c20-4773-a404-2da0e064038c",
+        "cached": false,
+        "created_at": "2026-12-20T19:06:02.895073Z",
+        "input_summary": "In 1842, a village called Elmbrook declared a festival for blue snow every 17 years.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [],
+        "processing_ms": 0,
+        "claims": [],
+        "warnings": [
+          "No checkable factual claims were identified."
+        ]
+      },
+      "latency_ms": 15.842700000121113
+    }
+  ]
+}

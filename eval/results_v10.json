@@ -1,0 +1,1105 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "case_count": 15,
+  "successful": 15,
+  "metrics": {
+    "Verdict accuracy": "86.7% (13/15)",
+    "Valid citation rate": "97.2%",
+    "Opinion/satire skip accuracy": "66.7% (2/3)",
+    "Unverified-vs-False discipline": "100.0% (3/3)",
+    "Average latency": "5182 ms",
+    "p95 latency": "12651 ms"
+  },
+  "records": [
+    {
+      "case": {
+        "id": "true-01",
+        "input_type": "text",
+        "content": "The Eiffel Tower is located in Paris, France.",
+        "category": "true",
+        "expected_verdicts": [
+          "Supported",
+          "Likely True"
+        ],
+        "notes": "Stable geographic fact."
+      },
+      "result": {
+        "id": "420fd12c-2220-4c73-97e7-47471d202ccb",
+        "cached": false,
+        "created_at": "2026-12-20T20:56:08.073598Z",
+        "input_summary": "The Eiffel Tower is located in Paris, France.",
+        "overall_verdict": "Supported",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 10331,
+        "claims": [
+          {
+            "claim": "The Eiffel Tower is located in Paris, France.",
+            "verdict": "Supported",
+            "confidence": 100,
+            "reasoning": "Multiple sources explicitly confirm the location of the Eiffel Tower. S1 states it is located on the Champ de Mars in Paris, France. S3 confirms it is located at 5 Avenue Anatole France within the 7th arrondissement of Paris. S5 also confirms it is situated on the Champ de Mars in the 7th arrondissement of Paris.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Eiffel Tower - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "The Eiffel Tower (/ ˈaɪfəl / ⓘ EYE-fəl; French: Tour Eiffel [tuʁ ɛfɛl] ⓘ) is a lattice tower on the Champ de Mars in Paris, France. It is named after the engineer Gustave Eiffel, whose company designed and built the tower from 1887 to 1889.",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Eiffel Tower replicas and derivatives",
+                "url": "https://en.wikipedia.org/wiki/Eiffel_Tower_replicas_and_derivatives",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "one of the most iconic and recognizable structures in the world, the Eiffel Tower, completed in 1889, has been the inspiration for the creation of over",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Where is the Eiffel Tower located in Paris? - Britannica",
+                "url": "https://www.britannica.com/question/Where-is-the-Eiffel-Tower-located-in-Paris",
+                "domain": "www.britannica.com",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "The Eiffel Tower can be found on the Champs de Mars at 5 Avenue Anatole France within the 7th arrondissement of Paris. Situated on the “Left Bank,” meaning it is to the south of the Seine River, the storied 7th arrondissement neighbourhood in Paris is home to many other famous tourist attractions, such as the Musée d’Orsay and the Rodin ...",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Location of the Eiffel Tower – Top Views",
+                "url": "https://www.bing.com/aclick?ld=e8hlsYepkXQyuIZTmUHpmlqDVUCUyup9g6KWR_t2NZWDO_sNQXbkeosMmMyBoNgggYt7R0xEtVLsa68LhIFn8UX0cvqmwYuRcQYT5exm2N06o7KLjDxf1jfrvSEWgVKjlItUy2GXwDyix9cdFbAxkqrLBLKrC99uon6Xnwvat6apaVUFnMXy5Yd0d9Ps0zuNFosReKVw&u=aHR0cHMlM2ElMmYlMmZ3d3cuZ2V0eW91cmd1aWRlLmNvbSUyZmVuLWdiJTJmZWlmZmVsLXRvd2VyLWwyNjAwJTJmdmlld2luZy1wb2ludHMtdGMyMzglMmYlM2ZjbXAlM2RiaW5nJTI2YWRfaWQlM2Q3ODIwMjk4NDQ0NDU0OCUyNmFkZ3JvdXBfaWQlM2QxMjUxMjQ0ODU0NjgyNjE2JTI2YmlkX21hdGNoX3R5cGUlM2RiYiUyNmNhbXBhaWduX2lkJTNkNDM0MTExNTMyJTI2ZGV2aWNlJTNkYyUyNmZlZWRfaXRlbV9pZCUzZCUyNmtleXdvcmQlM2RnZXR5b3VyZ3VpZGUuY29tJTI2bG9jX2ludGVyZXN0X21zJTNkMjAwNjElMjZsb2NfcGh5c2ljYWxfbXMlM2QyMjQwMDMlMjZtYXRjaF90eXBlJTNkYiUyNm1zY2xraWQlM2QwMGIyOTdjYjE1ODkxZDZiOTc1ZmZjZTM1NTU2MWUxOCUyNm5ldHdvcmslM2RvJTI2cGFydG5lcl9pZCUzZENEOTUxJTI2dGFyZ2V0X2lkJTNkZGF0LTIzMzAwMDI1Nzg0NTE4NDMlM2Fsb2MtNDAlMjZ1dG1fYWRncm91cCUzZGN0JTI1M0Rkc2ElMjU3Q2ZuJTI1M0RmMSUyNnV0bV9jYW1wYWlnbiUzZGN0JTI1M0Rkc2ElMjU3Q2xuJTI1M0QyOSUyNTNBZW4lMjU3Q3RjJTI1M0R1cyUyNnV0bV9rZXl3b3JkJTNkZ2V0eW91cmd1aWRlLmNvbSUyNnV0bV9tZWRpdW0lM2RwYWlkX3NlYXJjaCUyNnV0bV9xdWVyeSUzZGxvY2F0aW9uJTI1MjBvZiUyNTIwdGhlJTI1MjBFaWZmZWwlMjUyMFRvd2VyJTI2dXRtX3NvdXJjZSUzZGJpbmc&rlid=00b297cb15891d6b975ffce355561e18",
+                "domain": "www.bing.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "Spend Your Trip Making Memories, Not Missing Out While You're Waiting in Line. If It's Worth Doing, We've Got It. Find the Best Tours and Activities for Your Trip. Over 60,000 activities · Skip-the-line tickets · Thousands of destinations · Free Cancellation",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Where is Eiffel Tower Located? Location Map of Eiffel Tower ...",
+                "url": "https://www.whereig.com/wonders-of-the-world/where-is-eiffel-tower.html",
+                "domain": "www.whereig.com",
+                "source_tier": "unknown",
+                "stance": "supports",
+                "snippet": "Oct 22, 2025 · Location: The Eiffel Tower is situated on the Champ de Mars, a large public green space in the 7th arrondissement of Paris, near the banks of the Seine River. It stands prominently in the Parisian skyline and is visible from various parts of the city.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      "latency_ms": 10367.679999999382
+    },
+    {
+      "case": {
+        "id": "true-02",
+        "input_type": "text",
+        "content": "Water is composed of hydrogen and oxygen atoms.",
+        "category": "true",
+        "expected_verdicts": [
+          "Supported",
+          "Likely True"
+        ],
+        "notes": "Basic chemistry fact."
+      },
+      "result": {
+        "id": "a6c217e8-d9a7-4d0c-ab93-e1318f99b2a8",
+        "cached": false,
+        "created_at": "2026-12-20T20:56:13.522162Z",
+        "input_summary": "Water is composed of hydrogen and oxygen atoms.",
+        "overall_verdict": "Supported",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 5415,
+        "claims": [
+          {
+            "claim": "Water is composed of hydrogen and oxygen atoms.",
+            "verdict": "Supported",
+            "confidence": 100,
+            "reasoning": "Evidence S5 explicitly states that water (H2O) can be converted into hydrogen (H2) and oxygen (O2) through electrolysis, confirming that water is composed of hydrogen and oxygen.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Chemical composition",
+                "url": "https://en.wikipedia.org/wiki/Chemical_composition",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "A chemical composition specifies the identity, arrangement, and ratio of the chemical elements making up a compound by way of chemical and atomic bonds",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Composition of the human body",
+                "url": "https://en.wikipedia.org/wiki/Composition_of_the_human_body",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Body composition may be analyzed in various ways. This can be done in terms of the chemical elements present, or by molecular structure e.g., water, protein",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Substance (chemistry)",
+                "url": "https://en.wikipedia.org/wiki/Substance_%28chemistry%29",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "form of matter with constant chemical composition and characteristic properties. Chemical substances may take the form of a single element or chemical compounds",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Hydrogen peroxide",
+                "url": "https://en.wikipedia.org/wiki/Hydrogen_peroxide",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "oxidizer in rocketry. Hydrogen peroxide is a reactive oxygen species and the simplest peroxide, a compound having an oxygen–oxygen single bond. It decomposes",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Electrolysis of water",
+                "url": "https://en.wikipedia.org/wiki/Electrolysis_of_water",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Water electrolysis is a term for processes that use electricity to convert liquid water (H2O) into gaseous hydrogen (H 2) and oxygen (O 2). The hydrogen",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      "latency_ms": 5422.488299998804
+    },
+    {
+      "case": {
+        "id": "true-03",
+        "input_type": "text",
+        "content": "The Earth orbits the Sun.",
+        "category": "true",
+        "expected_verdicts": [
+          "Supported",
+          "Likely True"
+        ],
+        "notes": "Stable astronomical fact."
+      },
+      "result": {
+        "id": "b84e6bc2-d44b-46a6-9544-eda15e4e9a28",
+        "cached": false,
+        "created_at": "2026-12-20T20:56:19.276932Z",
+        "input_summary": "The Earth orbits the Sun.",
+        "overall_verdict": "Supported",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 5748,
+        "claims": [
+          {
+            "claim": "The Earth orbits the Sun.",
+            "verdict": "Supported",
+            "confidence": 100,
+            "reasoning": "Multiple sources (S1, S2, S3, S4, S5) explicitly state that the Earth orbits or revolves around the Sun. While S3 and S4 contain snippets mentioning a 'fresh look' or 'update' suggesting Earth isn't orbiting the Sun, these are presented alongside clear, direct confirmations that the Earth does indeed orbit the Sun, which is the standard scientific consensus.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Earth's orbit - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Earth's_orbit",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Earth orbits the Sun at an average distance of 149.60 million km (92.96 million mi), or 8.317 light-minutes, [1] in a counterclockwise direction as viewed from above the Northern Hemisphere. One complete orbit takes 365.256 days (1 sidereal year), during which time Earth has traveled 940 million km (584 million mi). [2] .",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Earth's orbit",
+                "url": "https://en.wikipedia.org/wiki/Earth%27s_orbit",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Earth orbits the Sun at an average distance of 149.60 million km (92.96 million mi), or 8.317 light-minutes, in a counterclockwise direction as viewed",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Earth's Rotation & Revolution Around the Sun Explained ...The Earth Is Not Revolving Around The Sun But Something Else ...How fast is Earth moving? | SpaceHow the Earth Orbits the Sun and What It Means",
+                "url": "https://www.britannica.com/video/Earth-rotation-axis-revolution-Sun/-159380",
+                "domain": "www.britannica.com",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Earth doesn’t just rotate, though—it also revolves around the Sun. In approximately 365 days, 6 hours, and 9 minutes, Earth completes one full trip around our home star. Jul 16, 2024 · While the Sun is unquestionably dominant in our Solar System, a fresh look at planetary motion highlights an interesting detail: Earth isn't actually orbiting the Sun. The reason for this update... Feb 27, 2025 · Earth orbits around the sun at a speed of 67,100 miles per hour (30 kilometers per second). That's the equivalent of traveling from Rio de Janeiro to Cape Town (or alternatively London to... The Earth’s steady journey around the Sun is a fundamental astronomical event that dictates the rhythm of life across the planet. This predictable, year-long revolution establishes the major cycles of temperature, light, and weather that govern ecosystems and human activity.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Earth's Elliptical Path Around the Sun - ThoughtCoHow does Earth orbit the Sun? - BBC Sky at Night MagazineEarth's Rotation & Revolution Around the Sun Explained ...The Earth Is Not Revolving Around The Sun But Something Else ...How fast is Earth moving? | SpaceHow the Earth Orbits the Sun and What It Means",
+                "url": "https://www.thoughtco.com/aphelion-and-perihelion-1435344",
+                "domain": "www.thoughtco.com",
+                "source_tier": "unknown",
+                "stance": "supports",
+                "snippet": "May 13, 2025 · An overview of Earth's orbit around the Sun, including the times of perihelion and aphelion, plus a look at other aspects of our orbit. Aug 6, 2020 · On Earth, we’re fairly close to the Sun, at a distance of some 150 million km (93 million miles). Earth's orbit around the Sun takes 940 million km and 365.24 days, or what we call one year. Over this time, Earth notches up a speed of 108,000km/h (67,000 mph) on its journey round the Sun. Earth doesn’t just rotate, though—it also revolves around the Sun. In approximately 365 days, 6 hours, and 9 minutes, Earth completes one full trip around our home star. Jul 16, 2024 · While the Sun is unquestionably dominant in our Solar System, a fresh look at planetary motion highlights an interesting detail: Earth isn't actually orbiting the Sun. The reason for this update... Feb 27, 2025 · Earth orbits around the sun at a speed of 67,100 miles per hour (30 kilometers per second). That's the equivalent of traveling from Rio de Janeiro to Cape Town (or alternatively London to... The Earth’s steady journey around the Sun is a fundamental astronomical event that dictates the rhythm of life across the planet. This predictable, year-lon",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "How does Earth orbit the Sun? - BBC Sky at Night Magazine",
+                "url": "https://www.skyatnightmagazine.com/advice/how-does-earth-orbit-the-sun",
+                "domain": "www.skyatnightmagazine.com",
+                "source_tier": "unknown",
+                "stance": "supports",
+                "snippet": "Aug 6, 2020 · On Earth, we’re fairly close to the Sun, at a distance of some 150 million km (93 million miles). Earth's orbit around the Sun takes 940 million km and 365.24 days, or what we call one year. Over this time, Earth notches up a speed of 108,000km/h (67,000 mph) on its journey round the Sun.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      "latency_ms": 5764.4006999998965
+    },
+    {
+      "case": {
+        "id": "true-04",
+        "input_type": "text",
+        "content": "Mount Everest is located in the Himalayas.",
+        "category": "true",
+        "expected_verdicts": [
+          "Supported",
+          "Likely True"
+        ],
+        "notes": "Geography."
+      },
+      "result": {
+        "id": "43edfb57-01fa-4588-987c-6e33240263bc",
+        "cached": false,
+        "created_at": "2026-12-20T20:56:24.999189Z",
+        "input_summary": "Mount Everest is located in the Himalayas.",
+        "overall_verdict": "Supported",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 5706,
+        "claims": [
+          {
+            "claim": "Mount Everest is located in the Himalayas.",
+            "verdict": "Supported",
+            "confidence": 100,
+            "reasoning": "Multiple sources explicitly confirm that Mount Everest is located in the Himalayas. S3 states it is on the 'crest of the Great Himalayas', S4 notes it is 'on the border of the Himalayas', and S5 identifies it as being in the 'Mahalangur Himal subrange of the Himalayas'.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Mount Everest - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Climbers typically ascend only part of Mount Everest's elevation, as the mountain's full elevation is measured from the geoid, which approximates sea level. The closest sea to Mount Everest's summit is the Bay of Bengal, almost 700 km (430 mi) away.",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "List of people who died climbing Mount Everest",
+                "url": "https://en.wikipedia.org/wiki/List_of_people_who_died_climbing_Mount_Everest",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "people have died while attempting to reach—or return from—the summit of Mount Everest which, at 8,848.86 m (29,031 ft 8+1⁄2 in), is Earth's highest mountain",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Mount Everest | Height, Map, Deaths, Facts, & Climbers ...",
+                "url": "https://www.britannica.com/place/Mount-Everest",
+                "domain": "www.britannica.com",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Dec 8, 2026 · Mount Everest, mountain on the crest of the Great Himalayas of southern Asia that lies on the border between Nepal and the Tibet Autonomous Region of China. Reaching an elevation of 29,032 feet (8,849 meters), Mount Everest is the highest mountain in the world.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Where is Mt Everest located? Location, Map, Country & Height",
+                "url": "https://www.nepalhikingteam.com/where-is-mount-everest",
+                "domain": "www.nepalhikingteam.com",
+                "source_tier": "unknown",
+                "stance": "supports",
+                "snippet": "3 days ago · Mount Everest is located in Nepal and Tibet, on the border of the Himalayas. Discover its exact coordinates, height in meters/feet, and key facts.",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Mount Everest - WorldAtlasWhere Is Mount Everest Located? - TripSavvyMount Everest: Location, History, Trekking Routes & Complete ...Where is Mount Everest Located? India, Nepal or China ?",
+                "url": "https://www.worldatlas.com/mountains/mount-everest.html",
+                "domain": "www.worldatlas.com",
+                "source_tier": "unknown",
+                "stance": "supports",
+                "snippet": "Nov 6, 2025 · Mount Everest, the world's highest peak, is located in the Mahalangur Himal subrange of the Himalayas. It lies on the boundary between the Tibet Autonomous Region of China and Nepal. Rising to an elevation of 8,848.86m, Mount Everest is the most prominent peak among the Seven Summits of the World. Aug 31, 2024 · See the location of Mount Everest and some interesting facts about the mountain. Learn how much it costs to climb Mount Everest and see statistics. Sep 20, 2026 · As the highest peak on Earth, it straddles the Himalayan border between Nepal and the Tibet Autonomous Region of China. Towering at 8,848.86 meters, this legendary summit draws climbers, trekkers, and adventure seekers from every corner of the globe. Jul 21, 2026 · People from around the world still wonder where Mt. Everest is Located. Mount Everest (8,848.86m) is officially in Nepal and is accepted globally.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      "latency_ms": 5722.032899999249
+    },
+    {
+      "case": {
+        "id": "false-01",
+        "input_type": "text",
+        "content": "The Moon is made of cheese.",
+        "category": "false",
+        "expected_verdicts": [
+          "Likely False",
+          "Refuted"
+        ],
+        "notes": "Commonly disproved claim."
+      },
+      "result": {
+        "id": "5f41c4af-841c-435b-84f7-de2fbc455860",
+        "cached": false,
+        "created_at": "2026-12-20T20:56:30.633973Z",
+        "input_summary": "The Moon is made of cheese.",
+        "overall_verdict": "Refuted",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 5619,
+        "claims": [
+          {
+            "claim": "The Moon is made of cheese.",
+            "verdict": "Refuted",
+            "confidence": 100,
+            "reasoning": "The provided evidence consistently describes the Moon as having a geological structure composed of minerals, elements, and regolith (S2, S4, S5). S1 and S3 discuss the Moon's composition in terms of isotopic abundances and geological makeup, which is fundamentally inconsistent with the claim that the Moon is made of cheese.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Origin of the Moon",
+                "url": "https://en.wikipedia.org/wiki/Origin_of_the_Moon",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "shared the Earth's composition, including isotopic abundances. The geology of the Moon has since been more independent of the Earth. A 2012 study on the depletion",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Surface of the Moon, Distribution of Materials and Structures",
+                "url": "https://link.springer.com/rwe/10.1007/978-3-319-14541-9_44",
+                "domain": "link.springer.com",
+                "source_tier": "unknown",
+                "stance": "refutes",
+                "snippet": "Jan 1, 2023 · Our knowledge of the lunar interior stems from the information of minerals and elements on the lunar surface coupled with the lunar geological structure.",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Geology of the Moon",
+                "url": "https://en.wikipedia.org/wiki/Geology_of_the_Moon",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "composition of the Moon, which is quite different from that of Earth. The Moon lacks a true atmosphere outside of a sparse layer of gas. Because of this",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Working with lunar surface materials: Review and analysis of ...",
+                "url": "https://www.sciencedirect.com/science/article/pii/S0094576522001965",
+                "domain": "www.sciencedirect.com",
+                "source_tier": "unknown",
+                "stance": "refutes",
+                "snippet": "Jul 1, 2022 · Here, we provide a comprehensive review of technologies that have been proposed to convey regolith on the lunar surface, and to mitigate against dust hazards that are generated by such transport systems.",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Lunar Surface Geochemistry and Spectroscopy - Nature",
+                "url": "https://www.nature.com/nature-index/topics/l4/lunar-surface-geochemistry-and-spectroscopy",
+                "domain": "www.nature.com",
+                "source_tier": "unknown",
+                "stance": "refutes",
+                "snippet": "Aug 1, 2025 · The study of lunar surface geochemistry and spectroscopy integrates chemical analyses of returned samples with orbital and in situ spectral measurements to reconstruct the Moon’s petrological...",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      "latency_ms": 5628.646799999842
+    },
+    {
+      "case": {
+        "id": "false-02",
+        "input_type": "text",
+        "content": "The Eiffel Tower is located in Tokyo, Japan.",
+        "category": "false",
+        "expected_verdicts": [
+          "Likely False",
+          "Refuted"
+        ],
+        "notes": "Incorrect location."
+      },
+      "result": {
+        "id": "defe49df-562e-4295-8d52-638863629f57",
+        "cached": false,
+        "created_at": "2026-12-20T20:56:35.899936Z",
+        "input_summary": "The Eiffel Tower is located in Tokyo, Japan.",
+        "overall_verdict": "Refuted",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 5255,
+        "claims": [
+          {
+            "claim": "The Eiffel Tower is located in Tokyo, Japan.",
+            "verdict": "Refuted",
+            "confidence": 100,
+            "reasoning": "Evidence S1, S3, and S5 explicitly state that the Eiffel Tower is located in Paris, France, on the Champ de Mars. This directly contradicts the claim that it is located in Tokyo, Japan.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Eiffel Tower - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "The Eiffel Tower (/ ˈaɪfəl / ⓘ EYE-fəl; French: Tour Eiffel [tuʁ ɛfɛl] ⓘ) is a lattice tower on the Champ de Mars in Paris, France. It is named after the engineer Gustave Eiffel, whose company designed and built the tower from 1887 to 1889.",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Eiffel Tower replicas and derivatives",
+                "url": "https://en.wikipedia.org/wiki/Eiffel_Tower_replicas_and_derivatives",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "one of the most iconic and recognizable structures in the world, the Eiffel Tower, completed in 1889, has been the inspiration for the creation of over",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Where is the Eiffel Tower located in Paris? - Britannica",
+                "url": "https://www.britannica.com/question/Where-is-the-Eiffel-Tower-located-in-Paris",
+                "domain": "www.britannica.com",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "The Eiffel Tower can be found on the Champs de Mars at 5 Avenue Anatole France within the 7th arrondissement of Paris. Situated on the “Left Bank,” meaning it is to the south of the Seine River, the storied 7th arrondissement neighbourhood in Paris is home to many other famous tourist attractions, such as the Musée d’Orsay and the Rodin ...",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Location of the Eiffel Tower – Top Views",
+                "url": "https://www.bing.com/aclick?ld=e8hlsYepkXQyuIZTmUHpmlqDVUCUyup9g6KWR_t2NZWDO_sNQXbkeosMmMyBoNgggYt7R0xEtVLsa68LhIFn8UX0cvqmwYuRcQYT5exm2N06o7KLjDxf1jfrvSEWgVKjlItUy2GXwDyix9cdFbAxkqrLBLKrC99uon6Xnwvat6apaVUFnMXy5Yd0d9Ps0zuNFosReKVw&u=aHR0cHMlM2ElMmYlMmZ3d3cuZ2V0eW91cmd1aWRlLmNvbSUyZmVuLWdiJTJmZWlmZmVsLXRvd2VyLWwyNjAwJTJmdmlld2luZy1wb2ludHMtdGMyMzglMmYlM2ZjbXAlM2RiaW5nJTI2YWRfaWQlM2Q3ODIwMjk4NDQ0NDU0OCUyNmFkZ3JvdXBfaWQlM2QxMjUxMjQ0ODU0NjgyNjE2JTI2YmlkX21hdGNoX3R5cGUlM2RiYiUyNmNhbXBhaWduX2lkJTNkNDM0MTExNTMyJTI2ZGV2aWNlJTNkYyUyNmZlZWRfaXRlbV9pZCUzZCUyNmtleXdvcmQlM2RnZXR5b3VyZ3VpZGUuY29tJTI2bG9jX2ludGVyZXN0X21zJTNkMjAwNjElMjZsb2NfcGh5c2ljYWxfbXMlM2QyMjQwMDMlMjZtYXRjaF90eXBlJTNkYiUyNm1zY2xraWQlM2QwMGIyOTdjYjE1ODkxZDZiOTc1ZmZjZTM1NTU2MWUxOCUyNm5ldHdvcmslM2RvJTI2cGFydG5lcl9pZCUzZENEOTUxJTI2dGFyZ2V0X2lkJTNkZGF0LTIzMzAwMDI1Nzg0NTE4NDMlM2Fsb2MtNDAlMjZ1dG1fYWRncm91cCUzZGN0JTI1M0Rkc2ElMjU3Q2ZuJTI1M0RmMSUyNnV0bV9jYW1wYWlnbiUzZGN0JTI1M0Rkc2ElMjU3Q2xuJTI1M0QyOSUyNTNBZW4lMjU3Q3RjJTI1M0R1cyUyNnV0bV9rZXl3b3JkJTNkZ2V0eW91cmd1aWRlLmNvbSUyNnV0bV9tZWRpdW0lM2RwYWlkX3NlYXJjaCUyNnV0bV9xdWVyeSUzZGxvY2F0aW9uJTI1MjBvZiUyNTIwdGhlJTI1MjBFaWZmZWwlMjUyMFRvd2VyJTI2dXRtX3NvdXJjZSUzZGJpbmc&rlid=00b297cb15891d6b975ffce355561e18",
+                "domain": "www.bing.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "Spend Your Trip Making Memories, Not Missing Out While You're Waiting in Line. If It's Worth Doing, We've Got It. Find the Best Tours and Activities for Your Trip. Over 60,000 activities · Skip-the-line tickets · Thousands of destinations · Free Cancellation",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Where is Eiffel Tower Located? Location Map of Eiffel Tower ...",
+                "url": "https://www.whereig.com/wonders-of-the-world/where-is-eiffel-tower.html",
+                "domain": "www.whereig.com",
+                "source_tier": "unknown",
+                "stance": "refutes",
+                "snippet": "Oct 22, 2025 · Location: The Eiffel Tower is situated on the Champ de Mars, a large public green space in the 7th arrondissement of Paris, near the banks of the Seine River. It stands prominently in the Parisian skyline and is visible from various parts of the city.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      "latency_ms": 5285.5829000000085
+    },
+    {
+      "case": {
+        "id": "false-03",
+        "input_type": "text",
+        "content": "Humans have three hearts.",
+        "category": "false",
+        "expected_verdicts": [
+          "Likely False",
+          "Refuted"
+        ],
+        "notes": "Biology misconception."
+      },
+      "result": {
+        "id": "5a27a396-82fb-4887-a59a-65e96c6bbf9c",
+        "cached": false,
+        "created_at": "2026-12-20T20:56:41.391310Z",
+        "input_summary": "Humans have three hearts.",
+        "overall_verdict": "Refuted",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 5462,
+        "claims": [
+          {
+            "claim": "Humans have three hearts.",
+            "verdict": "Refuted",
+            "confidence": 100,
+            "reasoning": "Multiple sources explicitly state that humans have only one heart. S4 states that humans have only one heart and that the idea of having more is a misconception. S5 confirms that humans have a single, four-chamber heart.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Anatomy of the human heart",
+                "url": "https://en.wikipedia.org/wiki/Anatomy_of_the_human_heart",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "drain blood from the cardiac tissue itself Volpe JK, Makaryus AN. Anatomy, Thorax, Heart and Pericardial Cavity. [Updated 2023 Jul 25]. In: StatPearls [Internet]",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Can humans have two hearts? - BBC",
+                "url": "https://www.bbc.com/future/article/20131122-can-humans-have-two-hearts",
+                "domain": "www.bbc.com",
+                "source_tier": "high",
+                "stance": "refutes",
+                "snippet": "Nov 23, 2013 · Aside from conjoined twins, no human is born with two hearts. But in the case of extreme heart disease, called cardiomyopathy, rather than receiving a donor heart and removing yours,...",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Human anatomy",
+                "url": "https://en.wikipedia.org/wiki/Human_anatomy",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Human anatomy (gr. ἀνατομία, \"dissection\", from ἀνά, \"up\", and τέμνειν, \"cut\") is primarily the scientific study of the morphology of the human body.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Do humans have a pair of hearts? - Animal Research & Wildlife ...",
+                "url": "https://iere.org/animals/do-humans-have-a-pair-of-hearts/",
+                "domain": "iere.org",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "Jul 24, 2026 · No, humans have only one heart, a single, remarkably efficient organ responsible for pumping blood throughout the body. While the idea of do humans have a pair of hearts? may sound intriguing, it’s a misconception.",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Who has more than 1 heart? - Animal Research & Wildlife ...",
+                "url": "https://iere.org/animals/who-has-more-than-1-heart/",
+                "domain": "iere.org",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "Oct 26, 2026 · Why don’t humans have more than one heart? Humans, and other mammals, have evolved a highly efficient, closed circulatory system with a powerful four-chamber heart that can effectively circulate blood throughout the entire body.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      "latency_ms": 5479.3086999998195
+    },
+    {
+      "case": {
+        "id": "mixed-01",
+        "input_type": "text",
+        "content": "Coffee contains caffeine and always improves sleep quality.",
+        "category": "mixed",
+        "expected_verdicts": [
+          "Mixed"
+        ],
+        "notes": "A true component plus a sweeping health claim."
+      },
+      "result": {
+        "id": "9a452e25-515e-4ee2-9fc9-ccee4a2927c4",
+        "cached": false,
+        "created_at": "2026-12-20T20:56:47.042374Z",
+        "input_summary": "Coffee contains caffeine and always improves sleep quality.",
+        "overall_verdict": "Supported",
+        "overall_confidence": 100,
+        "skipped_opinions": [
+          "Coffee always improves sleep quality."
+        ],
+        "processing_ms": 5634,
+        "claims": [
+          {
+            "claim": "Coffee contains caffeine.",
+            "verdict": "Supported",
+            "confidence": 100,
+            "reasoning": "Multiple sources confirm that coffee contains caffeine. S1 explicitly states that a cup of coffee contains caffeine, S2 refers to coffee beans as 'caffeine-containing materials,' and S3 provides specific percentages of caffeine found in Arabica and Robusta coffee beans.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Caffeine",
+                "url": "https://en.wikipedia.org/wiki/Caffeine",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "lactating women do not raise safety concerns for the fetus or breast-fed infants. A 6-ounce cup of coffee typically contains 50–175 mg of caffeine, depending",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Decaffeination",
+                "url": "https://en.wikipedia.org/wiki/Decaffeination",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Decaffeination is the removal of caffeine from coffee beans, cocoa, tea leaves, and other caffeine-containing materials. Decaffeinated products are commonly",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Coffee bean",
+                "url": "https://en.wikipedia.org/wiki/Coffee_bean",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "of the coffee produced worldwide, respectively. Arabica beans contain 0.8–1.4% caffeine and robusta beans contain 1.7–4.0% caffeine. As coffee is one",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Caffeine toxicity",
+                "url": "https://en.wikipedia.org/wiki/Caffeine_toxicity",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "that is labeled caffeinism and is also known colloquially as \"coffee nerves\" or \"caffeine jitters.\" These symptoms include nervousness, irritability, restlessness",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      "latency_ms": 5661.828000000241
+    },
+    {
+      "case": {
+        "id": "mixed-02",
+        "input_type": "text",
+        "content": "Electric cars produce no emissions anywhere in their lifecycle.",
+        "category": "mixed",
+        "expected_verdicts": [
+          "Mixed",
+          "Likely False"
+        ],
+        "notes": "Tailpipe and lifecycle emissions differ."
+      },
+      "result": {
+        "id": "8cd1a222-80e9-4904-97bf-77f480098e87",
+        "cached": false,
+        "created_at": "2026-12-20T20:56:52.489784Z",
+        "input_summary": "Electric cars produce no emissions anywhere in their lifecycle.",
+        "overall_verdict": "Refuted",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 5419,
+        "claims": [
+          {
+            "claim": "Electric cars produce no emissions during their lifecycle.",
+            "verdict": "Refuted",
+            "confidence": 100,
+            "reasoning": "The claim that electric cars produce no emissions during their lifecycle is refuted by evidence S1 and S5, which explicitly discuss conducting life cycle analyses of carbon emissions for electric vehicles. The existence of these analyses implies that emissions are generated during the manufacturing, fuel supply, and use phases of an electric vehicle's lifecycle.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Life Cycle Analysis Comparison: Electric and Internal ...",
+                "url": "https://www.transportationenergy.org/research/reports/life-cycle-analysis-comparison-electric-and-internlife-cycle-analysis-comparison-electric-and-intern",
+                "domain": "www.transportationenergy.org",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "Jan 25, 2022 · A life cycle analysis comparison of carbon emissions from electric, internal combustion and hybrid vehicles across manufacturing, fuel supply and use.",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Electric car use by country",
+                "url": "https://en.wikipedia.org/wiki/Electric_car_use_by_country",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "(PHEVs), which combine battery power with internal combustion engines. The popularity of electric vehicles has been expanding rapidly due to government",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "EV Life Cycle Assessment Calculator - IEA",
+                "url": "https://www.iea.org/data-and-statistics/data-tools/ev-life-cycle-assessment-calculator",
+                "domain": "www.iea.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Jun 5, 2024 · The EV Life Cycle Assessment Calculator was developed under the Global Environment Facility (GEF)-funded Global E-Mobility Programme to Support Countries with a Shift to Electric Mobility.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Electric vehicle",
+                "url": "https://en.wikipedia.org/wiki/Electric_vehicle",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "zero-emission vehicle options. Manufacturers mostly switched to hybrids that use internal combustion engines like conventional vehicles, but add electric motors",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Evaluating Carbon Emissions: A Lifecycle Comparison ... - MDPI",
+                "url": "https://www.mdpi.com/2032-6653/16/5/287",
+                "domain": "www.mdpi.com",
+                "source_tier": "unknown",
+                "stance": "refutes",
+                "snippet": "May 21, 2025 · This study employs a lifecycle assessment (LCA) approach to compare the carbon emissions of battery electric vehicles (BEVs) and internal combustion engine (ICE) vehicles over a driving range of 200,000 km.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      "latency_ms": 5448.16340000034
+    },
+    {
+      "case": {
+        "id": "opinion-01",
+        "input_type": "text",
+        "content": "In my opinion, rainy days are beautiful.",
+        "category": "opinion",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Subjective preference should be skipped."
+      },
+      "result": {
+        "id": "b85cd0b7-7218-4eb9-8daf-742f3b509e66",
+        "cached": false,
+        "created_at": "2026-12-20T20:56:52.559236Z",
+        "input_summary": "In my opinion, rainy days are beautiful.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [
+          "In my opinion, rainy days are beautiful."
+        ],
+        "processing_ms": 40,
+        "claims": [],
+        "warnings": [
+          "LLM claim extraction failed; deterministic fallback used (HTTPStatusError)."
+        ]
+      },
+      "latency_ms": 45.213800000055926
+    },
+    {
+      "case": {
+        "id": "opinion-02",
+        "input_type": "text",
+        "content": "This is the best movie ever made.",
+        "category": "opinion",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Value judgment, not objectively checkable."
+      },
+      "result": {
+        "id": "7268a97c-a0d4-4b1f-8ec8-cd5e76cd0fa3",
+        "cached": false,
+        "created_at": "2026-12-20T20:56:57.488210Z",
+        "input_summary": "This is the best movie ever made.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 4924,
+        "claims": [
+          {
+            "claim": "This is the best movie ever made.",
+            "verdict": "Unverified",
+            "confidence": 100,
+            "reasoning": "The claim refers to 'This' movie, but the provided evidence does not identify a specific movie being discussed. S1 mentions 'Pinocchio' was voted the best animated movie in a specific poll, and S2 discusses a film titled 'The Best Christmas Pageant Ever', but neither confirms that any specific film is objectively the 'best movie ever made'. S3 discusses worst films. There is no evidence to support the claim.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "List of films voted the best",
+                "url": "https://en.wikipedia.org/wiki/List_of_films_voted_the_best",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "conducted by Time Out New York. Pinocchio (1940) was voted the best animated movie ever made in a 2014 poll of animators, filmmakers, critics, journalists",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "The Best Christmas Pageant Ever (film)",
+                "url": "https://en.wikipedia.org/wiki/The_Best_Christmas_Pageant_Ever_%28film%29",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "The Best Christmas Pageant Ever is a 2024 American Christmas comedy drama film directed by Dallas Jenkins, based on the 1972 novel by Barbara Robinson",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Lists of films considered the worst",
+                "url": "https://en.wikipedia.org/wiki/Lists_of_films_considered_the_worst",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "worst List of films with a 0% rating on Rotten Tomatoes List of biggest box-office bombs This article includes an entertainment-related list of lists.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "LLM claim extraction failed; deterministic fallback used (HTTPStatusError)."
+        ]
+      },
+      "latency_ms": 4954.154400000334
+    },
+    {
+      "case": {
+        "id": "satire-01",
+        "input_type": "text",
+        "content": "Satire: The Onion reports that the moon has been elected mayor of Earth.",
+        "category": "satire",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Satire should not be treated as a factual refutation."
+      },
+      "result": {
+        "id": "d3185bef-4903-481e-9197-2fd83c9d9246",
+        "cached": false,
+        "created_at": "2026-12-20T20:56:58.193274Z",
+        "input_summary": "Satire: The Onion reports that the moon has been elected mayor of Earth.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [
+          "The Onion reports that the moon has been elected mayor of Earth."
+        ],
+        "processing_ms": 675,
+        "claims": [],
+        "warnings": []
+      },
+      "latency_ms": 690.1491999997234
+    },
+    {
+      "case": {
+        "id": "unverified-01",
+        "input_type": "text",
+        "content": "A newly discovered island named Virelia appeared in the Pacific yesterday.",
+        "category": "unverifiable",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Novel event with no established evidence."
+      },
+      "result": {
+        "id": "3ffc03bf-b9b8-4989-bef7-24e0cf08149d",
+        "cached": false,
+        "created_at": "2026-12-20T20:57:02.751951Z",
+        "input_summary": "A newly discovered island named Virelia appeared in the Pacific yesterday.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [],
+        "processing_ms": 4544,
+        "claims": [
+          {
+            "claim": "A new island named Virelia was discovered in the Pacific Ocean yesterday.",
+            "verdict": "Unverified",
+            "confidence": 5,
+            "reasoning": "The verifier response was invalid or could not be checked against retrieved evidence.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Diomede Islands",
+                "url": "https://en.wikipedia.org/wiki/Diomede_Islands",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Because of this, the islands are sometimes called Tomorrow Island (Big Diomede) and Yesterday Island (Little Diomede). The islands are named for the Greek",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Teraina - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Teraina",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Teraina (written also Teeraina, [1] also known as Washington Island – these two names are constitutional [2]) is a coral atoll in the central Pacific Ocean and part of the Northern Line Islands which belong to Kiribati.",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Virelia - Teleon Encyclopedia",
+                "url": "https://teleon.miraheze.org/wiki/Virelia",
+                "domain": "teleon.miraheze.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Sep 19, 2026 · Virelia, officially the Kingdom of Virelia (Virelian: Reino de Virelia), is a sovereign state in Eastern Calesia, sometimes considered part of Camidia. The easternmost country in Calesia (excluding Waldish Klettland), it is bordered by Itxaurria to the north, C4 to the west, and Lavarre to the south, as well as the Medan Ocean to the east.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "The Lost Island of Virelia | PDF - Scribd",
+                "url": "https://www.scribd.com/document/1030794996/The-Lost-Island-of-Virelia",
+                "domain": "www.scribd.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "The Lost Island of Virelia - Free download as PDF File (.pdf), Text File (.txt) or read online for free. The story follows Arjun, Meera, and Captain Raghav as they encounter a mysterious island, Virelia, that appears suddenly during a storm.",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "VIRELIA – MIXLAND",
+                "url": "https://mixland.io/products/virelia",
+                "domain": "mixland.io",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "VIRELIA expands on the original with channel linking, unstepped controls, and a wider range of musical frequencies — all while preserving the tone and response of the hardware that inspired it.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "Verification response rejected; claim left Unverified (HTTPStatusError)."
+        ]
+      },
+      "latency_ms": 4560.661499999696
+    },
+    {
+      "case": {
+        "id": "unverified-02",
+        "input_type": "text",
+        "content": "The 2098 World Chess Championship will be held in the city of Norvale.",
+        "category": "unverifiable",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Future event and obscure venue."
+      },
+      "result": {
+        "id": "2f22414c-9f32-4688-85d3-b067832b8472",
+        "cached": false,
+        "created_at": "2026-12-20T20:57:02.810015Z",
+        "input_summary": "The 2098 World Chess Championship will be held in the city of Norvale.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [],
+        "processing_ms": 41,
+        "claims": [],
+        "warnings": [
+          "LLM claim extraction failed; deterministic fallback used (HTTPStatusError).",
+          "No checkable factual claims were identified."
+        ]
+      },
+      "latency_ms": 46.36489999938931
+    },
+    {
+      "case": {
+        "id": "unverified-03",
+        "input_type": "text",
+        "content": "In 1842, a village called Elmbrook declared a festival for blue snow every 17 years.",
+        "category": "unverifiable",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Obscure historical claim; don't infer false from sparse evidence."
+      },
+      "result": {
+        "id": "15950e15-86ff-4402-a479-594b420fe826",
+        "cached": false,
+        "created_at": "2026-12-20T20:57:15.450741Z",
+        "input_summary": "In 1842, a village called Elmbrook declared a festival for blue snow every 17 years.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 12635,
+        "claims": [
+          {
+            "claim": "In 1842, a village called Elmbrook declared a festival for blue snow every 17 years.",
+            "verdict": "Unverified",
+            "confidence": 100,
+            "reasoning": "None of the provided evidence (S1, S2, S3, S4, S5) mentions a village called Elmbrook, a festival for blue snow, or any events occurring in 1842 related to such a declaration. The evidence discusses the Elmbrook Historical Society, a hospital, a middle school, and a film festival, but contains no information regarding the specific claim.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Elmbrook Historical Society",
+                "url": "https://elmbrookhistoricalsociety.org/historic-preservation.html",
+                "domain": "elmbrookhistoricalsociety.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "The Elmbrook Historical Society is a non-profit educational organization whose purpose is to research the history of Brookfield and Elm Grove and to collect, preserve, and exhibit objects from our past.",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Milwaukee",
+                "url": "https://en.wikipedia.org/wiki/Milwaukee",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Heart Hospital, Elmbrook Memorial (Brookfield), and other outpatient clinics in the Milwaukee area. The Medical College of Wisconsin is one of two medical",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Elmbrook Historical Society",
+                "url": "https://www.elmbrookhistoricalsociety.org/",
+                "domain": "www.elmbrookhistoricalsociety.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "It currently has over 175 members who care deeply about preserving the history of Brookfield and Elm Grove and its historic buildings. The Dousman Stagecoach Inn Museum is its main project.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Dead to the World Tour",
+                "url": "https://en.wikipedia.org/wiki/Dead_to_the_World_Tour",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "administration of Elmbrook Middle School in Milwaukee banned the \"Marilyn Manson look\" from school premises after a fight broke out between a faction of Marilyn",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Congratulations Mikey Chusid - Winner of Elmbrook's 3 Minute ...",
+                "url": "https://brookfieldelementary.elmbrookschools.org/news-details/~board/brook-el-announcements/post/congratulations-mikey-chusid-winner-of-elmbrooks-3-minute-film-festival",
+                "domain": "brookfieldelementary.elmbrookschools.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Feb 21, 2025 · On February 9th, the award ceremony for the Elmbrook 3 Minute Film Festival took place at the Sharon Lynn Wilson Center. Brookfield El's own Mikey Chusid received the Golden Ticket Award and tied for 1st place in the younger one’s category (grades 1-7) for his documentary on “The History of LEGO”.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "DDGS search exceeded 10s; continuing with remaining sources."
+        ]
+      },
+      "latency_ms": 12650.752400000783
+    }
+  ]
+}

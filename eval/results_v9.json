@@ -1,0 +1,1120 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "case_count": 15,
+  "successful": 15,
+  "metrics": {
+    "Verdict accuracy": "80.0% (12/15)",
+    "Valid citation rate": "100.0%",
+    "Opinion/satire skip accuracy": "100.0% (3/3)",
+    "Unverified-vs-False discipline": "66.7% (2/3)",
+    "Average latency": "10439 ms",
+    "p95 latency": "13391 ms"
+  },
+  "records": [
+    {
+      "case": {
+        "id": "true-01",
+        "input_type": "text",
+        "content": "The Eiffel Tower is located in Paris, France.",
+        "category": "true",
+        "expected_verdicts": [
+          "Supported",
+          "Likely True"
+        ],
+        "notes": "Stable geographic fact."
+      },
+      "result": {
+        "id": "ccb03477-9878-44d4-96b5-5eab6c63cfbc",
+        "cached": false,
+        "created_at": "2026-12-20T20:26:49.126579Z",
+        "input_summary": "The Eiffel Tower is located in Paris, France.",
+        "overall_verdict": "Supported",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 12410,
+        "claims": [
+          {
+            "claim": "The Eiffel Tower is located in Paris, France.",
+            "verdict": "Supported",
+            "confidence": 100,
+            "reasoning": "Multiple sources explicitly confirm the location of the Eiffel Tower. S1 states it is on the Champ de Mars in Paris, France. S2 identifies it as a structure in Paris. S4 provides the specific address in the 7th arrondissement of Paris, and S5 confirms it is located in Paris, France, at the Champ de Mars.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Eiffel Tower",
+                "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "The Eiffel Tower (/ˈaɪfəl/ EYE-fəl; French: Tour Eiffel [tuʁ ɛfɛl] ) is a lattice tower on the Champ de Mars in Paris, France. It is named after the engineer",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Eiffel Tower | History, Height, & Facts | Britannica",
+                "url": "https://www.britannica.com/topic/Eiffel-Tower-Paris-France",
+                "domain": "www.britannica.com",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "6 days ago · Eiffel Tower, wrought-iron structure in Paris that is among the most famous landmarks in the world. It is also a technological masterpiece in building-construction history.",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "The Man on the Eiffel Tower",
+                "url": "https://en.wikipedia.org/wiki/The_Man_on_the_Eiffel_Tower",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "The Man on the Eiffel Tower is a 1949 American-French mystery film, based on the 1931 novelette A Man's Head by Belgian writer Georges Simenon, featuring",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Where is the Eiffel Tower located in Paris? - Britannica",
+                "url": "https://www.britannica.com/question/Where-is-the-Eiffel-Tower-located-in-Paris",
+                "domain": "www.britannica.com",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "The Eiffel Tower can be found on the Champs de Mars at 5 Avenue Anatole France within the 7th arrondissement of Paris.",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "The OFFICIAL Eiffel Tower website: tickets, news, info...Eiffel Tower : to know everything about the monumentWhere is Eiffel Tower Located? FranceVisit the Eiffel Tower – PARIS",
+                "url": "https://www.toureiffel.paris/en",
+                "domain": "www.toureiffel.paris",
+                "source_tier": "unknown",
+                "stance": "supports",
+                "snippet": "You can choose to visit the Eiffel tower during the day or at night. We advise you to choose both options because they are very different experiences but each one is as fantastic as the other. The Eiffel Tower was supposed to be destroyed only 20 years after its construction. To remedy the situation, Gustave Eiffel had the ingenious idea of crediting it with a scientific purpose – the Tower was saved! Oct 22, 2025 · Where is Eiffel Tower located on the world map? The Eiffel Tower is located in Paris, France. It stands in the heart of the city on the Champ de Mars, a large public green space near the Seine River. The exact address of the Eiffel Tower is Champ de Mars, 5 Avenue Anatole France, 75007 Paris, France. The Eiffel Tower is the most emblematic monument in Paris and one of the most visited sites in the world. At 330 meters high, it offers an exceptional panoramic view of the capital.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "DDGS search exceeded 10s; continuing with remaining sources."
+        ]
+      },
+      "latency_ms": 12472.094199999447
+    },
+    {
+      "case": {
+        "id": "true-02",
+        "input_type": "text",
+        "content": "Water is composed of hydrogen and oxygen atoms.",
+        "category": "true",
+        "expected_verdicts": [
+          "Supported",
+          "Likely True"
+        ],
+        "notes": "Basic chemistry fact."
+      },
+      "result": {
+        "id": "6e45e576-05fc-4fe7-8a70-08a596d5c9fa",
+        "cached": false,
+        "created_at": "2026-12-20T20:27:01.634349Z",
+        "input_summary": "Water is composed of hydrogen and oxygen atoms.",
+        "overall_verdict": "Supported",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 12472,
+        "claims": [
+          {
+            "claim": "Water is composed of hydrogen and oxygen atoms.",
+            "verdict": "Supported",
+            "confidence": 100,
+            "reasoning": "Multiple sources confirm that water is composed of hydrogen and oxygen. S1 explicitly states that a water molecule contains one oxygen and two hydrogen atoms. S4 states that water is composed of the chemical elements hydrogen and oxygen. S5 confirms that water consists of only hydrogen and oxygen.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Water | H2O | CID 962 - PubChem",
+                "url": "https://pubchem.ncbi.nlm.nih.gov/compound/Water",
+                "domain": "pubchem.ncbi.nlm.nih.gov",
+                "source_tier": "high",
+                "stance": "supports",
+                "snippet": "Water (chemical formula: H2O) is a transparent fluid which forms the world's streams, lakes, oceans and rain, and is the major constituent of the fluids of organisms. As a chemical compound, a water molecule contains one oxygen and two hydrogen atoms that are connected by covalent bonds.",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Chemical composition",
+                "url": "https://en.wikipedia.org/wiki/Chemical_composition",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "A chemical composition specifies the identity, arrangement, and ratio of the chemical elements making up a compound by way of chemical and atomic bonds",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Water - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Water",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Water is an inorganic compound with the chemical formula H2O. It is a transparent, tasteless, odorless, [c] and nearly colorless chemical substance. It is the main constituent of Earth's streams, lakes, and oceans. Water is also the fluid of all known living organisms, in which it acts as a solvent.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Water | Definition, Chemical Formula, Structure, Molecule ...",
+                "url": "https://www.britannica.com/science/water",
+                "domain": "www.britannica.com",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Nov 18, 2026 · Water, substance composed of the chemical elements hydrogen and oxygen and existing in gaseous, liquid, and solid states. It is one of the most plentiful of compounds and has the important ability to dissolve many other substances, which was essential to the development of life.",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Water Chemistry - Chemistry LibreTexts",
+                "url": "https://chem.libretexts.org/Bookshelves/Environmental_Chemistry/Supplemental_Modules_(Environmental_Chemistry)/Aquatic_Chemistry/Water_Chemistry",
+                "domain": "chem.libretexts.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Water consists of only hydrogen and oxygen. Both elements have natural stable and radioactive isotopes. Due to these isotopes, water molecules of masses roughly 18 (H 216 O) to 22 (D 218 O) are expected to form. Isotopes and their abundances of H and O are given below.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "DDGS search exceeded 10s; continuing with remaining sources."
+        ]
+      },
+      "latency_ms": 12480.608999999276
+    },
+    {
+      "case": {
+        "id": "true-03",
+        "input_type": "text",
+        "content": "The Earth orbits the Sun.",
+        "category": "true",
+        "expected_verdicts": [
+          "Supported",
+          "Likely True"
+        ],
+        "notes": "Stable astronomical fact."
+      },
+      "result": {
+        "id": "4ea95b7c-f9c4-48a2-9946-444dcd2b5f5f",
+        "cached": false,
+        "created_at": "2026-12-20T20:27:14.117080Z",
+        "input_summary": "The Earth orbits the Sun.",
+        "overall_verdict": "Supported",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 12475,
+        "claims": [
+          {
+            "claim": "The Earth orbits the Sun.",
+            "verdict": "Supported",
+            "confidence": 100,
+            "reasoning": "Multiple sources explicitly confirm that the Earth orbits the Sun. S1 states directly that 'Earth orbits the Sun'. S2 and S3 describe the heliocentric model, which posits that the Earth revolves around the Sun.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Earth's orbit",
+                "url": "https://en.wikipedia.org/wiki/Earth%27s_orbit",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Earth orbits the Sun at an average distance of 149.60 million km (92.96 million mi), or 8.317 light-minutes, in a counterclockwise direction as viewed",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Heliocentrism - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Heliocentrism",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Heliocentrism[a] (also known as the heliocentric model) is a superseded astronomical model that placed the Sun at the center of the universe, with the Earth and the planets in its orbit.",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Heliocentrism | Definition, History, & Facts | Britannica",
+                "url": "https://www.britannica.com/science/heliocentrism",
+                "domain": "www.britannica.com",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Nov 9, 2026 · Heliocentrism, a cosmological model in which the Sun is assumed to lie at or near a central point (e.g., of the solar system or of the universe) while the Earth and other bodies revolve around it.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Heliocentric Model of the Solar System (Heliocentrism)",
+                "url": "https://sciencenotes.org/heliocentric-model-of-the-solar-system-heliocentrism/",
+                "domain": "sciencenotes.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Feb 21, 2026 · Learn the heliocentric model of the Solar System, its history, evidence, mathematics, and differences from the geocentric model.",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "12 Facts About Heliocentric system - FactSnippet",
+                "url": "https://www.factsnippet.com/site/facts-about-heliocentric-system.html",
+                "domain": "www.factsnippet.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "12 Facts About Heliocentric system 1. Ptolemaic Heliocentric system was a sophisticated astronomical Heliocentric system that managed to calculate the positions for the planets to a fair degree of accuracy.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "DDGS search exceeded 10s; continuing with remaining sources."
+        ]
+      },
+      "latency_ms": 12503.805399999692
+    },
+    {
+      "case": {
+        "id": "true-04",
+        "input_type": "text",
+        "content": "Mount Everest is located in the Himalayas.",
+        "category": "true",
+        "expected_verdicts": [
+          "Supported",
+          "Likely True"
+        ],
+        "notes": "Geography."
+      },
+      "result": {
+        "id": "54388785-44b6-40be-8ac8-7280fe10c548",
+        "cached": false,
+        "created_at": "2026-12-20T20:27:27.531909Z",
+        "input_summary": "Mount Everest is located in the Himalayas.",
+        "overall_verdict": "Supported",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 13386,
+        "claims": [
+          {
+            "claim": "Mount Everest is located in the Himalayas.",
+            "verdict": "Supported",
+            "confidence": 100,
+            "reasoning": "Evidence S3 explicitly states that Kala Patthar is located in front of Everest in the Himalayas, and S5 explicitly identifies the South Summit as a subsidiary peak of Mount Everest in the Himalayas.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "List of people who died climbing Mount Everest",
+                "url": "https://en.wikipedia.org/wiki/List_of_people_who_died_climbing_Mount_Everest",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "people have died while attempting to reach—or return from—the summit of Mount Everest which, at 8,848.86 m (29,031 ft 8+1⁄2 in), is Earth's highest mountain",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "1996 Mount Everest disaster",
+                "url": "https://en.wikipedia.org/wiki/1996_Mount_Everest_disaster",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "10–11 May 1996, eight climbers were caught in a blizzard and died on Mount Everest while attempting to descend from the summit. Over that season, 12 people",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Mount Everest webcam",
+                "url": "https://en.wikipedia.org/wiki/Mount_Everest_webcam",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Mount Everest. It is a webcam located on Kala Patthar, a mountain in Nepal located in front of Everest, in the Himalayas Himalaya, at an elevation of",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "List of Mount Everest guides",
+                "url": "https://en.wikipedia.org/wiki/List_of_Mount_Everest_guides",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "is a list of notable Mount Everest guides, which are professional mountaineers (and mountaineering firms) who help people to ascend Mount Everest in the",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "South Summit",
+                "url": "https://en.wikipedia.org/wiki/South_Summit",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "The South Summit is a subsidiary peak of Mount Everest in the Himalayas between the South Col (at 7,906 metres (25,938 ft)) and the main summit (at 8",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "DDGS search exceeded 10s; continuing with remaining sources."
+        ]
+      },
+      "latency_ms": 13390.503000000535
+    },
+    {
+      "case": {
+        "id": "false-01",
+        "input_type": "text",
+        "content": "The Moon is made of cheese.",
+        "category": "false",
+        "expected_verdicts": [
+          "Likely False",
+          "Refuted"
+        ],
+        "notes": "Commonly disproved claim."
+      },
+      "result": {
+        "id": "3e066f25-d6d7-4687-af0e-2edcf3d25bae",
+        "cached": false,
+        "created_at": "2026-12-20T20:27:40.107813Z",
+        "input_summary": "The Moon is made of cheese.",
+        "overall_verdict": "Refuted",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 12571,
+        "claims": [
+          {
+            "claim": "The Moon is made of cheese.",
+            "verdict": "Refuted",
+            "confidence": 100,
+            "reasoning": "Multiple sources confirm the Moon is composed of geological materials such as regolith, lava flows, and various chemical elements like oxygen, silicon, magnesium, iron, calcium, and aluminum (S2, S4, S5). There is no evidence supporting the claim that the Moon is made of cheese.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Origin of the Moon",
+                "url": "https://en.wikipedia.org/wiki/Origin_of_the_Moon",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "shared the Earth's composition, including isotopic abundances. The geology of the Moon has since been more independent of the Earth. A 2012 study on the depletion",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Moon Composition - NASA Science",
+                "url": "https://science.nasa.gov/moon/composition/",
+                "domain": "science.nasa.gov",
+                "source_tier": "high",
+                "stance": "refutes",
+                "snippet": "Jul 23, 2026 · The Moon is a differentiated world. This means that it is made of layers with different compositions. The Moon has a core, mantle, and crust.",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Geology of the Moon",
+                "url": "https://en.wikipedia.org/wiki/Geology_of_the_Moon",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "composition of the Moon, which is quite different from that of Earth. The Moon lacks a true atmosphere outside of a sparse layer of gas. Because of this",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "What is the Moon Made Of? - Space.com",
+                "url": "https://www.space.com/19582-moon-composition.html",
+                "domain": "www.space.com",
+                "source_tier": "unknown",
+                "stance": "refutes",
+                "snippet": "Sep 28, 2017 · Composition of the moon: Regolith, dead volcanoes and lava flows. The moon's surface tells the story of the solar system's beginnings.",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "What Is the Moon Made Of? Chemical Composition - ThoughtCoMoon - WikipediaInternal structure of the Moon - WikipediaEverything you need to know about the Moon | Astronomy.comWhat is the Moon made of and how did it form? - BBC Sky at ...",
+                "url": "https://www.thoughtco.com/what-is-the-moon-made-of-604005",
+                "domain": "www.thoughtco.com",
+                "source_tier": "unknown",
+                "stance": "refutes",
+                "snippet": "Oct 3, 2019 · Although it is very thin, the moon does have an atmosphere. The composition is not well known, but it is estimated to consist of helium, neon, hydrogen (H 2), argon, neon, methane, ammonia, and carbon dioxide, with trace amounts of oxygen, aluminum, silicon, phosphorus, sodium, and magnesium ions. The Moon is thought to have been formed out of material from Earth that was ejected by a giant impact of a Mars-sized body. Studies based on isotopic dating crystallization of the lunar magma ocean suggested that the Moon formed 4.35 billion years ago, late in the history of the Solar System. In terms of elements, the lunar crust is composed primarily of oxygen, silicon, magnesium, iron, calcium, and aluminium, but important minor and trace elements such as titanium, uranium, thorium, potassium, sulphur, manganese, chromium, [4] and hydrogen are present as well. Sep 7, 2023 · What is the Moon made of? The Moon’s outer layer is a thin, rocky crust made up of oxygen, silicon, magnesium, iron, calcium, aluminum, and trace elements like potassium, titanium, and uranium.... Sep 7, 2019 · The early visitors discovered that the Moon is rather ordinary in its composition and is made",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "DDGS search exceeded 10s; continuing with remaining sources."
+        ]
+      },
+      "latency_ms": 12588.69649999997
+    },
+    {
+      "case": {
+        "id": "false-02",
+        "input_type": "text",
+        "content": "The Eiffel Tower is located in Tokyo, Japan.",
+        "category": "false",
+        "expected_verdicts": [
+          "Likely False",
+          "Refuted"
+        ],
+        "notes": "Incorrect location."
+      },
+      "result": {
+        "id": "d0ba6a98-6a21-4b35-b439-427e0af508e8",
+        "cached": false,
+        "created_at": "2026-12-20T20:27:52.634451Z",
+        "input_summary": "The Eiffel Tower is located in Tokyo, Japan.",
+        "overall_verdict": "Refuted",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 12509,
+        "claims": [
+          {
+            "claim": "The Eiffel Tower is located in Tokyo, Japan.",
+            "verdict": "Refuted",
+            "confidence": 100,
+            "reasoning": "Evidence S1 explicitly states that the Eiffel Tower is located on the Champ de Mars in Paris, France. Evidence S3 confirms it was built for the 1889 Universal Exposition in Paris. Evidence S4 notes that Tokyo Tower is a separate structure in Japan that was merely inspired by the Eiffel Tower.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Eiffel Tower",
+                "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "The Eiffel Tower (/ˈaɪfəl/ EYE-fəl; French: Tour Eiffel [tuʁ ɛfɛl] ) is a lattice tower on the Champ de Mars in Paris, France. It is named after the engineer",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "The Man on the Eiffel Tower",
+                "url": "https://en.wikipedia.org/wiki/The_Man_on_the_Eiffel_Tower",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "The Man on the Eiffel Tower is a 1949 American-French mystery film, based on the 1931 novelette A Man's Head by Belgian writer Georges Simenon, featuring",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Gustave Eiffel",
+                "url": "https://en.wikipedia.org/wiki/Gustave_Eiffel",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "for the Eiffel Tower, designed by his company and built for the 1889 Universal Exposition in Paris, and his contribution to building the Statue of Liberty",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Tokyo Tower",
+                "url": "https://en.wikipedia.org/wiki/Tokyo_Tower",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "tallest tower in Japan until the construction of Tokyo Skytree in 2012. It is a lattice tower inspired by the Eiffel Tower, and is painted white and international",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Eiffel Tower replicas and derivatives",
+                "url": "https://en.wikipedia.org/wiki/Eiffel_Tower_replicas_and_derivatives",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "As one of the most iconic and recognizable structures in the world, the Eiffel Tower, completed in 1889, has been the inspiration for the creation of",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "DDGS search exceeded 10s; continuing with remaining sources."
+        ]
+      },
+      "latency_ms": 12513.952699999209
+    },
+    {
+      "case": {
+        "id": "false-03",
+        "input_type": "text",
+        "content": "Humans have three hearts.",
+        "category": "false",
+        "expected_verdicts": [
+          "Likely False",
+          "Refuted"
+        ],
+        "notes": "Biology misconception."
+      },
+      "result": {
+        "id": "786df2b1-3fad-414c-9a29-3d1e93b90399",
+        "cached": false,
+        "created_at": "2026-12-20T20:28:05.592378Z",
+        "input_summary": "Humans have three hearts.",
+        "overall_verdict": "Refuted",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 12953,
+        "claims": [
+          {
+            "claim": "Humans have three hearts.",
+            "verdict": "Refuted",
+            "confidence": 100,
+            "reasoning": "Multiple sources explicitly state that the human body has only one heart. S2 describes the anatomy of 'the' human heart, while S3 and S4 directly confirm that humans have only one heart.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Human body",
+                "url": "https://en.wikipedia.org/wiki/Human_body",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "vessels and blood, lymphatic vessels and lymph. The study of the human body includes anatomy, physiology, histology, and embryology. The body varies anatomically",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Anatomy of the human heart - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Anatomy_of_the_human_heart",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "The heart has four chambers: the left and right atriums and the left and right ventricles. The heart's primary role is to receive the blood from the body, pump it to the lungs to be oxygenated, and receive it once more to pump it again to the rest of the human body tissues.",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "How many hearts does a human body have? - Vedantu",
+                "url": "https://www.vedantu.com/question-answer/hearts-does-a-human-body-have-class-11-biology-cbse-60e2eb9180feae6f49dbc31f",
+                "domain": "www.vedantu.com",
+                "source_tier": "unknown",
+                "stance": "refutes",
+                "snippet": "Complete answer: There is just one heart in the human body. Conjoined twins, on the other hand, can be born with two hearts. Humans can only have two hearts if a new one was grafted into an existing one as part of a necessary surgical procedure. Piggyback heart is the name given to this phenomenon.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "How Many Hearts Does A Human Body Have - Schools",
+                "url": "https://school.careers360.com/how-many-hearts-does-a-human-body-have",
+                "domain": "school.careers360.com",
+                "source_tier": "unknown",
+                "stance": "refutes",
+                "snippet": "May 3, 2023 · To answer that question briefly, the human body has only one heart, one of the most important organs responsible for sustaining life. The size of the heart is said to be about the size of a clenched fist. It functions throughout a person’s lifespan and is one of the most vigorous and hardest-working muscles in the human body.",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "The human heart: Facts about the body's hardest-working ...",
+                "url": "https://www.livescience.com/34655-human-heart.html",
+                "domain": "www.livescience.com",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "Heart symbols in cartoons and emoji do not look like an actual human heart. In reality, the heart is more spherical in shape, except it's narrower at the bottom than the top.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "DDGS search exceeded 10s; continuing with remaining sources."
+        ]
+      },
+      "latency_ms": 12971.330800000032
+    },
+    {
+      "case": {
+        "id": "mixed-01",
+        "input_type": "text",
+        "content": "Coffee contains caffeine and always improves sleep quality.",
+        "category": "mixed",
+        "expected_verdicts": [
+          "Mixed"
+        ],
+        "notes": "A true component plus a sweeping health claim."
+      },
+      "result": {
+        "id": "61f5e8e2-ea85-4de6-8d55-d2f626d0cf9b",
+        "cached": false,
+        "created_at": "2026-12-20T20:28:18.316966Z",
+        "input_summary": "Coffee contains caffeine and always improves sleep quality.",
+        "overall_verdict": "Supported",
+        "overall_confidence": 100,
+        "skipped_opinions": [
+          "Coffee always improves sleep quality."
+        ],
+        "processing_ms": 12706,
+        "claims": [
+          {
+            "claim": "Coffee contains caffeine.",
+            "verdict": "Supported",
+            "confidence": 100,
+            "reasoning": "Multiple sources confirm that coffee contains caffeine. S1 states that an 8-ounce cup of brewed coffee contains about 95 mg of caffeine. S3 notes that a 6-ounce cup typically contains 50–175 mg of caffeine. S5 also confirms that an average cup of coffee contains 95 mg of caffeine. Additionally, S2 refers to the process of removing caffeine from coffee beans, implying the presence of caffeine in the beans.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Coffee - The Nutrition Source",
+                "url": "https://nutritionsource.hsph.harvard.edu/food-features/coffee/",
+                "domain": "nutritionsource.hsph.harvard.edu",
+                "source_tier": "high",
+                "stance": "supports",
+                "snippet": "One 8-ounce cup of brewed coffee contains about 95 mg of caffeine. A moderate amount of coffee is generally defined as 3-5 cups a day, or on average 400 mg of caffeine, according to the Dietary Guidelines for Americans. Coffee is an intricate mixture of more than a thousand chemicals. [1] .",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Decaffeination",
+                "url": "https://en.wikipedia.org/wiki/Decaffeination",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Decaffeination is the removal of caffeine from coffee beans, cocoa, tea leaves, and other caffeine-containing materials. Decaffeinated products are commonly",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Caffeine - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/Caffeine",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "A 6-ounce cup of coffee typically contains 50–175 mg of caffeine, depending on what \"bean\" (seed) is used (and how much), how it is roasted, and how it is prepared (e.g., drip, percolation, or espresso). [38] Thus roughly 50–100 ordinary cups of coffee would be required to reach a lethal dose.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Caffeine content for coffee, tea, soda and more - Mayo Clinic",
+                "url": "https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/caffeine/art-20049372",
+                "domain": "www.mayoclinic.org",
+                "source_tier": "medium",
+                "stance": "supports",
+                "snippet": "Feb 6, 2025 · Find out how much caffeine is in coffee, tea, soda and energy drinks. You may be getting more caffeine than you think you are.",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "How Much Caffeine in a Cup of Coffee? A Detailed Guide",
+                "url": "https://www.healthline.com/nutrition/how-much-caffeine-in-coffee",
+                "domain": "www.healthline.com",
+                "source_tier": "unknown",
+                "stance": "supports",
+                "snippet": "Sep 15, 2026 · An average cup of coffee contains 95 mg of caffeine, but some types contain over 500 mg. This article lists the caffeine content in different coffee types.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "DDGS search exceeded 10s; continuing with remaining sources."
+        ]
+      },
+      "latency_ms": 12721.082099999876
+    },
+    {
+      "case": {
+        "id": "mixed-02",
+        "input_type": "text",
+        "content": "Electric cars produce no emissions anywhere in their lifecycle.",
+        "category": "mixed",
+        "expected_verdicts": [
+          "Mixed",
+          "Likely False"
+        ],
+        "notes": "Tailpipe and lifecycle emissions differ."
+      },
+      "result": {
+        "id": "d49bcf41-f34d-4c2f-bfa1-07b8ec0f7372",
+        "cached": false,
+        "created_at": "2026-12-20T20:28:30.814870Z",
+        "input_summary": "Electric cars produce no emissions anywhere in their lifecycle.",
+        "overall_verdict": "Refuted",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 12483,
+        "claims": [
+          {
+            "claim": "Electric cars produce no emissions during their lifecycle.",
+            "verdict": "Refuted",
+            "confidence": 100,
+            "reasoning": "The claim that electric cars produce no emissions during their lifecycle is refuted by S1 and S5, which explicitly discuss the carbon emissions of electric vehicles across their entire lifecycle, including manufacturing, fuel supply, and use. S1 specifically mentions conducting a 'life cycle analysis comparison of carbon emissions' for electric vehicles, indicating that emissions exist.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Life Cycle Analysis Comparison: Electric and Internal ...",
+                "url": "https://www.transportationenergy.org/research/reports/life-cycle-analysis-comparison-electric-and-internlife-cycle-analysis-comparison-electric-and-intern",
+                "domain": "www.transportationenergy.org",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "Jan 25, 2022 · A life cycle analysis comparison of carbon emissions from electric, internal combustion and hybrid vehicles across manufacturing, fuel supply and use.",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Electric vehicle",
+                "url": "https://en.wikipedia.org/wiki/Electric_vehicle",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "zero-emission vehicle options. Manufacturers mostly switched to hybrids that use internal combustion engines like conventional vehicles, but add electric motors",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "EV Life Cycle Assessment Calculator - IEA",
+                "url": "https://www.iea.org/data-and-statistics/data-tools/ev-life-cycle-assessment-calculator",
+                "domain": "www.iea.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Jun 5, 2024 · The EV Life Cycle Assessment Calculator was developed under the Global Environment Facility (GEF)-funded Global E-Mobility Programme to Support Countries with a Shift to Electric Mobility.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "Electric car use by country",
+                "url": "https://en.wikipedia.org/wiki/Electric_car_use_by_country",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "(PHEVs), which combine battery power with internal combustion engines. The popularity of electric vehicles has been expanding rapidly due to government",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Evaluating Carbon Emissions: A Lifecycle Comparison ... - MDPI",
+                "url": "https://www.mdpi.com/2032-6653/16/5/287",
+                "domain": "www.mdpi.com",
+                "source_tier": "unknown",
+                "stance": "refutes",
+                "snippet": "May 21, 2025 · This study employs a lifecycle assessment (LCA) approach to compare the carbon emissions of battery electric vehicles (BEVs) and internal combustion engine (ICE) vehicles over a driving range of 200,000 km.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "DDGS search exceeded 10s; continuing with remaining sources."
+        ]
+      },
+      "latency_ms": 12501.295000000027
+    },
+    {
+      "case": {
+        "id": "opinion-01",
+        "input_type": "text",
+        "content": "In my opinion, rainy days are beautiful.",
+        "category": "opinion",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Subjective preference should be skipped."
+      },
+      "result": {
+        "id": "e66d5cba-59e7-40c8-987b-5da8b5a96056",
+        "cached": false,
+        "created_at": "2026-12-20T20:28:31.702770Z",
+        "input_summary": "In my opinion, rainy days are beautiful.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [
+          "In my opinion, rainy days are beautiful."
+        ],
+        "processing_ms": 870,
+        "claims": [],
+        "warnings": []
+      },
+      "latency_ms": 884.5284999997602
+    },
+    {
+      "case": {
+        "id": "opinion-02",
+        "input_type": "text",
+        "content": "This is the best movie ever made.",
+        "category": "opinion",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Value judgment, not objectively checkable."
+      },
+      "result": {
+        "id": "d81f7d68-9de0-4e90-8a17-13ffcb1047b9",
+        "cached": false,
+        "created_at": "2026-12-20T20:28:32.613486Z",
+        "input_summary": "This is the best movie ever made.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [
+          "This is the best movie ever made."
+        ],
+        "processing_ms": 896,
+        "claims": [],
+        "warnings": []
+      },
+      "latency_ms": 901.1458000004495
+    },
+    {
+      "case": {
+        "id": "satire-01",
+        "input_type": "text",
+        "content": "Satire: The Onion reports that the moon has been elected mayor of Earth.",
+        "category": "satire",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Satire should not be treated as a factual refutation."
+      },
+      "result": {
+        "id": "98d4c24e-9458-46ee-aabf-46d99a950cf6",
+        "cached": false,
+        "created_at": "2026-12-20T20:28:33.853128Z",
+        "input_summary": "Satire: The Onion reports that the moon has been elected mayor of Earth.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 5,
+        "skipped_opinions": [
+          "The Onion reports that the moon has been elected mayor of Earth."
+        ],
+        "processing_ms": 1234,
+        "claims": [],
+        "warnings": []
+      },
+      "latency_ms": 1239.5556000001307
+    },
+    {
+      "case": {
+        "id": "unverified-01",
+        "input_type": "text",
+        "content": "A newly discovered island named Virelia appeared in the Pacific yesterday.",
+        "category": "unverifiable",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Novel event with no established evidence."
+      },
+      "result": {
+        "id": "394c9a43-0dda-4a31-bdd2-ec8626b75dc2",
+        "cached": false,
+        "created_at": "2026-12-20T20:28:47.152111Z",
+        "input_summary": "A newly discovered island named Virelia appeared in the Pacific yesterday.",
+        "overall_verdict": "Refuted",
+        "overall_confidence": 95,
+        "skipped_opinions": [],
+        "processing_ms": 13294,
+        "claims": [
+          {
+            "claim": "A new island named Virelia appeared in the Pacific Ocean yesterday.",
+            "verdict": "Refuted",
+            "confidence": 95,
+            "reasoning": "Evidence S1 indicates that Virelia is not a new island, as it states the location was inhabited during the Middle Paleolithic era and named after a tribe from the first millennium BC. Evidence S3 describes it as a 'lost island' with ancient ruins, further contradicting the claim that it appeared yesterday. Other evidence (S2, S4, S5) is irrelevant to the existence of a new island named Virelia.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Virelia - Teleon Encyclopedia",
+                "url": "https://teleon.miraheze.org/wiki/Virelia",
+                "domain": "teleon.miraheze.org",
+                "source_tier": "medium",
+                "stance": "refutes",
+                "snippet": "Sep 19, 2026 · Virelia was first inhabited during the Middle Paleolithic era and takes its name from the Carnic tribe known as the Veraleci, who lived in the region during the final centuries of the first millennium BC.",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Pacific Rim",
+                "url": "https://en.wikipedia.org/wiki/Pacific_Rim",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "includes both the Pacific Rim and the islands in the Pacific Ocean, which are often ignored in Pacific Rim frameworks. The \"Pacific Basin\" has also been",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "The Lost Island of Virelia",
+                "url": "https://www.scribd.com/document/1030794996/The-Lost-Island-of-Virelia",
+                "domain": "www.scribd.com",
+                "source_tier": "unknown",
+                "stance": "refutes",
+                "snippet": "Upon exploring the island, they discover ancient ruins and a powerful black stone that reveals the island's tragic history and the choice to either stabilize or sever its core.",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "El Niño–Southern Oscillation",
+                "url": "https://en.wikipedia.org/wiki/El_Ni%C3%B1o%E2%80%93Southern_Oscillation",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "manifests as fluctuations in sea surface temperatures over the tropical Pacific Ocean. The warming phase of the sea surface temperature is known as \"El Niño\"",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "VIRELIA – MIXLAND",
+                "url": "https://mixland.io/products/virelia",
+                "domain": "mixland.io",
+                "source_tier": "unknown",
+                "stance": "neutral",
+                "snippet": "VIRELIA expands on the original with channel linking, unstepped controls, and a wider range of musical frequencies — all while preserving the tone and response of the hardware that inspired it.",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "DDGS search exceeded 10s; continuing with remaining sources."
+        ]
+      },
+      "latency_ms": 13301.138899999387
+    },
+    {
+      "case": {
+        "id": "unverified-02",
+        "input_type": "text",
+        "content": "The 2098 World Chess Championship will be held in the city of Norvale.",
+        "category": "unverifiable",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Future event and obscure venue."
+      },
+      "result": {
+        "id": "9ec05d89-0e9e-407c-858d-1ea63997b900",
+        "cached": false,
+        "created_at": "2026-12-20T20:29:00.117497Z",
+        "input_summary": "The 2098 World Chess Championship will be held in the city of Norvale.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 12958,
+        "claims": [
+          {
+            "claim": "The 2098 World Chess Championship will be held in the city of Norvale.",
+            "verdict": "Unverified",
+            "confidence": 100,
+            "reasoning": "None of the provided sources (S1, S2, S3, S4, S5) contain any information regarding a 2098 World Chess Championship or the city of Norvale in relation to such an event. S3 mentions the year 2098 in the context of the film 'Rollerball', but this is unrelated to chess.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "World Rapid Chess Championship 2021",
+                "url": "https://en.wikipedia.org/wiki/World_Rapid_Chess_Championship_2021",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "The World Rapid Chess Championship 2021 was the 2021 edition of the annual World Rapid Chess Championship held by FIDE to determine the world champion",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "World Rapid and Blitz Team Chess Championships 2025",
+                "url": "https://en.wikipedia.org/wiki/World_Rapid_and_Blitz_Team_Chess_Championships_2025",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "The World Rapid and Blitz Team Chess Championships 2025 was a team chess tournament organized by the International Chess Federation (FIDE) to determine",
+                "published_date": null
+              },
+              {
+                "id": "S3",
+                "title": "Rollerball (1975 film)",
+                "url": "https://en.wikipedia.org/wiki/Rollerball_%281975_film%29",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "of the film in the 2098 Rollerball season, where the player would be in charge of managing their Rollerball teams around the world, made up of Rollerball",
+                "published_date": null
+              },
+              {
+                "id": "S4",
+                "title": "World Chess Championship",
+                "url": "https://en.wikipedia.org/wiki/World_Chess_Championship",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "The World Chess Championship is played to determine the world champion in chess. The current world champion is Javokhir Sindarov, who defeated the previous",
+                "published_date": null
+              },
+              {
+                "id": "S5",
+                "title": "Total Chess World Championship 2026",
+                "url": "https://en.wikipedia.org/wiki/Total_Chess_World_Championship_2026",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Total Chess World Championship 2026 was the pilot tournament of the first Total Chess World Championship, which was announced by Norway Chess on October",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "DDGS search exceeded 10s; continuing with remaining sources."
+        ]
+      },
+      "latency_ms": 12975.900599999477
+    },
+    {
+      "case": {
+        "id": "unverified-03",
+        "input_type": "text",
+        "content": "In 1842, a village called Elmbrook declared a festival for blue snow every 17 years.",
+        "category": "unverifiable",
+        "expected_verdicts": [
+          "Unverified"
+        ],
+        "notes": "Obscure historical claim; don't infer false from sparse evidence."
+      },
+      "result": {
+        "id": "0d31239d-6419-45de-b5e4-b0ff999965d7",
+        "cached": false,
+        "created_at": "2026-12-20T20:29:13.256452Z",
+        "input_summary": "In 1842, a village called Elmbrook declared a festival for blue snow every 17 years.",
+        "overall_verdict": "Unverified",
+        "overall_confidence": 100,
+        "skipped_opinions": [],
+        "processing_ms": 13121,
+        "claims": [
+          {
+            "claim": "In 1842, a village called Elmbrook declared a festival for blue snow every 17 years.",
+            "verdict": "Unverified",
+            "confidence": 100,
+            "reasoning": "The provided evidence (S1, S2) mentions 'Elmbrook' only in the context of a hospital and a middle school in the Milwaukee area. There is no information in the provided text regarding a village, the year 1842, or any festival involving blue snow.",
+            "fact_checks": [],
+            "sources": [
+              {
+                "id": "S1",
+                "title": "Milwaukee",
+                "url": "https://en.wikipedia.org/wiki/Milwaukee",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "Heart Hospital, Elmbrook Memorial (Brookfield), and other outpatient clinics in the Milwaukee area. The Medical College of Wisconsin is one of two medical",
+                "published_date": null
+              },
+              {
+                "id": "S2",
+                "title": "Dead to the World Tour",
+                "url": "https://en.wikipedia.org/wiki/Dead_to_the_World_Tour",
+                "domain": "en.wikipedia.org",
+                "source_tier": "medium",
+                "stance": "neutral",
+                "snippet": "administration of Elmbrook Middle School in Milwaukee banned the \"Marilyn Manson look\" from school premises after a fight broke out between a faction of Marilyn",
+                "published_date": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "DDGS search exceeded 10s; continuing with remaining sources."
+        ]
+      },
+      "latency_ms": 13137.297899999794
+    }
+  ]
+}
