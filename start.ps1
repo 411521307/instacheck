@@ -11,6 +11,35 @@ function Test-PortUp($url) {
   }
 }
 
+function Refresh-NodePath {
+  $machinePath = [Environment]::GetEnvironmentVariable("Path", "Machine")
+  $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
+  $extra = @("C:\Program Files\nodejs", "$env:LOCALAPPDATA\Programs\nodejs")
+  $wingetNode = Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\OpenJS.NodeJS.LTS*" -Directory -ErrorAction SilentlyContinue | Select-Object -First 1
+  if ($wingetNode) {
+    $sub = Get-ChildItem $wingetNode.FullName -Directory -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($sub) { $extra += $sub.FullName }
+  }
+  $env:Path = ($extra + $machinePath + $userPath) -join ";"
+}
+
+# 0. Auto-install Node.js LTS if npm.cmd is missing (fresh lab PC)
+if (-not (Get-Command npm.cmd -ErrorAction SilentlyContinue)) {
+  Refresh-NodePath
+}
+if (-not (Get-Command npm.cmd -ErrorAction SilentlyContinue)) {
+  if (Get-Command winget -ErrorAction SilentlyContinue) {
+    Write-Host "Node.js not found. Installing Node.js LTS automatically (one-time)..." -ForegroundColor Cyan
+    winget install -e --id OpenJS.NodeJS.LTS --accept-package-agreements --accept-source-agreements
+    Refresh-NodePath
+  }
+}
+$npmExe = (Get-Command npm.cmd -ErrorAction SilentlyContinue).Source
+if (-not $npmExe) {
+  Write-Host "Node.js is still not detected. Install Node.js LTS from https://nodejs.org/ and run start.bat again." -ForegroundColor Red
+  exit 1
+}
+
 # 1. Auto-install Python dependencies if missing (fresh ZIP setup)
 python -c "import fastapi, uvicorn, cryptography, sklearn" 2>$null
 if ($LASTEXITCODE -ne 0) {
@@ -22,7 +51,7 @@ if ($LASTEXITCODE -ne 0) {
 if (-not (Test-Path "$root\web\node_modules")) {
   Write-Host "Installing Web dependencies (first-time setup)..." -ForegroundColor Cyan
   Push-Location "$root\web"
-  npm.cmd install --no-fund --no-audit
+  & $npmExe install --no-fund --no-audit
   Pop-Location
 }
 
@@ -48,7 +77,7 @@ if (Test-PortUp "http://127.0.0.1:5173/") {
   Write-Host "Web App already running on http://127.0.0.1:5173" -ForegroundColor Green
 } else {
   Write-Host "Starting Web App on http://127.0.0.1:5173 ..." -ForegroundColor Cyan
-  Start-Process powershell -ArgumentList "-NoExit", "-Command", "Set-Location '$root\web'; npm.cmd run dev -- --host 127.0.0.1"
+  Start-Process powershell -ArgumentList "-NoExit", "-Command", "Set-Location '$root\web'; & '$npmExe' run dev -- --host 127.0.0.1"
 }
 
 Start-Sleep -Seconds 3
