@@ -85,6 +85,7 @@ Write-Host ""
 Write-Host "Ready! Open in Chrome:" -ForegroundColor Green
 Write-Host "  Simple View: http://127.0.0.1:5173/?view=simple"
 Write-Host "  Tech View:   http://127.0.0.1:5173/?view=tech"
+Write-Host "  Demo Page:   http://127.0.0.1:5173/demo.html"
 Write-Host "  Extension:   Load '$root\extension' in chrome://extensions"
 Write-Host ""
 Write-Host "To stop everything, run stop.bat or .\stop.ps1" -ForegroundColor Yellow
