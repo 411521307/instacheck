@@ -6,8 +6,8 @@
  * - Updates the action badge
  */
 
-const DEFAULT_API_BASE = 'http://localhost:8000';
-const DEFAULT_WEB_APP = 'http://localhost:5173';
+const DEFAULT_API_BASE = 'http://127.0.0.1:8000';
+const DEFAULT_WEB_APP = 'http://127.0.0.1:5173';
 const API_BASE_KEY = 'apiBaseUrl';
 const WEB_APP_KEY = 'webAppUrl';
 const LATEST_KEY = 'latestResult';

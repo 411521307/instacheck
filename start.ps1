@@ -41,7 +41,7 @@ if (-not $npmExe) {
 }
 
 # 1. Auto-install Python dependencies if missing (fresh ZIP setup)
-python -c "import fastapi, uvicorn, cryptography, sklearn" 2>$null
+python -c "import fastapi, uvicorn, cryptography, sklearn, ddgs, trafilatura, httpx" 2>$null
 if ($LASTEXITCODE -ne 0) {
   Write-Host "Installing Python dependencies (first-time setup)..." -ForegroundColor Cyan
   python -m pip install -r "$root\backend\requirements.txt"
@@ -80,9 +80,17 @@ if (Test-PortUp "http://127.0.0.1:5173/") {
   Start-Process powershell -ArgumentList "-NoExit", "-Command", "Set-Location '$root\web'; & '$npmExe' run dev -- --host 127.0.0.1"
 }
 
-Start-Sleep -Seconds 3
+for ($i = 0; $i -lt 10; $i++) {
+  if ((Test-PortUp "http://127.0.0.1:8000/api/health") -and (Test-PortUp "http://127.0.0.1:5173/")) { break }
+  Start-Sleep -Seconds 1
+}
+$apiOk = Test-PortUp "http://127.0.0.1:8000/api/health"
+$webOk = Test-PortUp "http://127.0.0.1:5173/"
 Write-Host ""
-Write-Host "Ready! Open in Chrome:" -ForegroundColor Green
+Write-Host ("Backend (:8000): " + $(if ($apiOk) { "ONLINE" } else { "OFFLINE - check the Backend PowerShell window for errors!" })) -ForegroundColor $(if ($apiOk) { "Green" } else { "Red" })
+Write-Host ("Web App (:5173): " + $(if ($webOk) { "ONLINE" } else { "OFFLINE - check the Web PowerShell window for errors!" })) -ForegroundColor $(if ($webOk) { "Green" } else { "Red" })
+Write-Host ""
+Write-Host "Open in Chrome:" -ForegroundColor Green
 Write-Host "  Simple View: http://127.0.0.1:5173/?view=simple"
 Write-Host "  Tech View:   http://127.0.0.1:5173/?view=tech"
 Write-Host "  Demo Page:   http://127.0.0.1:5173/demo.html"
