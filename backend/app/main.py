@@ -111,7 +111,9 @@ async def check(request: CheckRequest):
         if not skipped: warnings.append("No checkable factual claims were identified.")
     warnings = dedupe_warnings(warnings)
     result = {"id":str(uuid4()), "cached":False, "created_at":datetime.now(timezone.utc).isoformat().replace("+00:00","Z"), "input_summary":clean_summary(text), "overall_verdict":overall, "overall_confidence":confidence, "skipped_opinions":skipped, "processing_ms":round((time.perf_counter()-started)*1000), "claims":results, "warnings":warnings}
-    cache.save(result, key, request.input_type)
+    degraded = any(w.startswith(("Verification response rejected", "LLM claim extraction failed")) for w in warnings)
+    if not degraded and provider_status().get("provider") != "mock":
+        cache.save(result, key, request.input_type)
     return result
 
 
