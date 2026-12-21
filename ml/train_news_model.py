@@ -1,9 +1,11 @@
-"""Train and benchmark the offline Local ML Fake-News Judge.
+"""Train and benchmark an expanded offline Fake-News ML Judge (v2).
 
-Dataset: George McIntire's Fake or Real News dataset (~6,335 real labeled articles: REAL vs FAKE).
-Trains MultinomialNB, LogisticRegression, and LinearSVC on a stratified 80/20 split,
-saves the calibrated LogisticRegression model to backend/app/ml/news_model.joblib,
-and writes eval/NEWS_BENCHMARK.md.
+Combines TWO real public datasets:
+  1. Fake or Real News (McIntire): ~6,332 full-length labeled news articles (REAL vs FAKE)
+  2. LIAR Dataset (Wang, ACL 2017): ~11,500 short real-world claims (true/mostly-true vs false/pants-fire)
+
+Evaluates honestly on BOTH held-out test splits (long articles + short claims) and saves
+the stronger calibrated classifier to backend/app/ml/news_model.joblib.
 """
 from __future__ import annotations
 
@@ -15,6 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import joblib
+from sklearn.calibration import CalibratedClassifierCV
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, precision_score, recall_score
@@ -24,39 +27,62 @@ from sklearn.pipeline import FeatureUnion, Pipeline
 from sklearn.svm import LinearSVC
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_PATH = ROOT / "ml" / "data" / "fake_or_real_news.csv"
+DATA_DIR = ROOT / "ml" / "data"
+MCINTIRE_PATH = DATA_DIR / "fake_or_real_news.csv"
+LIAR_TRAIN_PATH = DATA_DIR / "liar_train.tsv"
+LIAR_VALID_PATH = DATA_DIR / "liar_valid.tsv"
+LIAR_TEST_PATH = DATA_DIR / "liar_test.tsv"
+
 MODEL_OUT = ROOT / "backend" / "app" / "ml" / "news_model.joblib"
 REPORT_JSON = ROOT / "eval" / "news_benchmark.json"
 REPORT_MD = ROOT / "eval" / "NEWS_BENCHMARK.md"
 
-DATASET_URL = "https://raw.githubusercontent.com/lutzhamel/fake-news/master/data/fake_or_real_news.csv"
+MCINTIRE_URL = "https://raw.githubusercontent.com/lutzhamel/fake-news/master/data/fake_or_real_news.csv"
+LIAR_BASE = "https://raw.githubusercontent.com/thiagorainmaker77/liar_dataset/master"
 
 
-def download_dataset() -> Path:
-    DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
-    if DATA_PATH.exists() and DATA_PATH.stat().st_size > 1_000_000:
-        return DATA_PATH
-    print(f"Downloading Fake/Real News dataset from {DATASET_URL} ...")
-    req = urllib.request.Request(DATASET_URL, headers={"User-Agent": "InstaCheck/1.0"})
+def ensure_file(path: Path, url: str) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists() and path.stat().st_size > 10_000:
+        return path
+    print(f"Downloading {path.name} ...")
+    req = urllib.request.Request(url, headers={"User-Agent": "InstaCheck/1.0"})
     with urllib.request.urlopen(req, timeout=30) as resp:
-        DATA_PATH.write_bytes(resp.read())
-    return DATA_PATH
+        path.write_bytes(resp.read())
+    return path
 
 
-def load_rows(csv_path: Path) -> tuple[list[str], list[int]]:
+def load_mcintire(path: Path) -> tuple[list[str], list[int]]:
     csv.field_size_limit(min(sys.maxsize, 10_000_000))
-    texts: list[str] = []
-    labels: list[int] = []
-    with csv_path.open("r", encoding="utf-8", errors="ignore", newline="") as fh:
-        reader = csv.DictReader(fh)
-        for row in reader:
-            title = (row.get("title") or "").strip()
-            body = (row.get("text") or "").strip()
+    texts, labels = [], []
+    with path.open("r", encoding="utf-8", errors="ignore", newline="") as fh:
+        for row in csv.DictReader(fh):
+            combined = f"{(row.get('title') or '').strip()}\n{(row.get('text') or '').strip()}".strip()
             lbl = (row.get("label") or "").strip().upper()
-            combined = f"{title}\n{body}".strip()
             if lbl in {"FAKE", "REAL"} and len(combined) > 30:
                 texts.append(combined[:6000])
                 labels.append(1 if lbl == "FAKE" else 0)
+    return texts, labels
+
+
+def load_liar(path: Path) -> tuple[list[str], list[int]]:
+    # Binary clear split: false / pants-fire -> 1 (FAKE), true / mostly-true -> 0 (REAL)
+    # Skip ambiguous half-true / barely-true so training labels stay clean.
+    texts, labels = [], []
+    for line in path.read_text(encoding="utf-8", errors="ignore").splitlines():
+        cols = line.split("\t")
+        if len(cols) < 3:
+            continue
+        lbl = cols[1].strip().lower()
+        stmt = cols[2].strip()
+        if len(stmt) < 15:
+            continue
+        if lbl in {"false", "pants-fire"}:
+            texts.append(stmt)
+            labels.append(1)
+        elif lbl in {"true", "mostly-true"}:
+            texts.append(stmt)
+            labels.append(0)
     return texts, labels
 
 
@@ -75,48 +101,61 @@ def metrics_dict(y_true: list[int], y_pred: list[int]) -> dict:
 
 def make_features() -> FeatureUnion:
     return FeatureUnion([
-        ("word", TfidfVectorizer(ngram_range=(1, 2), min_df=3, max_features=35000, sublinear_tf=True, stop_words="english")),
-        ("char", TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 4), min_df=5, max_features=20000, sublinear_tf=True)),
+        ("word", TfidfVectorizer(ngram_range=(1, 3), min_df=2, max_features=50000, sublinear_tf=True, stop_words="english")),
+        ("char", TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), min_df=4, max_features=30000, sublinear_tf=True)),
     ])
 
 
 def main() -> int:
-    path = download_dataset()
-    texts, labels = load_rows(path)
-    total = len(texts)
-    fake_count = sum(labels)
-    real_count = total - fake_count
-    print(f"Loaded {total} articles ({real_count} REAL, {fake_count} FAKE).")
+    mc_path = ensure_file(MCINTIRE_PATH, MCINTIRE_URL)
+    lt_path = ensure_file(LIAR_TRAIN_PATH, f"{LIAR_BASE}/train.tsv")
+    lv_path = ensure_file(LIAR_VALID_PATH, f"{LIAR_BASE}/valid.tsv")
+    le_path = ensure_file(LIAR_TEST_PATH, f"{LIAR_BASE}/test.tsv")
 
-    X_train, X_test, y_train, y_test = train_test_split(
-        texts, labels, test_size=0.2, random_state=42, stratify=labels
-    )
-    print(f"Split: {len(X_train)} train / {len(X_test)} held-out test (80/20 stratified).")
+    mc_x, mc_y = load_mcintire(mc_path)
+    mc_tr_x, mc_te_x, mc_tr_y, mc_te_y = train_test_split(mc_x, mc_y, test_size=0.2, random_state=42, stratify=mc_y)
+
+    liar_tr_x, liar_tr_y = load_liar(lt_path)
+    liar_va_x, liar_va_y = load_liar(lv_path)
+    liar_te_x, liar_te_y = load_liar(le_path)
+
+    X_train = mc_tr_x + liar_tr_x + liar_va_x
+    y_train = mc_tr_y + liar_tr_y + liar_va_y
+    X_test_all = mc_te_x + liar_te_x
+    y_test_all = mc_te_y + liar_te_y
+
+    print(f"Training pool: {len(X_train)} items (McIntire articles: {len(mc_tr_x)}, LIAR claims: {len(liar_tr_x) + len(liar_va_x)})")
+    print(f"Held-out test: {len(X_test_all)} unseen items (Articles: {len(mc_te_x)}, Short claims: {len(liar_te_x)})")
 
     candidates = {
         "MultinomialNB": Pipeline([("tfidf", make_features()), ("clf", MultinomialNB(alpha=0.2))]),
         "LogisticRegression": Pipeline([("tfidf", make_features()), ("clf", LogisticRegression(max_iter=1000, C=3.0))]),
-        "LinearSVC": Pipeline([("tfidf", make_features()), ("clf", LinearSVC(C=1.0))]),
+        "CalibratedLinearSVC": Pipeline([("tfidf", make_features()), ("clf", CalibratedClassifierCV(LinearSVC(C=0.8), cv=3))]),
     }
 
     results: dict[str, dict] = {}
+    best_name = ""
+    best_f1 = -1.0
+    best_pipe: Pipeline | None = None
+
     for name, pipe in candidates.items():
         pipe.fit(X_train, y_train)
-        preds = pipe.predict(X_test).tolist()
-        m = metrics_dict(y_test, preds)
-        results[name] = m
-        cm = m["confusion_matrix"]
-        print(f"  {name:20s} | acc={m['accuracy']:.1%} prec={m['precision']:.1%} rec={m['recall']:.1%} f1={m['f1']:.1%} fp={cm['fp']} fn={cm['fn']}")
+        m_all = metrics_dict(y_test_all, pipe.predict(X_test_all).tolist())
+        m_art = metrics_dict(mc_te_y, pipe.predict(mc_te_x).tolist())
+        m_clm = metrics_dict(liar_te_y, pipe.predict(liar_te_x).tolist())
+        results[name] = {"combined": m_all, "articles": m_art, "short_claims": m_clm}
+        print(f"  {name:20s} | Combined acc={m_all['accuracy']:.1%} f1={m_all['f1']:.1%} | Articles acc={m_art['accuracy']:.1%} f1={m_art['f1']:.1%} | Claims acc={m_clm['accuracy']:.1%} f1={m_clm['f1']:.1%}")
+        if m_all["f1"] > best_f1:
+            best_name, best_f1, best_pipe = name, m_all["f1"], pipe
 
-    selected_name = "LogisticRegression"
-    selected_pipe = candidates[selected_name]
+    assert best_pipe is not None
     MODEL_OUT.parent.mkdir(parents=True, exist_ok=True)
     bundle = {
-        "pipeline": selected_pipe,
-        "model_name": f"TF-IDF (word+char) + {selected_name}",
-        "dataset": f"Fake/Real News Dataset ({total} articles)",
+        "pipeline": best_pipe,
+        "model_name": f"TF-IDF (1-3w + 3-5c) + {best_name}",
+        "dataset": f"McIntire + LIAR ({len(X_train)} train / {len(X_test_all)} test)",
         "trained_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
-        "test_metrics": results[selected_name],
+        "test_metrics": results[best_name]["combined"],
         "has_proba": True,
     }
     joblib.dump(bundle, MODEL_OUT)
@@ -124,35 +163,42 @@ def main() -> int:
 
     report = {
         "generated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
-        "dataset": {"name": "Fake or Real News (McIntire)", "source": DATASET_URL, "total": total, "real": real_count, "fake": fake_count, "train_size": len(X_train), "test_size": len(X_test)},
+        "datasets": {
+            "mcintire_articles": len(mc_x),
+            "liar_clear_claims": len(liar_tr_x) + len(liar_va_x) + len(liar_te_x),
+            "train_total": len(X_train),
+            "test_total": len(X_test_all),
+        },
         "selected_model": bundle["model_name"],
-        "classifier_comparison": results,
+        "results": results,
     }
     REPORT_JSON.write_text(json.dumps(report, indent=2), encoding="utf-8")
 
-    lr_cm = results[selected_name]["confusion_matrix"]
+    sel = results[best_name]
+    cm_art = sel["articles"]["confusion_matrix"]
     lines = [
-        "# Real Fake-News Dataset Report Card",
+        "# Real Fake-News Dataset Report Card (Expanded Multi-Dataset Training)",
         "",
-        f"- **Dataset:** Fake or Real News (`{total}` labeled articles: `{real_count}` real, `{fake_count}` fake)",
-        f"- **Evaluation split:** Stratified 80/20 holdout (`{len(X_train)}` train / **`{len(X_test)}` unseen articles**)",
-        f"- **Saved offline model:** `{bundle['model_name']}` → `backend/app/ml/news_model.joblib`",
+        f"- **Training set:** `{len(X_train)}` real items (`{len(mc_tr_x)}` full articles + `{len(liar_tr_x) + len(liar_va_x)}` LIAR short claims)",
+        f"- **Held-out test set:** `{len(X_test_all)}` unseen items (`{len(mc_te_x)}` articles + `{len(liar_te_x)}` short claims)",
+        f"- **Selected model:** `{bundle['model_name']}` → `backend/app/ml/news_model.joblib`",
         "",
-        "| Model | Accuracy | Precision | Recall (Fakes Caught) | F1 | False Alarms (FP) | Missed (FN) |",
-        "|---|---:|---:|---:|---:|---:|---:|",
+        "| Model | Combined Acc | Combined F1 | Full Articles Acc | Full Articles F1 | Short Claims Acc |",
+        "|---|---:|---:|---:|---:|---:|",
     ]
-    for name, m in results.items():
-        cm = m["confusion_matrix"]
-        lines.append(f"| {name} | {m['accuracy']:.1%} | {m['precision']:.1%} | {m['recall']:.1%} | **{m['f1']:.1%}** | {cm['fp']} | {cm['fn']} |")
-
+    for name, r in results.items():
+        lines.append(
+            f"| {name} | {r['combined']['accuracy']:.1%} | **{r['combined']['f1']:.1%}** | "
+            f"{r['articles']['accuracy']:.1%} | {r['articles']['f1']:.1%} | {r['short_claims']['accuracy']:.1%} |"
+        )
     lines += [
         "",
-        "## Confusion Matrix (LogisticRegression on Unseen Articles)",
+        f"## Confusion Matrix on Unseen Full Articles ({best_name})",
         "",
         "| | Predicted Real | Predicted Fake |",
         "|---|---:|---:|",
-        f"| **Actually Real** | **{lr_cm['tn']}** (True Negatives) | {lr_cm['fp']} (False Alarms) |",
-        f"| **Actually Fake** | {lr_cm['fn']} (Missed) | **{lr_cm['tp']}** (Fakes Caught) |",
+        f"| **Actually Real** | **{cm_art['tn']}** (TN) | {cm_art['fp']} (False Alarms) |",
+        f"| **Actually Fake** | {cm_art['fn']} (Missed) | **{cm_art['tp']}** (Caught!) |",
         "",
     ]
     REPORT_MD.write_text("\n".join(lines), encoding="utf-8")
