@@ -460,27 +460,11 @@ def _build_queries(content: str, mode: str, official_ref: str | None) -> list[st
 
 
 def decide_smart_route(content: str, official_reference: str | None = None) -> tuple[str, str]:
-    """Classify ANY pasted text/link/handle into ('scam', mode) or ('fact', 'url'|'text')."""
+    """Classify pasted text/link into ('scam', 'message') or ('fact', 'url'|'text')."""
     text = content.strip()
-    has_ref = bool(official_reference and official_reference.strip())
-    if has_ref:
-        mode = _detect_mode(text, "auto", official_reference)
-        return ("scam", mode)
-
     if re.match(r"^https?://\S+$", text, re.I):
-        host = (urlparse(text).hostname or "").lower()
-        if any(s in host for s in ("instagram.com", "tiktok.com", "facebook.com", "x.com", "twitter.com", "telegram.me", "t.me", "linkedin.com")):
-            return ("scam", "account")
-        flags, _, score, _ = _analyze_url(text, None)
-        if score >= 20 or any(f["severity"] == "high" for f in flags):
-            return ("scam", "url")
         return ("fact", "url")
 
-    # Bare @handle or short username-like token
-    if len(text.split()) == 1 and (text.startswith("@") or (_has_non_ascii_lookalike(text) and len(text) <= 45)):
-        return ("scam", "account")
-
-    # Check message for unmistakable scam signals (OTP, phishing links, urgency+money, prize, task scam, etc.)
     flags, _, score, _ = _analyze_message(text, None)
     if score >= 25 or any(f["severity"] == "high" for f in flags):
         return ("scam", "message")

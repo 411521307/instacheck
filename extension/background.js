@@ -287,7 +287,7 @@ chrome.runtime.onInstalled.addListener(() => {
     chrome.contextMenus.create({
       id: 'smartcheck-selection',
       title: 'Check this (fact or scam)',
-      contexts: ['selection', 'link'],
+      contexts: ['selection'],
     });
   } catch {
     // ignore duplicate/create errors

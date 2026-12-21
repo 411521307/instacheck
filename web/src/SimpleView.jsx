@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react'
 import { getCheck, postInvestigate, postSmartCheck } from './lib/api'
 
 const SAMPLES = [
-  { label: 'Moon landing', content: 'The Apollo 11 mission landed humans on the Moon in July 1969.', official: '' },
-  { label: 'Fake vs Real account', content: '@maybank_support_my2', official: 'Maybank' },
-  { label: 'Phishing link', content: 'http://paypal.com@verify-login.xyz/account', official: '' },
-  { label: 'Scam DM', content: 'URGENT: Your bank account will be suspended in 24 hours. Send your OTP code or message me on Telegram right now.', official: '' },
+  { label: 'Moon landing', content: 'The Apollo 11 mission landed humans on the Moon in July 1969.' },
+  { label: 'Fake news', content: 'Vaccines cause autism in children according to medical science.' },
+  { label: 'Great Wall', content: 'The Great Wall of China was inscribed as a UNESCO World Heritage Site in 1987.' },
+  { label: 'Scam DM', content: 'URGENT: Your bank account will be suspended in 24 hours. Send your OTP code or message me on Telegram right now.' },
 ]
 
 function stripCitationTags(text) {
@@ -82,7 +82,6 @@ function severityBadge(sev) {
 
 export default function SimpleView({ onSwitchToTech }) {
   const [text, setText] = useState('')
-  const [official, setOfficial] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [smartResult, setSmartResult] = useState(null) // { kind, fact_result, scam_result }
@@ -114,9 +113,8 @@ export default function SimpleView({ onSwitchToTech }) {
 
   async function runUnifiedCheck(override) {
     const raw = String(override?.content ?? text).trim()
-    const ref = String(override?.official ?? official).trim()
     if (!raw) {
-      setError('Paste a claim, link, @account, or message first.')
+      setError('Paste a claim, news link, or message first.')
       return
     }
     setLoading(true)
@@ -126,7 +124,6 @@ export default function SimpleView({ onSwitchToTech }) {
     try {
       const data = await postSmartCheck({
         content: raw,
-        official_reference: ref || null,
         max_claims: 3,
         force_refresh: false,
       })
@@ -217,7 +214,7 @@ export default function SimpleView({ onSwitchToTech }) {
         <div className="mx-auto flex max-w-2xl items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-2.5">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-xs font-bold text-white" aria-hidden="true">✓</span>
-            <span className="text-base font-semibold tracking-tight text-slate-900">Fact & Scam Checker</span>
+            <span className="text-base font-semibold tracking-tight text-slate-900">InstaCheck</span>
           </div>
           <div className="inline-flex rounded-full border border-slate-200 bg-slate-100 p-0.5 text-xs font-medium" role="group" aria-label="Choose page view">
             <button type="button" aria-pressed="true" className="rounded-full bg-white px-3 py-1 text-slate-900 shadow-sm">
@@ -236,7 +233,7 @@ export default function SimpleView({ onSwitchToTech }) {
             Is it real, false, or a scam?
           </h1>
           <p className="mt-2 text-base text-slate-600">
-            Paste anything — a claim, news link, @account, risky link, or sketchy message. We’ll automatically check it in plain English.
+            Paste a news claim, article link, or sketchy message. We’ll automatically check it in plain English.
           </p>
         </div>
 
@@ -244,28 +241,15 @@ export default function SimpleView({ onSwitchToTech }) {
           onSubmit={(e) => { e.preventDefault(); runUnifiedCheck() }}
           className="mt-7 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
         >
-          <label htmlFor="smart-input" className="sr-only">Paste a claim, link, account, or message</label>
+          <label htmlFor="smart-input" className="sr-only">Paste a claim, news link, or message</label>
           <textarea
             id="smart-input"
             rows={3}
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder="Paste a sentence, link, @account, or suspicious message…"
+            placeholder="Paste a sentence, news link, or suspicious message…"
             className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/10"
           />
-
-          <details className="mt-2.5">
-            <summary className="cursor-pointer text-xs font-medium text-slate-600 hover:text-slate-900">
-              + Compare with a real account or brand (optional)
-            </summary>
-            <input
-              type="text"
-              value={official}
-              onChange={(e) => setOfficial(e.target.value)}
-              placeholder="e.g. @paypal, Maybank, or official website name"
-              className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/10"
-            />
-          </details>
 
           <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-1.5">
@@ -276,7 +260,6 @@ export default function SimpleView({ onSwitchToTech }) {
                   type="button"
                   onClick={() => {
                     setText(s.content)
-                    setOfficial(s.official)
                     runUnifiedCheck(s)
                   }}
                   className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
@@ -305,7 +288,7 @@ export default function SimpleView({ onSwitchToTech }) {
           <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
             <div className="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-slate-900" aria-hidden="true" />
             <p className="mt-3 text-sm font-medium text-slate-700">Checking trusted sources & safety signals…</p>
-            <p className="mt-1 text-xs text-slate-500">We never open suspicious links directly.</p>
+            <p className="mt-1 text-xs text-slate-500">This usually takes just a few seconds.</p>
           </div>
         )}
 
@@ -425,26 +408,6 @@ export default function SimpleView({ onSwitchToTech }) {
                 <p className="mt-1.5 text-xs text-slate-600">
                   <strong>Judge 1 (Offline AI):</strong> {Math.round(scam.ml_judge.scam_probability * 100)}% scam/spam pattern ·{' '}
                   <strong>Judge 2 (Live Web AI):</strong> {scam.risk_level}
-                </p>
-              </div>
-            )}
-
-            {scam.compare && (
-              <div className="mt-4 rounded-xl border border-black/10 bg-white/80 p-4 text-slate-900">
-                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Account / Brand Comparison</p>
-                <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                  <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2">
-                    <p className="text-[11px] font-semibold uppercase text-rose-700">Checked (suspect)</p>
-                    <p className="truncate font-mono text-sm font-semibold text-slate-900">{scam.compare.suspect}</p>
-                  </div>
-                  <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2">
-                    <p className="text-[11px] font-semibold uppercase text-emerald-700">Real / Official</p>
-                    <p className="truncate font-mono text-sm font-semibold text-slate-900">{scam.compare.official}</p>
-                  </div>
-                </div>
-                <p className="mt-2 text-xs text-slate-700">
-                  {scam.compare.similarity_percent > 0 && <strong className="mr-1.5">{scam.compare.similarity_percent}% lookalike match.</strong>}
-                  {scam.compare.verdict}
                 </p>
               </div>
             )}

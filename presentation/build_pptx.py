@@ -142,7 +142,7 @@ def build():
     r.font.color.rgb = WHITE
 
     add_text(s, 0.9, 2.9, 10.5, 1.1, "InstaCheck", size=62, color=INK, bold=True)
-    add_text(s, 0.9, 4.0, 9.2, 1.0, "Check facts, spot scams, and catch fake accounts —\nright as you read.", size=24, color=MUTED, line_spacing=1.3)
+    add_text(s, 0.9, 4.0, 9.2, 1.0, "Check facts, verify news, and spot scam messages —\nright as you read.", size=24, color=MUTED, line_spacing=1.3)
 
     chips = [
         (0.9, "Web App", GREEN_SOFT, GREEN),
@@ -171,7 +171,7 @@ def build():
 
     cards = [
         (0.7, "Rumors spread fast", "News snippets and social posts mix opinions, half-truths, and fake headlines together.", AMBER_SOFT, AMBER, "?"),
-        (4.75, "Scams copy real brands", "Fake support accounts like @maybank_support_my2 and lookalike links fool people in seconds.", RED_SOFT, RED, "!"),
+        (4.75, "Scam DMs look urgent", "Fake prize offers, OTP traps, and urgent bank texts try to rush people before they pause to check.", RED_SOFT, RED, "!"),
         (8.8, "Chatbots can guess", "Copying everything into a normal chatbot is slow — and plain AI can sound confident even with no proof.", SLATE_SOFT, INK, "×"),
     ]
     for cx, ctitle, cbody, soft, accent, icon in cards:
@@ -198,7 +198,7 @@ def build():
     add_header(s, "The Idea", "One simple box. Instant plain-English answers.", "You don't even have to choose between 'Fact Check' and 'Scam Check' — InstaCheck figures it out for you.")
 
     add_rect(s, 0.7, 2.35, 11.9, 1.05, fill_color=WHITE, line_color=INK, line_pt=1.5)
-    add_text(s, 1.0, 2.58, 9.2, 0.6, "Paste anything — a claim, news link, @account, risky link, or sketchy DM…", size=17, color=MUTED, valign=MSO_ANCHOR.MIDDLE)
+    add_text(s, 1.0, 2.58, 9.2, 0.6, "Paste a claim, news link, or sketchy message…", size=17, color=MUTED, valign=MSO_ANCHOR.MIDDLE)
     btn = add_rect(s, 10.65, 2.55, 1.65, 0.65, fill_color=INK, line_color=None)
     btn.text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
     pp = btn.text_frame.paragraphs[0]
@@ -214,7 +214,7 @@ def build():
         (0.7, "Looks True", "Solid sources agree — with real clickable proof links.", GREEN_SOFT, GREEN),
         (3.73, "Looks False", "Reliable sources contradict it — no sugarcoating.", RED_SOFT, RED),
         (6.76, "Mixed / Unclear", "Doesn't guess! Offers a quick 'Investigate further' button.", AMBER_SOFT, AMBER),
-        (9.79, "High Scam Risk", "Flags fake handles, phishing tricks, and warning signs.", RED_SOFT, RED),
+        (9.79, "High Scam Risk", "Flags OTP traps, prize bait, urgency tricks, and ML patterns.", RED_SOFT, RED),
     ]
     for ox, otitle, obody, bgc, accent in outcomes:
         add_rect(s, ox, 3.85, 2.8, 2.15, fill_color=bgc, line_color=None)
@@ -231,8 +231,8 @@ def build():
 
     steps = [
         ("1", "Read", "Takes highlighted text, a pasted claim, link, handle, or message."),
-        ("2", "Route", "Auto-detects if it's a fact to verify or a possible scam/fake account."),
-        ("3", "Search", "Checks Wikipedia, Google Fact Check API, DuckDuckGo, and safe URL rules."),
+        ("2", "Route", "Auto-detects if it's a fact to verify or a scam message."),
+        ("3", "Search", "Checks Wikipedia, Google Fact Check API, DuckDuckGo, and message rules."),
         ("4", "Two Judges", "Offline ML model + Live Web AI each weigh in independently."),
         ("5", "Verify & Show", "Python checks every link ID (S1, S2…) so no fake URLs slip through."),
     ]
@@ -254,7 +254,7 @@ def build():
         if idx < 4:
             add_text(s, sx + 2.2, 3.85, 0.25, 0.4, "→", size=18, color=MUTED, bold=True, align=PP_ALIGN.CENTER)
 
-    add_text(s, 0.7, 6.08, 11.9, 0.5, "Safety note: Suspicious links are analyzed structurally — InstaCheck never visits a phishing site directly.", size=13, color=GREEN, bold=True, align=PP_ALIGN.CENTER)
+    add_text(s, 0.7, 6.08, 11.9, 0.5, "Safety note: All verdicts stay grounded strictly in retrieved sources — zero invented URLs.", size=13, color=GREEN, bold=True, align=PP_ALIGN.CENTER)
     add_footer(s, 4)
     set_notes(s, "Under the hood, everything happens in five clean steps. It reads what you gave it, decides whether it looks like a fact or a scam, pulls live proof from real sources (Wikipedia, Google Fact Check, and web search), runs two independent judges for scams, and then Python double-checks every citation ID so the AI literally can't invent a link. Also, we never actually open suspicious phishing URLs.")
 
@@ -267,8 +267,8 @@ def build():
         (0.7, "Simple View", "For everyone", [
             "One single box — zero tech jargon",
             "Big True / False / Mixed / Scam cards",
-            "Optional 'Compare with real brand'",
             "One-click 'Investigate further'",
+            "Two-Judge scam message check",
         ], GREEN_SOFT, GREEN),
         (4.75, "Tech View", "For developers & grading", [
             "Full claim-by-claim breakdown",
@@ -308,7 +308,7 @@ def build():
 
     reasons = [
         ("01", "Our own offline AI model", "We trained a local ML classifier (TF-IDF + Logistic Regression) on 5,574 real labeled messages. It runs offline in under 5 ms and acts as Judge 1 next to Live Web AI."),
-        ("02", "Hard code safety guards", "Python validates every citation ID (rejects made-up S# links), detects hidden Cyrillic lookalike letters like pаypal, and never visits phishing links."),
+        ("02", "Hard code safety guards", "Python validates every citation ID (rejects made-up S# links) and checks domain trustworthiness across high/medium/low tiers."),
         ("03", "Honest uncertainty + real testing", "When proof is missing, InstaCheck says Unverified instead of guessing. Every revision from v1 to v13 was saved and measured."),
     ]
     for i, (num, rtitle, rbody) in enumerate(reasons):

@@ -88,9 +88,6 @@ def test_scam_endpoint_rejects_unknown_citation_and_falls_back(monkeypatch):
 def test_smart_route_auto_detection():
     assert scam.decide_smart_route("The Apollo 11 mission landed humans on the Moon in July 1969.") == ("fact", "text")
     assert scam.decide_smart_route("https://en.wikipedia.org/wiki/Great_Wall_of_China") == ("fact", "url")
-    assert scam.decide_smart_route("@maybank_support_my2") == ("scam", "account")
-    assert scam.decide_smart_route("anything", "PayPal")[0] == "scam"
-    assert scam.decide_smart_route("http://paypal.com@verify-login.xyz/login") == ("scam", "url")
     assert scam.decide_smart_route("URGENT: Send your OTP code or move to Telegram within 24 hours.") == ("scam", "message")
 
 

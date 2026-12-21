@@ -621,7 +621,7 @@
     fullLink.href = `${base}/?view=simple`;
     fullLink.target = '_blank';
     fullLink.rel = 'noopener noreferrer';
-    fullLink.textContent = 'Compare fake vs real ↗';
+    fullLink.textContent = 'Open Simple page ↗';
     footer.appendChild(fullLink);
     card.appendChild(footer);
     root.appendChild(card);
