@@ -233,7 +233,7 @@ def build():
         ("1", "Read", "Takes highlighted text, a pasted claim, link, handle, or message."),
         ("2", "Route", "Auto-detects if it's a fact to verify or a scam message."),
         ("3", "Search", "Checks Wikipedia, Google Fact Check API, DuckDuckGo, and message rules."),
-        ("4", "Two Judges", "Offline ML model + Live Web AI each weigh in independently."),
+        ("4", "Two Judges", "Offline ML models (Scam + Fake News) + Live Web AI weigh in."),
         ("5", "Verify & Show", "Python checks every link ID (S1, S2…) so no fake URLs slip through."),
     ]
     for idx, (num, stitle, sbody) in enumerate(steps):
@@ -268,7 +268,7 @@ def build():
             "One single box — zero tech jargon",
             "Big True / False / Mixed / Scam cards",
             "One-click 'Investigate further'",
-            "Two-Judge scam message check",
+            "Two-Judge check for both news & scams",
         ], GREEN_SOFT, GREEN),
         (4.75, "Tech View", "For developers & grading", [
             "Full claim-by-claim breakdown",
@@ -307,7 +307,7 @@ def build():
     add_header(s, "Why It Matters", "What's so good about this?", "Three things that make InstaCheck more than a simple chatbot.")
 
     reasons = [
-        ("01", "Our own offline AI model", "We trained a local ML classifier (TF-IDF + Logistic Regression) on 5,574 real labeled messages. It runs offline in under 5 ms and acts as Judge 1 next to Live Web AI."),
+        ("01", "Two offline AI models we trained", "Trained a Scam model (5,574 messages) + a Fake-News model (12,349 articles & claims). Both run offline in <5 ms alongside Live Web AI and viral-panic style checks."),
         ("02", "Hard code safety guards", "Python validates every citation ID (rejects made-up S# links) and checks domain trustworthiness across high/medium/low tiers."),
         ("03", "Honest uncertainty + real testing", "When proof is missing, InstaCheck says Unverified instead of guessing. Every revision from v1 to v13 was saved and measured."),
     ]
@@ -324,7 +324,7 @@ def build():
     # ---------- SLIDE 7: Real Dataset Report Card (Chart) ----------
     s = prs.slides.add_slide(blank)
     set_bg(s)
-    add_header(s, "Real Benchmark · Scam & Spam", "Our offline AI model caught 96% of unseen scams.", "Tested on 1,115 held-out real messages (UCI SMS Spam Collection, 80/20 stratified split).")
+    add_header(s, "Real Benchmarks · Offline AI", "Two trained models: 99.3% on scams, 94.1% on fake news.", "Tested on unseen holdout sets (1,115 scam texts + 2,068 news articles & claims).")
 
     chart_data = CategoryChartData()
     chart_data.categories = ["Accuracy", "Precision", "Scams Caught (Recall)", "F1 Score"]
@@ -396,7 +396,7 @@ def build():
     add_text(s, 7.15, 2.5, 5.1, 0.45, "What we'd build next", size=18, bold=True, color=GREEN)
     add_bullets(s, 7.15, 3.05, 5.1, 2.3, [
         "Inline 'Page X-Ray' highlighting every sentence directly on a news page.",
-        "Add a second local NLI model for fact-check claims (two judges for facts too).",
+        "Upgrade short-claim Judge 1 to a transformer NLI model.",
         "Support multilingual scams and claims.",
     ], size=13.5, space_after=12)
 

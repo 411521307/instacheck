@@ -386,7 +386,7 @@
         <div class="step-card">
           <div class="step-num green">4</div>
           <h3>Two Judges</h3>
-          <p>Offline ML model + Live Web AI each weigh in independently.</p>
+          <p>Offline ML models (Scam + Fake News) + Live Web AI weigh in.</p>
         </div>
         <div class="step-card">
           <div class="step-num green">5</div>
@@ -410,7 +410,7 @@
           <ul>
             <li>One single box — zero tech jargon</li>
             <li>Big True / False / Mixed / Scam cards</li>
-            <li>Two-Judge scam message check</li>
+            <li>Two-Judge check for both news &amp; scams</li>
             <li>One-click “Investigate further”</li>
           </ul>
         </article>
@@ -446,8 +446,8 @@
       <div class="row-card">
         <div class="big-num">01</div>
         <div>
-          <h3>Our own offline AI model</h3>
-          <p>Trained a local ML classifier (TF-IDF + Logistic Regression) on 5,574 real labeled messages. Runs offline in &lt;5 ms as Judge 1 beside Live Web AI.</p>
+          <h3>Two offline AI models we trained</h3>
+          <p>Trained a Scam model (5,574 messages) + a Fake-News model (12,349 articles &amp; claims). Both run offline in &lt;5 ms beside Live Web AI and viral-panic flags.</p>
         </div>
       </div>
       <div class="row-card">
@@ -468,10 +468,10 @@
     </section>
 
     <!-- Slide 7 -->
-    <section class="slide" data-notes="Here's the real report card on 1,115 unseen messages from the UCI SMS Spam Collection. Simple keyword rules only caught 18.8% of real scams. Adding our trained offline Logistic Regression model jumped that to 96% caught, 99.3% overall accuracy, and only 2 false alarms out of 966 safe messages.">
-      <p class="kicker">Real Benchmark · Scam &amp; Spam</p>
-      <h2>Our offline AI model caught 96% of unseen scams.</h2>
-      <p class="subtitle">1,115 held-out real messages (UCI SMS Spam Collection, stratified 80/20 split).</p>
+    <section class="slide" data-notes="Here are our real report cards on unseen data. On 1,115 scam texts, keyword rules caught only 18.8%, while our trained offline model caught 96% (99.3% accuracy, only 2 false alarms). On fake news (12,349 training items), our second offline model hit 94.1% on full articles — while 63.4% on short claims proves why we still pair it with Live Web Search.">
+      <p class="kicker">Real Benchmarks · Offline AI</p>
+      <h2>Two trained models: 99.3% on scams, 94.1% on fake news.</h2>
+      <p class="subtitle">Tested on unseen holdout sets (1,115 scam texts + 2,068 news articles &amp; claims).</p>
       <div class="grid-chart">
         <div class="card">
           <div class="legend">
@@ -510,10 +510,10 @@
             <div class="cell green"><strong>143</strong><span>Scams caught (TP)</span></div>
           </div>
           <p style="font-size:12.5px; margin-top:auto;">
-            <strong>Classifier shootout:</strong><br/>
-            • MultinomialNB: 94.8% F1<br/>
-            • <strong>Logistic Regression (picked): 97.3% F1</strong><br/>
-            • LinearSVC: 97.6% F1 (0 false alarms)
+            <strong>Fake-News Model (12,349 train):</strong><br/>
+            • Full articles: <strong>94.1% acc</strong> (94.0% F1)<br/>
+            • Short claims: 63.4% (needs Web AI)<br/>
+            • + 5 viral-panic &amp; share-bait flags
           </p>
         </div>
       </div>
@@ -538,7 +538,7 @@
           <h3 style="margin-top:0; color:var(--green);">What we’d build next</h3>
           <ul style="color:var(--ink);">
             <li>Inline <strong>Page X-Ray</strong> highlighting sentences right on news pages.</li>
-            <li>Local NLI model for facts too (two judges for everything).</li>
+            <li>Upgrade short-claim Judge 1 to a transformer NLI model.</li>
             <li>Support multilingual claims and scams.</li>
           </ul>
         </article>

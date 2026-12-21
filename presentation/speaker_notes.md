@@ -14,16 +14,16 @@ Keep it relaxed and conversational — talk like you're showing a friend somethi
 > "So our main rule was: keep it simple enough for anyone to use. Just drop a claim, news link, or sketchy message into one box — and InstaCheck figures it out and gives you a plain-English answer."
 
 ### Slide 4 — How It Works
-> "Behind the scenes it takes five quick steps. It reads what you pasted or highlighted, routes it to fact-checking or scam checking, searches real live sources (Wikipedia, Google Fact Check, and web search), runs two independent judges on scam messages, and then Python checks every single citation ID (`S1`, `S2`…) so the AI literally can't make up a link."
+> "Behind the scenes it takes five quick steps. It reads what you pasted or highlighted, routes it to fact-checking or scam checking, searches real live sources (Wikipedia, Google Fact Check, and web search), runs our offline ML models (Scam + Fake News) alongside Live Web AI, and then Python checks every single citation ID (`S1`, `S2`…) so the AI literally can't make up a link."
 
 ### Slide 5 — Two Views + Extension
-> "We built three ways to use the same backend: a **Simple View** for everyday people with zero jargon, a **Tech View** for developers and grading with all the citations and tiers, and a **Chrome Extension** where you just highlight text on an article and a small floating card pops up right there."
+> "We built three ways to use the same backend: a **Simple View** for everyday people with zero jargon (with Two-Judge checks for both news and scams), a **Tech View** for developers and grading with all the citations and tiers, and a **Chrome Extension** where you just highlight text on an article and a small floating card pops up right there."
 
 ### Slide 6 — What's So Good About This?
-> "Three things make InstaCheck more than just a simple chatbot. First, we trained our **own offline AI model** on 5,574 real messages. Second, we wrote **hard Python guards** that reject fake source IDs and label source trustworthiness. Third, it's honest when proof is missing — saying *Unverified* instead of guessing."
+> "Three things make InstaCheck more than just a simple chatbot. First, we trained **two offline AI models** — a Scam model on 5,574 messages and a Fake-News model on 12,349 articles & claims — plus viral panic/share-bait checks. Second, we wrote **hard Python guards** that reject fake source IDs and label source trustworthiness. Third, it's honest when proof is missing — saying *Unverified* instead of guessing."
 
-### Slide 7 — Real Dataset Report Card
-> "Here's our real test on **1,115 unseen messages** from the public UCI SMS Spam Collection. Simple keyword rules alone only caught **18.8%** of real scams. Once we added our trained offline Logistic Regression model, it jumped to **96% of scams caught**, **99.3% overall accuracy**, and only **2 false alarms** out of 966 safe messages."
+### Slide 7 — Real Benchmarks (Both Offline Models)
+> "Here are our real report cards on unseen data. On 1,115 scam texts, keyword rules alone only caught **18.8%**, while our trained offline model caught **96%** (**99.3%** accuracy, only 2 false alarms). And on fake news (12,349 training items), our second offline model hit **94.1%** on full articles — while **63.4%** on short claims proves why we still pair it with Live Web Search."
 
 ### Slide 8 — Limits & Next Steps
-> "To be totally honest about limits: our offline model was trained on SMS spam rather than private social-media stats, free-tier APIs can rate-limit rapid bursts, and two-part mixed claims are still tricky. Next, we'd love to add inline Page X-Ray highlights, a local NLI model so facts get two judges too, and multilingual support. Thanks — happy to take any questions!"
+> "To be totally honest about limits: our offline models were trained on SMS spam and public news/claims rather than private social-media stats, free-tier APIs can rate-limit rapid bursts, and two-part mixed claims are still tricky. Next, we'd love to add inline Page X-Ray highlights, upgrade short-claim Judge 1 to a transformer NLI model, and support more languages. Thanks — happy to take any questions!"
