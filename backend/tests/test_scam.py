@@ -100,3 +100,20 @@ def test_local_ml_judge_real_model():
     assert safe_pred["label"] == "safe" and safe_pred["scam_probability"] <= 0.30
     assert compute_agreement("scam", "High Risk") == "agree"
     assert compute_agreement("safe", "High Risk") == "disagree"
+
+
+def test_viral_fake_news_fcc_blackout():
+    from app.pipeline.ml_judge import predict_news_judge
+    hoax = (
+        "BREAKING: Major Cell Carriers Confirm Nationwide 48-Hour Signal Blackout Starting Tonight at Midnight. "
+        "According to leaked internal memos from the FCC, all networks will shut down for emergency grid calibration. "
+        "Officials warn residents to withdraw cash immediately. "
+        "'They don't want people panicking, so mainstream media is burying this,' an anonymous insider told DailyTruthWire24.com. "
+        "SHARE THIS BEFORE IT GETS DELETED!!"
+    )
+    res = predict_news_judge(hoax, "Unverified")
+    assert res is not None
+    assert res["risk_level"] == "High Risk"
+    assert res["label"] == "fake"
+    assert res["fake_probability"] >= 0.70
+    assert len(res["red_flags"]) >= 4

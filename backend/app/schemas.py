@@ -44,6 +44,22 @@ class ClaimResult(BaseModel):
     sources: list[Source] = Field(default_factory=list)
 
 
+class RedFlag(BaseModel):
+    severity: Literal["high", "medium", "low"]
+    label: str
+    detail: str
+
+
+class NewsJudge(BaseModel):
+    model: str
+    dataset: str
+    label: Literal["fake", "real", "uncertain"]
+    fake_probability: float = Field(ge=0.0, le=1.0)
+    risk_level: Literal["Low Risk", "Suspicious", "High Risk"]
+    red_flags: list[RedFlag] = Field(default_factory=list)
+    agreement: Literal["agree", "disagree", "mixed", "n/a"] = "n/a"
+
+
 class CheckResult(BaseModel):
     id: str
     cached: bool
@@ -54,6 +70,7 @@ class CheckResult(BaseModel):
     skipped_opinions: list[str]
     processing_ms: int
     claims: list[ClaimResult]
+    news_judge: NewsJudge | None = None
     warnings: list[str]
 
 
@@ -87,12 +104,6 @@ class ScamCheckRequest(BaseModel):
     content: str = Field(min_length=2, max_length=6000)
     official_reference: str | None = Field(default=None, max_length=300)
     mode: Literal["auto", "account", "url", "message"] = "auto"
-
-
-class RedFlag(BaseModel):
-    severity: Literal["high", "medium", "low"]
-    label: str
-    detail: str
 
 
 class AccountCompare(BaseModel):

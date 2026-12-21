@@ -167,7 +167,21 @@ export default function SimpleView({ onSwitchToTech }) {
 
   const fact = smartResult?.kind === 'fact' ? smartResult.fact_result : null
   const scam = smartResult?.kind === 'scam' ? smartResult.scam_result : null
-  const factInfo = fact ? classifyFact(fact.overall_verdict) : null
+  const factInfo = (() => {
+    if (!fact) return null
+    const base = classifyFact(fact.overall_verdict)
+    if (fact.overall_verdict === 'Unverified' && fact.news_judge?.risk_level === 'High Risk') {
+      return {
+        ...base,
+        icon: '!',
+        title: 'Warning ? looks like viral fake news',
+        subtitle: 'No reliable sources confirm this, and our offline AI spotted strong fake-news panic signs.',
+        card: 'border-rose-200 bg-rose-50 text-rose-950',
+        badge: 'bg-rose-600 text-white',
+      }
+    }
+    return base
+  })()
   const scamInfo = scam ? classifyRisk(scam.risk_level) : null
 
   const uniqueFactSources = []
@@ -308,6 +322,46 @@ export default function SimpleView({ onSwitchToTech }) {
               <p className="mt-4 rounded-xl bg-white/80 p-4 text-base leading-relaxed text-slate-800">
                 {shortFactExplanation}
               </p>
+            )}
+
+            {fact.news_judge && (
+              <div className="mt-4 rounded-xl border border-black/10 bg-white/80 p-3.5 text-sm text-slate-800">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">Two-Judge Check</span>
+                  <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                    fact.news_judge.risk_level === 'High Risk'
+                      ? 'bg-rose-100 text-rose-800'
+                      : fact.news_judge.agreement === 'agree'
+                        ? 'bg-emerald-100 text-emerald-800'
+                        : 'bg-amber-100 text-amber-800'
+                  }`}>
+                    {fact.news_judge.risk_level === 'High Risk'
+                      ? 'Fake-news style flagged !'
+                      : fact.news_judge.agreement === 'agree'
+                        ? 'Both judges agree ?'
+                        : 'Mixed signal'}
+                  </span>
+                </div>
+                <p className="mt-1.5 text-xs text-slate-600">
+                  <strong>Judge 1 (Offline Fake-News AI):</strong> {Math.round(fact.news_judge.fake_probability * 100)}% fake-news pattern ?{' '}
+                  <strong>Judge 2 (Live Web AI):</strong> {fact.overall_verdict}
+                </p>
+                {fact.news_judge.red_flags?.length > 0 && (
+                  <ul className="mt-2.5 space-y-1.5 border-t border-slate-200 pt-2.5">
+                    {fact.news_judge.red_flags.map((flag, idx) => (
+                      <li key={`${flag.label}-${idx}`} className="flex items-start gap-2 text-xs">
+                        <span className={`mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${severityBadge(flag.severity)}`}>
+                          {flag.severity}
+                        </span>
+                        <div>
+                          <strong className="text-slate-900">{flag.label}:</strong>{' '}
+                          <span className="text-slate-600">{flag.detail}</span>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             )}
 
             {factInfo.needsInvestigate && !investigation && (

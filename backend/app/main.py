@@ -11,6 +11,7 @@ from app import cache
 from app.config import settings
 from app.pipeline.ingest import ingest
 from app.pipeline.llm_client import extract_claims, provider_status
+from app.pipeline.ml_judge import predict_news_judge
 from app.pipeline.ranker import rank_and_label
 from app.pipeline.scam import analyze_scam, decide_smart_route
 from app.pipeline.search import search_claim
@@ -110,7 +111,8 @@ async def check(request: CheckRequest):
         overall, confidence = "Unverified", 5
         if not skipped: warnings.append("No checkable factual claims were identified.")
     warnings = dedupe_warnings(warnings)
-    result = {"id":str(uuid4()), "cached":False, "created_at":datetime.now(timezone.utc).isoformat().replace("+00:00","Z"), "input_summary":clean_summary(text), "overall_verdict":overall, "overall_confidence":confidence, "skipped_opinions":skipped, "processing_ms":round((time.perf_counter()-started)*1000), "claims":results, "warnings":warnings}
+    news_judge = predict_news_judge(text, overall)
+    result = {"id":str(uuid4()), "cached":False, "created_at":datetime.now(timezone.utc).isoformat().replace("+00:00","Z"), "input_summary":clean_summary(text), "overall_verdict":overall, "overall_confidence":confidence, "skipped_opinions":skipped, "processing_ms":round((time.perf_counter()-started)*1000), "claims":results, "news_judge":news_judge, "warnings":warnings}
     degraded = any(w.startswith(("Verification response rejected", "LLM claim extraction failed")) for w in warnings)
     if not degraded and provider_status().get("provider") != "mock":
         cache.save(result, key, request.input_type)
