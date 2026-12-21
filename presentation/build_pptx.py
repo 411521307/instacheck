@@ -373,10 +373,10 @@ def build():
         rr.font.bold = True
         rr.font.color.rgb = fgc
 
-    add_text(s, 8.95, 5.32, 3.35, 0.95, "Classifier shootout:\n• Naive Bayes: 94.8% F1\n• Logistic Reg (picked): 97.3% F1\n• LinearSVC: 97.6% F1 (0 FP)", size=11.5, color=MUTED, line_spacing=1.25)
+    add_text(s, 8.95, 5.26, 3.35, 1.05, "Fake-News Model (12,349 train):\n• Full articles: 94.1% acc (94.0% F1)\n• Short claims: 63.4% (needs Web AI)\n• + 5 viral-panic & share-bait flags", size=11.5, color=INK, line_spacing=1.25)
 
     add_footer(s, 7)
-    set_notes(s, "Here's the real report card on 1,115 unseen messages from the UCI SMS Spam Collection. Simple keyword rules only caught 18.8% of real scams. Adding our trained offline Logistic Regression model jumped that to 96% caught, 99.3% overall accuracy, and only 2 false alarms out of 966 safe messages.")
+    set_notes(s, "Here are our real report cards on unseen data. On 1,115 scam texts, keyword rules caught only 18.8%, while our trained offline model caught 96% (99.3% accuracy, only 2 false alarms). On fake news (12,349 training items), our second offline model hit 94.1% on full articles — while 63.4% on short claims proves why we still pair it with Live Web Search.")
 
     # ---------- SLIDE 8: Honest Limits & Wrap-Up ----------
     s = prs.slides.add_slide(blank)
