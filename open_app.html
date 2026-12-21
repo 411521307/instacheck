@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InstaCheck — Open App</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #faf9f6;
+      color: #1c1917;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      border: 1px solid #e7e5e4;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 12px 32px rgba(28, 25, 23, 0.08);
+      text-align: center;
+    }
+    .logo {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: #1c1917; color: #fff; font-size: 24px; font-weight: 800;
+      display: grid; place-items: center; margin: 0 auto 14px;
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    p { margin: 0 0 20px; font-size: 14.5px; color: #57534e; line-height: 1.5; }
+    .links { display: flex; flex-direction: column; gap: 10px; }
+    a.btn {
+      display: block; padding: 12px 16px; border-radius: 12px;
+      text-decoration: none; font-weight: 700; font-size: 15px;
+      border: 1px solid #e7e5e4; color: #1c1917; background: #faf9f6;
+    }
+    a.btn.primary { background: #1c1917; color: #fff; border-color: #1c1917; }
+    a.btn:hover { opacity: 0.9; }
+    .note { margin-top: 16px; font-size: 12.5px; color: #78716c; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo">✓</div>
+    <h1>InstaCheck</h1>
+    <p>Make sure <strong>start.bat</strong> is running first, then click a link below:</p>
+    <div class="links">
+      <a class="btn primary" href="http://127.0.0.1:5173/?view=simple">Open Simple View ↗</a>
+      <a class="btn" href="http://127.0.0.1:5173/?view=tech">Open Tech View ↗</a>
+      <a class="btn" href="http://127.0.0.1:5173/demo.html">Open Demo Page ↗</a>
+    </div>
+    <p class="note">Tip: don’t open <code>web/index.html</code> directly — React needs the live server from <code>start.bat</code>.</p>
+  </main>
+</body>
+</html>

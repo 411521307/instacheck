@@ -89,3 +89,4 @@ Write-Host "  Demo Page:   http://127.0.0.1:5173/demo.html"
 Write-Host "  Extension:   Load '$root\extension' in chrome://extensions"
 Write-Host ""
 Write-Host "To stop everything, run stop.bat or .\stop.ps1" -ForegroundColor Yellow
+Start-Process "http://127.0.0.1:5173/?view=simple"
