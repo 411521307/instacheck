@@ -1,4 +1,4 @@
-# One-click launcher for the AI Lab Fact-Checker (Backend + Web App)
+# One-click setup & launcher for InstaCheck (Backend + Web App)
 $ErrorActionPreference = "SilentlyContinue"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 
@@ -11,6 +11,32 @@ function Test-PortUp($url) {
   }
 }
 
+# 1. Auto-install Python dependencies if missing (fresh ZIP setup)
+python -c "import fastapi, uvicorn, cryptography, sklearn" 2>$null
+if ($LASTEXITCODE -ne 0) {
+  Write-Host "Installing Python dependencies (first-time setup)..." -ForegroundColor Cyan
+  python -m pip install -r "$root\backend\requirements.txt"
+}
+
+# 2. Auto-install Web dependencies if missing (fresh ZIP setup)
+if (-not (Test-Path "$root\web\node_modules")) {
+  Write-Host "Installing Web dependencies (first-time setup)..." -ForegroundColor Cyan
+  Push-Location "$root\web"
+  npm.cmd install --no-fund --no-audit
+  Pop-Location
+}
+
+# 3. Unlock .env from .env.enc if .env is missing
+if ((-not (Test-Path "$root\.env")) -and (Test-Path "$root\.env.enc")) {
+  Write-Host ""
+  Write-Host "First-time key unlock (.env.enc -> .env)" -ForegroundColor Yellow
+  python "$root\env_vault.py" decrypt
+  if ($LASTEXITCODE -ne 0) {
+    Write-Host "Could not unlock .env — continuing in offline/mock mode (scam ML still works!)." -ForegroundColor DarkYellow
+  }
+}
+
+# 4. Start Backend & Web App
 if (Test-PortUp "http://127.0.0.1:8000/api/health") {
   Write-Host "Backend already running on http://127.0.0.1:8000" -ForegroundColor Green
 } else {
@@ -30,6 +56,6 @@ Write-Host ""
 Write-Host "Ready! Open in Chrome:" -ForegroundColor Green
 Write-Host "  Simple View: http://127.0.0.1:5173/?view=simple"
 Write-Host "  Tech View:   http://127.0.0.1:5173/?view=tech"
-Write-Host "  API Health:  http://127.0.0.1:8000/api/health"
+Write-Host "  Extension:   Load '$root\extension' in chrome://extensions"
 Write-Host ""
-Write-Host "To stop everything, run: .\stop.ps1" -ForegroundColor Yellow
+Write-Host "To stop everything, run stop.bat or .\stop.ps1" -ForegroundColor Yellow

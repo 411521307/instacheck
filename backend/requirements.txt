@@ -6,4 +6,5 @@ trafilatura>=1.12,<3
 ddgs>=9,<10
 scikit-learn>=1.5,<2
 joblib>=1.3,<2
+cryptography>=42,<52
 pytest>=8,<9
