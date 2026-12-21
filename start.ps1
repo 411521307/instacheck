@@ -32,7 +32,7 @@ if ((-not (Test-Path "$root\.env")) -and (Test-Path "$root\.env.enc")) {
   Write-Host "First-time key unlock (.env.enc -> .env)" -ForegroundColor Yellow
   python "$root\env_vault.py" decrypt
   if ($LASTEXITCODE -ne 0) {
-    Write-Host "Could not unlock .env — continuing in offline/mock mode (scam ML still works!)." -ForegroundColor DarkYellow
+    Write-Host "Could not unlock .env - continuing in offline/mock mode (scam ML still works!)." -ForegroundColor DarkYellow
   }
 }
 
